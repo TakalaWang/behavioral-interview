@@ -143,6 +143,7 @@ Generate role-specific behavioral interview question banks, guide structured int
 - **One question per competency is not enough**: Use 2-3 questions per critical competency to avoid single-point-of-failure evaluation.
 - **Follow-up probes are essential**: Candidates often give rehearsed surface answers. The probes reveal depth and authenticity.
 - **Bilingual context**: When the interview is conducted in 中文, translate question stems but keep competency terms in English for consistency with HR systems.
+- **Cultural adjustments**: When interviewing Taiwanese / East Asian candidates, Western behavioral frameworks can systematically mis-score candidates trained in humility and indirect communication (scoring "we" usage as weak ownership, scoring harmony-preserving conflict resolution as avoidance). Read [references/cultural-context.md](references/cultural-context.md) before scoring — it covers adjusted probes, reframing techniques, and Taiwan's 就業服務法第 5 條 protected-class list.
 - **Avoid anti-patterns**: Before generating a question bank or guiding an interview, skim [references/anti-patterns.md](references/anti-patterns.md). The most common mistakes (leading questions, hypotheticals, anchoring, halo effect) cost more than any single improvement you can add later. Apply the checklists at the bottom of that file before finalizing.
 
 ## Worked Example
@@ -175,3 +176,4 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 | STAR / PARADE guide | Read `references/star-method.md` |
 | Scoring rubric | Read `references/scoring-rubric.md` |
 | Anti-patterns & common mistakes | Read `references/anti-patterns.md` |
+| Cultural context (Taiwan / East Asia) | Read `references/cultural-context.md` |
