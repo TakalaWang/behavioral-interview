@@ -12,6 +12,9 @@ Use this matrix to select 5-7 competencies for a given job title. Map the job ti
 | Marketing, Growth, Content, SEO, Brand | Marketing |
 | Sales, Account Executive, BDR, SDR, Revenue | Sales |
 | Operations, Program Manager, Chief of Staff, Analyst | Operations |
+| Accountant, Controller, Finance, FP&A, Auditor, Treasurer | Finance |
+| Recruiter, HRBP, Talent Acquisition, People Ops, Head of People | HR-People |
+| Customer Success, Customer Support, Client Success, Implementation | Customer-Success |
 | Manager, Director, VP, Head of, C-suite, Lead (people mgmt) | Leadership |
 
 ## Universal Competencies (select 3-5)
@@ -83,6 +86,33 @@ These apply across all roles. Adjust emphasis by seniority.
 | **Risk Management** | Anticipating and mitigating operational risks |
 | **Execution Rigor** | Delivering complex projects on time and scope |
 | **Systems Thinking** | Understanding how changes cascade through the organization |
+
+### Finance
+| Competency | Description |
+|---|---|
+| **Accuracy Under Pressure** | Delivering precise numbers on tight deadlines |
+| **Financial Judgment** | Spotting anomalies, assessing materiality, managing risk |
+| **Business Partnership** | Translating finance into actionable business advice |
+| **Compliance Mindset** | Following controls without losing practical judgment |
+| **Analytical Rigor** | Structuring analyses that hold up to scrutiny |
+
+### HR / People Operations
+| Competency | Description |
+|---|---|
+| **Empathy and Discretion** | Handling sensitive situations with care and confidentiality |
+| **Candidate/Employee Advocacy** | Balancing individual needs with company interests |
+| **Stakeholder Influence** | Moving hiring managers and leadership without formal authority |
+| **Process Design** | Building scalable HR processes that don't feel bureaucratic |
+| **Data-Informed People Decisions** | Using people data without over-relying on metrics |
+
+### Customer Success
+| Competency | Description |
+|---|---|
+| **Customer Advocacy** | Championing customer needs inside the company |
+| **De-escalation** | Turning upset customers into trusting partners |
+| **Proactive Outreach** | Anticipating problems before customers raise them |
+| **Cross-Team Translation** | Bridging customer language and internal product/engineering language |
+| **Retention Mindset** | Optimizing for long-term value, not single transactions |
 
 ## Seniority Adjustments
 

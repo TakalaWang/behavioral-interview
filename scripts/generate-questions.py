@@ -151,8 +151,29 @@ ROLE_KEYWORDS = {
     ],
     "operations": [
         "operations", "program manager", "chief of staff", "analyst",
-        "business operations", "revenue operations", "people operations",
+        "business operations", "revenue operations",
         "of operations", "head of operations", "coo",
+    ],
+    "finance": [
+        "accountant", "accounting", "finance", "financial", "controller",
+        "treasurer", "auditor", "bookkeeper", "fp&a", "financial analyst",
+        "of finance", "head of finance",
+    ],
+    "hr-people": [
+        "recruiter", "talent acquisition", "hr business partner", "hrbp",
+        "human resources", "people operations", "people ops",
+        "talent management", "compensation", "learning and development",
+        "l&d specialist", "chro", "of people", "head of people",
+        "of hr", "head of hr",
+    ],
+    "customer-success": [
+        # Note: "account manager" is in sales (earlier iteration wins).
+        # "support engineer" is caught by engineering (\bengineer\b). Both are
+        # intentional defaults — override via --title if needed.
+        "customer success", "customer support", "client success",
+        "customer experience", "technical support",
+        "implementation specialist", "onboarding specialist",
+        "of customer success", "head of customer success",
     ],
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
@@ -227,6 +248,27 @@ ROLE_COMPETENCIES = {
         "risk-management": "Anticipating operational risks",
         "execution-rigor": "Delivering projects on time",
         "systems-thinking": "Understanding cascading effects",
+    },
+    "finance": {
+        "accuracy-under-pressure": "Delivering precise numbers on tight deadlines",
+        "financial-judgment": "Spotting anomalies, assessing materiality, managing risk",
+        "business-partnership": "Translating finance into actionable business advice",
+        "compliance-mindset": "Following controls without losing practical judgment",
+        "analytical-rigor": "Structuring analyses that hold up to scrutiny",
+    },
+    "hr-people": {
+        "empathy-and-discretion": "Handling sensitive situations with care and confidentiality",
+        "candidate-or-employee-advocacy": "Balancing individual needs with company interests",
+        "stakeholder-influence": "Moving hiring managers, leadership, and employees without formal authority",
+        "process-design": "Building scalable HR processes that don't feel bureaucratic",
+        "data-informed-people-decisions": "Using people data to guide decisions without over-relying on metrics",
+    },
+    "customer-success": {
+        "customer-advocacy": "Championing customer needs inside the company",
+        "de-escalation": "Turning upset customers into trusting partners",
+        "proactive-outreach": "Anticipating problems before customers raise them",
+        "cross-team-translation": "Bridging customer language and internal product/engineering language",
+        "retention-mindset": "Optimizing for long-term value, not single transactions",
     },
     "leadership": {
         "team-building": "Hiring and developing talent",
@@ -627,6 +669,108 @@ QUESTION_TEMPLATES = {
                 "What data did you examine?",
                 "What was the root cause?",
                 "How did this change your next campaign?",
+            ],
+        },
+    ],
+    # Finance-specific
+    "accuracy-under-pressure": [
+        {
+            "q": "Tell me about a time you delivered a financial close or analysis under a tight deadline. How did you ensure accuracy?",
+            "look_for": "Structured checking process, knowing what to double-check vs. trust, handling last-minute corrections",
+            "probes": [
+                "What were the biggest risks of error?",
+                "How did you catch mistakes before they went out?",
+                "Was there a time you missed something — what happened?",
+            ],
+        },
+    ],
+    "financial-judgment": [
+        {
+            "q": "Describe a time you flagged a financial anomaly that others had overlooked. How did you investigate?",
+            "look_for": "Skepticism backed by evidence, materiality judgment, tactful escalation",
+            "probes": [
+                "What triggered your suspicion?",
+                "How did you validate before raising it?",
+                "How did stakeholders react?",
+            ],
+        },
+    ],
+    "business-partnership": [
+        {
+            "q": "Tell me about a time you helped a non-finance leader make a better decision with financial analysis. What was the hardest part?",
+            "look_for": "Translating numbers into narrative, challenging assumptions respectfully, delivering actionable insight",
+            "probes": [
+                "What was their initial plan?",
+                "How did you frame the trade-off?",
+                "Did they change course? Why or why not?",
+            ],
+        },
+    ],
+    # HR / People-specific
+    "empathy-and-discretion": [
+        {
+            "q": "Describe a situation where you had to handle a sensitive employee concern. How did you balance empathy with company policy?",
+            "look_for": "Active listening, appropriate confidentiality, clear but humane communication",
+            "probes": [
+                "What did the employee actually need vs. what they asked for?",
+                "How did you protect their privacy while resolving the issue?",
+                "What did you learn about handling similar situations?",
+            ],
+        },
+    ],
+    "stakeholder-influence": [
+        {
+            "q": "Tell me about a time you convinced a hiring manager or leader to change their approach — on a hiring decision, a compensation matter, or a people policy.",
+            "look_for": "Using data and empathy together, not caving to pressure, long-term relationship preservation",
+            "probes": [
+                "What was their initial position?",
+                "What evidence or framing shifted their view?",
+                "How did the relationship look afterward?",
+            ],
+        },
+    ],
+    "candidate-or-employee-advocacy": [
+        {
+            "q": "Describe a time you had to advocate for a candidate or employee whose needs conflicted with what the business initially wanted. How did you navigate it?",
+            "look_for": "Identifying win-win framings, knowing when to push vs. concede, protecting trust on both sides",
+            "probes": [
+                "What was the specific conflict?",
+                "How did you raise it internally?",
+                "What did you give up to get what you got?",
+            ],
+        },
+    ],
+    # Customer Success-specific
+    "de-escalation": [
+        {
+            "q": "Tell me about the most upset customer you've worked with. How did you turn the situation around — or what did you learn if you couldn't?",
+            "look_for": "Staying calm under attack, separating emotion from facts, concrete follow-through",
+            "probes": [
+                "What was their root frustration, not just the stated complaint?",
+                "What did you promise, and did you deliver it?",
+                "What would you do differently now?",
+            ],
+        },
+    ],
+    "customer-advocacy": [
+        {
+            "q": "Describe a time you pushed your own product or engineering team to change something based on customer feedback. What happened?",
+            "look_for": "Synthesizing feedback into a clear ask, credibility with internal teams, measurable outcome",
+            "probes": [
+                "How many customers did you hear this from before escalating?",
+                "How did engineering/product respond initially?",
+                "What ultimately shipped — and did it help the customers?",
+            ],
+        },
+    ],
+    "retention-mindset": [
+        {
+            "q": "Tell me about an account you kept from churning. What were the warning signs and how did you intervene?",
+            "look_for": "Early-warning sensitivity, structured intervention, long-term trust building",
+            "probes": [
+                "What first signaled the risk?",
+                "What did you try, and what worked?",
+                "Is that customer still with you? What made it stick?",
             ],
         },
     ],
