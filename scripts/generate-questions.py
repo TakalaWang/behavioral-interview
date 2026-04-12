@@ -35,11 +35,10 @@ def parse_linkedin_url(url: str) -> dict | None:
         company: extracted company (for jobs URLs), or None
         hint: str — guidance for the caller on what to do next
 
-    Does NOT hit the network. LinkedIn ToS forbids automated scraping, so
-    this parser only extracts what can be read from the URL structure itself.
-    For URLs where a title can't be derived (e.g. profile URLs), the caller
-    is expected to fetch the page via whatever tools the running agent has
-    (WebFetch, browser automation) or ask the user to paste the title.
+    This parser is offline only — it reads what it can from the URL string
+    itself. When a title can't be derived (e.g. profile URLs), the calling
+    agent should fetch the page with its own tools (WebFetch or browser)
+    and re-run with --title.
     """
     url = url.strip()
     # Basic shape check

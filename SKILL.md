@@ -40,11 +40,9 @@ Generate role-specific behavioral interview question banks, guide structured int
 | Input | How to handle |
 |---|---|
 | Plain job title ("Senior Software Engineer") | Use directly — pass to `--title` |
-| LinkedIn **jobs** URL (`linkedin.com/jobs/view/...`) | Pass to `--linkedin-url`; the script parses the slug to extract title and company (no network fetch) |
-| LinkedIn **profile** URL (`linkedin.com/in/...`) | URL structure does **not** contain the title. Use your web tools (WebFetch / browser) to load the page, read the current role from the profile, then pass it as `--title`. If no web tool is available, ask the user for the title directly. |
-| LinkedIn **company** URL (`linkedin.com/company/...`) | Ask which role at the company they are interviewing for, then pass `--title` |
-
-**Important**: The skill never fetches LinkedIn pages itself — LinkedIn's Terms of Service prohibit automated scraping. URL parsing is done purely on the URL structure. Any page fetching is the calling agent's responsibility, using its own sanctioned tools.
+| LinkedIn **jobs** URL (`linkedin.com/jobs/view/...`) | Pass to `--linkedin-url`; the script parses the slug to extract title and company without needing to fetch the page |
+| LinkedIn **profile** URL (`linkedin.com/in/...`) | URL slug does not contain the title. Use your `WebFetch` tool (or browser automation) to load the page, read the current role from the profile's Experience section, then pass it as `--title`. |
+| LinkedIn **company** URL (`linkedin.com/company/...`) | Use `WebFetch` to load the page if you need company context, or simply ask which role at the company the candidate is interviewing for, then pass `--title` |
 
 #### Steps
 
@@ -132,8 +130,8 @@ Generate role-specific behavioral interview question banks, guide structured int
 
 ## Gotchas
 
-- **Never scrape LinkedIn directly**: LinkedIn's ToS prohibits automated scraping, and profile pages require login. Use `--linkedin-url` for URL-structure parsing only, or have the calling agent use its sanctioned web tools (WebFetch, browser automation) when page content is needed.
-- **LinkedIn URL slug ≠ exact title**: The parsed title from a jobs URL slug is an approximation ("Senior Software Engineer" may come back as "Senior Software Engineer" but edge cases like localized characters or abbreviations can drift). Always show the parsed result to the user and let them override with `--title`.
+- **LinkedIn URL slug ≠ exact title**: The parsed title from a jobs URL slug is an approximation. Localized characters, abbreviations, or unusual role names may decode imperfectly. Always show the parsed result to the user and let them override with `--title`.
+- **LinkedIn profile pages often need login**: If `WebFetch` returns a login wall instead of the profile, ask the user to paste the current role text directly.
 - **LinkedIn titles vary wildly**: "Software Engineer" at a startup vs. FAANG implies very different competency expectations. Always ask for company context or team size if unclear.
 - **Seniority mapping is ambiguous**: "Senior" means different things across companies. Use years of experience or scope of responsibility as secondary signals.
 - **Cultural fit questions are not behavioral questions**: Keep questions focused on past behavior ("Tell me about a time..."), not hypotheticals ("What would you do if...").
