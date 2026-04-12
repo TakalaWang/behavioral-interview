@@ -68,6 +68,8 @@ Generate role-specific behavioral interview question banks, guide structured int
 
 **Language**: Default is English. Pass `--lang zh-TW` to emit Traditional Chinese labels and question templates. Coverage by role category: engineering and product are fully translated (including role-specific questions); universal competencies are translated for all roles; finance / hr-people / customer-success / design / marketing / sales / operations / leadership still fall back to English on role-specific questions with a visible footnote. Keep competency names themselves in English (they're used as keys in interview records and reports, and translating them would break the record → report pipeline). `generate-report.py` also supports `--lang zh-TW` for Chinese report output.
 
+**Chinese titles**: `--title` accepts Traditional Chinese job titles natively — e.g. `--title "資深後端工程師"` detects as engineering/senior, `--title "高級產品經理"` as product/manager, `--title "行銷主任"` as marketing/manager. All 10 role categories and 7 seniority levels have Chinese keyword coverage. Combine with `--lang zh-TW` for a fully Chinese pipeline.
+
 **Competency selection guidelines:**
 - Map job title to role category (engineering, product, design, marketing, sales, operations, leadership)
 - Adjust competencies by seniority: IC roles emphasize execution competencies; leadership roles emphasize strategic and people competencies

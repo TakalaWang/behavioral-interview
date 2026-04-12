@@ -111,12 +111,19 @@ def parse_linkedin_url(url: str) -> dict | None:
 def keyword_in_title(keyword: str, title_lower: str) -> bool:
     """Match a keyword against a lowercased title with word-boundary semantics.
 
-    Multi-word phrases (containing a space) use plain substring match,
+    Multi-word phrases (containing a space or hyphen) use plain substring match,
     so "of product" correctly matches "director of product".
-    Single-token keywords use regex \\b word boundaries, so "cto" does
+
+    Non-ASCII single-token keywords (e.g. CJK characters like "工程師") also use
+    substring match — regex word boundaries (\\b) are ASCII-only in Python and
+    behave unpredictably around non-ASCII characters, so we don't rely on them.
+
+    ASCII single-token keywords use regex \\b word boundaries, so "cto" does
     NOT match "director" (which contains the letters c-t-o inside the word).
     """
     if " " in keyword or "-" in keyword:
+        return keyword in title_lower
+    if not keyword.isascii():
         return keyword in title_lower
     return re.search(r"\b" + re.escape(keyword) + r"\b", title_lower) is not None
 
@@ -128,36 +135,46 @@ ROLE_KEYWORDS = {
         "backend", "frontend", "fullstack", "full-stack", "ios", "android",
         "mobile", "security engineer", "qa", "test engineer", "infrastructure",
         "of engineering", "head of engineering", "cto",
+        # Chinese keywords (substring match — no word boundaries in CJK)
+        # "工程" alone catches 工程師/工程主管/工程經理 etc.
+        "工程", "開發", "程式設計", "架構師", "資料科學", "後端", "前端",
+        "全端", "研發",
     ],
     "product": [
         "product manager", "product owner", "tpm", "technical program manager",
         "product lead", "group product manager", "chief product",
         "of product", "head of product", "cpo",
+        "產品經理", "產品負責", "產品企劃",
     ],
     "design": [
         "designer", "ux", "ui", "visual designer", "product designer",
         "design lead", "creative director",
         "of design", "head of design",
+        "設計師", "設計總監", "視覺設計", "使用者體驗",
     ],
     "marketing": [
         "marketing", "growth", "content", "seo", "brand", "demand generation",
         "performance marketing", "community manager",
         "of marketing", "head of marketing", "cmo",
+        "行銷", "品牌", "成長", "內容", "社群經營",
     ],
     "sales": [
         "sales", "account executive", "bdr", "sdr", "revenue", "account manager",
         "business development",
         "of sales", "head of sales", "cro",
+        "業務", "銷售", "客戶經理", "商務開發", "業務開發",
     ],
     "operations": [
         "operations", "program manager", "chief of staff", "analyst",
         "business operations", "revenue operations",
         "of operations", "head of operations", "coo",
+        "營運", "專案經理", "幕僚長",
     ],
     "finance": [
         "accountant", "accounting", "finance", "financial", "controller",
         "treasurer", "auditor", "bookkeeper", "fp&a", "financial analyst",
         "of finance", "head of finance",
+        "會計", "財務", "出納", "稽核", "財務長",
     ],
     "hr-people": [
         "recruiter", "talent acquisition", "hr business partner", "hrbp",
@@ -165,6 +182,7 @@ ROLE_KEYWORDS = {
         "talent management", "compensation", "learning and development",
         "l&d specialist", "chro", "of people", "head of people",
         "of hr", "head of hr",
+        "人資", "人力資源", "招募", "培訓", "薪酬",
     ],
     "customer-success": [
         # Note: "account manager" is in sales (earlier iteration wins).
@@ -174,25 +192,32 @@ ROLE_KEYWORDS = {
         "customer experience", "technical support",
         "implementation specialist", "onboarding specialist",
         "of customer success", "head of customer success",
+        "客戶成功", "客戶支援", "客服", "導入顧問",
     ],
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
         "ceo", "cfo", "lead", "principal",
+        # Chinese titles that are leadership-only when no functional area matches
+        # (e.g. "總經理", "執行長"). Role-specific Chinese titles like "工程主管"
+        # should match their functional category first; "主管" alone falls here.
+        "總經理", "執行長", "副總", "主管",
     ],
 }
 
 # Seniority detection keywords — single tokens get \b word-boundary match;
 # multi-word phrases use substring match. Roman-numeral level markers are
 # treated as standalone tokens. C-suite acronyms are checked in detect_seniority.
+# CJK keywords use substring match (see keyword_in_title).
 SENIORITY_KEYWORDS = {
-    "junior": ["junior", "entry", "associate", "intern", "grad", "i"],
-    "mid": ["mid", "ii"],
-    "senior": ["senior", "sr", "iii"],
-    "staff": ["staff", "principal", "distinguished", "iv"],
-    "manager": ["manager", "lead"],
-    "director": ["director", "head of"],
+    "junior": ["junior", "entry", "associate", "intern", "grad", "i",
+               "初級", "新進", "實習"],
+    "mid": ["mid", "ii", "中級"],
+    "senior": ["senior", "sr", "iii", "資深", "高級"],
+    "staff": ["staff", "principal", "distinguished", "iv", "首席", "正職"],
+    "manager": ["manager", "lead", "主任", "組長", "經理", "主管"],
+    "director": ["director", "head of", "總監", "處長", "協理"],
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
-           "cfo", "coo", "cro"],
+           "cfo", "coo", "cro", "副總", "執行長", "總經理", "財務長"],
 }
 
 # Competency definitions
