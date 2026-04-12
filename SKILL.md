@@ -3,12 +3,13 @@ name: behavioral-interview
 description: >
   Generate tailored behavioral interview question banks, conduct structured
   interviews, and produce candidate analysis reports. Use when preparing
-  behavioral or competency-based interview questions for a specific job title
-  or role, when conducting a structured behavioral interview session, when
-  evaluating candidate responses using the STAR method, or when generating
-  a post-interview assessment report. Relevant when the user mentions
-  interview preparation, hiring, candidate evaluation, competency assessment,
-  STAR method, or behavioral questions — even without explicitly naming
+  behavioral or competency-based interview questions for a specific job title,
+  role, or LinkedIn job/profile URL; when conducting a structured behavioral
+  interview session; when evaluating candidate responses using the STAR
+  method; or when generating a post-interview assessment report. Relevant
+  when the user mentions interview preparation, hiring, candidate evaluation,
+  competency assessment, STAR method, behavioral questions, or shares a
+  LinkedIn URL and wants interview prep — even without explicitly naming
   "behavioral interview."
 license: MIT
 metadata:
@@ -32,16 +33,36 @@ Generate role-specific behavioral interview question banks, guide structured int
 
 ### Workflow 1: Generate Question Bank
 
-**Trigger**: User provides a job title (e.g., from LinkedIn) and wants interview questions.
+**Trigger**: User provides a job title (plain text OR a LinkedIn URL) and wants interview questions.
 
-1. Extract the job title, seniority level, and industry from user input
+#### Input forms
+
+| Input | How to handle |
+|---|---|
+| Plain job title ("Senior Software Engineer") | Use directly — pass to `--title` |
+| LinkedIn **jobs** URL (`linkedin.com/jobs/view/...`) | Pass to `--linkedin-url`; the script parses the slug to extract title and company (no network fetch) |
+| LinkedIn **profile** URL (`linkedin.com/in/...`) | URL structure does **not** contain the title. Use your web tools (WebFetch / browser) to load the page, read the current role from the profile, then pass it as `--title`. If no web tool is available, ask the user for the title directly. |
+| LinkedIn **company** URL (`linkedin.com/company/...`) | Ask which role at the company they are interviewing for, then pass `--title` |
+
+**Important**: The skill never fetches LinkedIn pages itself — LinkedIn's Terms of Service prohibit automated scraping. URL parsing is done purely on the URL structure. Any page fetching is the calling agent's responsibility, using its own sanctioned tools.
+
+#### Steps
+
+1. Extract the job title, seniority level, and industry from user input (see input forms above)
 2. Read [references/competency-matrix.md](references/competency-matrix.md) to identify the top 5-7 competencies for the role
 3. For each competency, generate 2-3 behavioral questions in STAR format
 4. Include follow-up probing questions for each main question
 5. Use the template in [assets/question-bank-template.md](assets/question-bank-template.md) for output format
 6. Run the generation script for structured output:
    ```bash
-   uv run scripts/generate-questions.py --title "Job Title" --level "senior" --industry "tech"
+   # Option A: plain title
+   uv run scripts/generate-questions.py --title "Senior Software Engineer" --level senior --industry tech
+
+   # Option B: LinkedIn jobs URL (slug parsed automatically)
+   uv run scripts/generate-questions.py --linkedin-url "https://www.linkedin.com/jobs/view/senior-software-engineer-at-google-1234567890"
+
+   # Option C: preview what the URL parses to, without generating questions
+   uv run scripts/generate-questions.py --linkedin-url "<url>" --parse-url-only
    ```
 
 **Competency selection guidelines:**
@@ -111,6 +132,8 @@ Generate role-specific behavioral interview question banks, guide structured int
 
 ## Gotchas
 
+- **Never scrape LinkedIn directly**: LinkedIn's ToS prohibits automated scraping, and profile pages require login. Use `--linkedin-url` for URL-structure parsing only, or have the calling agent use its sanctioned web tools (WebFetch, browser automation) when page content is needed.
+- **LinkedIn URL slug ≠ exact title**: The parsed title from a jobs URL slug is an approximation ("Senior Software Engineer" may come back as "Senior Software Engineer" but edge cases like localized characters or abbreviations can drift). Always show the parsed result to the user and let them override with `--title`.
 - **LinkedIn titles vary wildly**: "Software Engineer" at a startup vs. FAANG implies very different competency expectations. Always ask for company context or team size if unclear.
 - **Seniority mapping is ambiguous**: "Senior" means different things across companies. Use years of experience or scope of responsibility as secondary signals.
 - **Cultural fit questions are not behavioral questions**: Keep questions focused on past behavior ("Tell me about a time..."), not hypotheticals ("What would you do if...").
@@ -130,7 +153,9 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 
 | Task | Command |
 |------|---------|
-| Generate question bank | `uv run scripts/generate-questions.py --title "TITLE" --level LEVEL` |
+| Generate question bank (title) | `uv run scripts/generate-questions.py --title "TITLE" --level LEVEL` |
+| Generate question bank (LinkedIn URL) | `uv run scripts/generate-questions.py --linkedin-url "https://linkedin.com/jobs/view/..."` |
+| Preview LinkedIn URL parsing | `uv run scripts/generate-questions.py --linkedin-url URL --parse-url-only` |
 | Start a new interview record | `uv run scripts/record-interview.py --new --candidate NAME --role TITLE --interviewer YOU --output record.json` |
 | Add a response | `uv run scripts/record-interview.py --add-response -i record.json --question "..." --competency NAME --score N --star 1111 --summary "..."` |
 | Validate a record | `uv run scripts/record-interview.py --validate record.json` |

@@ -26,6 +26,89 @@ import sys
 from pathlib import Path
 
 
+def parse_linkedin_url(url: str) -> dict | None:
+    """Extract structured info from a LinkedIn URL without fetching the page.
+
+    Returns a dict with keys:
+        url_type: "jobs" | "profile" | "company" | "unknown"
+        title: extracted job title (for jobs URLs with a slug), or None
+        company: extracted company (for jobs URLs), or None
+        hint: str — guidance for the caller on what to do next
+
+    Does NOT hit the network. LinkedIn ToS forbids automated scraping, so
+    this parser only extracts what can be read from the URL structure itself.
+    For URLs where a title can't be derived (e.g. profile URLs), the caller
+    is expected to fetch the page via whatever tools the running agent has
+    (WebFetch, browser automation) or ask the user to paste the title.
+    """
+    url = url.strip()
+    # Basic shape check
+    m = re.match(r"^https?://([a-z]{2,3}\.)?linkedin\.com/(.+)$", url, re.IGNORECASE)
+    if not m:
+        return None
+    path = m.group(2).rstrip("/")
+    parts = path.split("?")[0].split("#")[0].split("/")
+    # Jobs URL: /jobs/view/<slug>-<id> or /jobs/view/<id>
+    if len(parts) >= 3 and parts[0] == "jobs" and parts[1] == "view":
+        slug = parts[2]
+        # Slug format is typically "senior-software-engineer-at-google-inc-1234567890"
+        # Strip trailing numeric id
+        slug_no_id = re.sub(r"-\d+$", "", slug)
+        title = None
+        company = None
+        if "-at-" in slug_no_id:
+            title_slug, _, company_slug = slug_no_id.partition("-at-")
+            title = title_slug.replace("-", " ").title()
+            company = company_slug.replace("-", " ").title()
+        elif slug_no_id and not slug_no_id.isdigit():
+            title = slug_no_id.replace("-", " ").title()
+        return {
+            "url_type": "jobs",
+            "title": title,
+            "company": company,
+            "hint": (
+                "Parsed job title from URL slug. If the title looks wrong, "
+                "pass --title directly with the correct text."
+                if title else
+                "Could not parse a slug from this jobs URL. Have your agent "
+                "fetch the page and re-run with --title."
+            ),
+        }
+    # Profile URL: /in/<username>
+    if len(parts) >= 2 and parts[0] == "in":
+        return {
+            "url_type": "profile",
+            "title": None,
+            "company": None,
+            "hint": (
+                "LinkedIn profile URLs don't expose the job title in the URL "
+                "itself. Have your agent fetch the page (WebFetch or browser) "
+                "and re-run with --title, or ask the user for the current "
+                "job title directly."
+            ),
+        }
+    # Company URL: /company/<slug>
+    if len(parts) >= 2 and parts[0] == "company":
+        return {
+            "url_type": "company",
+            "title": None,
+            "company": parts[1].replace("-", " ").title(),
+            "hint": (
+                "Company URL. Ask the user which role at this company they "
+                "are interviewing for, then re-run with --title."
+            ),
+        }
+    return {
+        "url_type": "unknown",
+        "title": None,
+        "company": None,
+        "hint": (
+            "Unrecognized LinkedIn URL shape. Ask the user for the target "
+            "job title as text and re-run with --title."
+        ),
+    }
+
+
 def keyword_in_title(keyword: str, title_lower: str) -> bool:
     """Match a keyword against a lowercased title with word-boundary semantics.
 
@@ -726,12 +809,16 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--title", help="Job title (e.g., 'Senior Software Engineer')")
+    parser.add_argument("--linkedin-url", help="LinkedIn job-posting or profile URL; the script parses "
+                                                "the URL structure only and never fetches the page.")
     parser.add_argument("--level", help="Seniority level (junior, mid, senior, staff, manager, director, vp)")
     parser.add_argument("--industry", default="general", help="Industry context (default: general)")
     parser.add_argument("--output", "-o", help="Output file path (default: stdout)")
     parser.add_argument("--json", action="store_true", help="Output as JSON instead of Markdown")
     parser.add_argument("--list-roles", action="store_true", help="List available role categories")
     parser.add_argument("--list-competencies", action="store_true", help="List all competencies")
+    parser.add_argument("--parse-url-only", action="store_true",
+                        help="Parse --linkedin-url and print the extracted fields as JSON, then exit.")
 
     args = parser.parse_args()
 
@@ -752,8 +839,33 @@ def main():
                 print(f"    - {comp}: {desc}", file=sys.stderr)
         return 0
 
+    # Handle --linkedin-url: try to extract a title from the URL structure
+    url_info = None
+    if args.linkedin_url:
+        url_info = parse_linkedin_url(args.linkedin_url)
+        if url_info is None:
+            print(f"Error: --linkedin-url doesn't look like a LinkedIn URL: {args.linkedin_url}",
+                  file=sys.stderr)
+            return 1
+        if args.parse_url_only:
+            print(json.dumps(url_info, indent=2, ensure_ascii=False))
+            return 0
+        if url_info.get("title") and not args.title:
+            # Use the parsed title as the default
+            args.title = url_info["title"]
+            print(f"Parsed title from LinkedIn URL: {args.title!r}", file=sys.stderr)
+            if url_info.get("company"):
+                print(f"  Company: {url_info['company']}", file=sys.stderr)
+
     if not args.title:
-        print("Error: --title is required. Example: --title 'Senior Software Engineer'", file=sys.stderr)
+        if url_info and not url_info.get("title"):
+            print("Error: Could not extract a job title from the LinkedIn URL.", file=sys.stderr)
+            print(f"  Hint: {url_info['hint']}", file=sys.stderr)
+            print("  You can pass --title directly once you know the target role.", file=sys.stderr)
+            return 1
+        print("Error: --title is required (or pass --linkedin-url for a jobs URL).", file=sys.stderr)
+        print("Example: --title 'Senior Software Engineer'", file=sys.stderr)
+        print("Example: --linkedin-url 'https://www.linkedin.com/jobs/view/senior-software-engineer-at-google-1234567890'", file=sys.stderr)
         print("Use --list-roles to see available role categories.", file=sys.stderr)
         return 1
 
