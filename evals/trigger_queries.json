@@ -1,0 +1,123 @@
+[
+  {
+    "id": "st-en-01",
+    "query": "I have an interview with a candidate for a Senior Software Engineer role tomorrow. Can you help me prepare some behavioral questions?",
+    "should_trigger": true,
+    "rationale": "Explicit ask for behavioral interview prep + job title + time pressure. Canonical trigger."
+  },
+  {
+    "id": "st-en-02",
+    "query": "https://www.linkedin.com/jobs/view/staff-product-manager-at-airbnb-9876543210 — can you help me figure out what to ask this candidate?",
+    "should_trigger": true,
+    "rationale": "LinkedIn jobs URL + interview prep intent. Description explicitly mentions LinkedIn URL triggers."
+  },
+  {
+    "id": "st-en-03",
+    "query": "my boss told me to interview jane next week. she's applying for a data scientist position. any advice on what to ask her?",
+    "should_trigger": true,
+    "rationale": "Casual phrasing without naming 'behavioral'. Description should catch this via hiring/candidate evaluation keywords."
+  },
+  {
+    "id": "st-en-04",
+    "query": "I want to evaluate this engineer using the STAR method — what should I look for in their answers?",
+    "should_trigger": true,
+    "rationale": "Explicit STAR method mention + evaluation. Clear trigger."
+  },
+  {
+    "id": "st-en-05",
+    "query": "We just finished an interview and I need to write up a candidate report. We had scores for leadership, problem solving, and communication. Can you help me structure it?",
+    "should_trigger": true,
+    "rationale": "Post-interview report generation — Workflow 3 of the skill."
+  },
+  {
+    "id": "st-en-06",
+    "query": "I'm hiring a VP of Engineering and want to make sure I ask the right questions about scaling teams. What should I focus on?",
+    "should_trigger": true,
+    "rationale": "Senior hiring + targeted competency (scaling teams = leadership/people competency). Should trigger."
+  },
+  {
+    "id": "st-zh-01",
+    "query": "我明天要面試一個資深後端工程師，可以幫我準備一些行為面試的問題嗎？",
+    "should_trigger": true,
+    "rationale": "中文明確提到行為面試 + 職稱。必觸發。"
+  },
+  {
+    "id": "st-zh-02",
+    "query": "下禮拜要面試一個 Product Manager 候選人，想用 STAR 方法評估，可以幫我規劃嗎？",
+    "should_trigger": true,
+    "rationale": "中文 + STAR 方法 + 面試規劃。應觸發。"
+  },
+  {
+    "id": "st-zh-03",
+    "query": "我剛面試完一位候選人，想寫一份評估報告，可以幫我整理嗎？",
+    "should_trigger": true,
+    "rationale": "中文後段的候選人評估報告生成 — Workflow 3。"
+  },
+  {
+    "id": "st-zh-04",
+    "query": "https://www.linkedin.com/jobs/view/senior-designer-at-shopify-1122334455 幫我針對這個職缺出一些面試題目",
+    "should_trigger": true,
+    "rationale": "中文夾雜 LinkedIn 連結 + 面試題目需求。"
+  },
+
+  {
+    "id": "sn-en-01",
+    "query": "Can you help me fix this Python script that's throwing a KeyError?",
+    "should_trigger": false,
+    "rationale": "Pure debugging task. No interview/hiring context. Should not trigger."
+  },
+  {
+    "id": "sn-en-02",
+    "query": "I'm applying for a new role and need to update my resume. Can you review it?",
+    "should_trigger": false,
+    "rationale": "Resume review is hiring-adjacent but candidate-side, not interviewer-side. Could falsely trigger on 'hiring' keyword."
+  },
+  {
+    "id": "sn-en-03",
+    "query": "Tell me a story about a time you overcame a challenge.",
+    "should_trigger": false,
+    "rationale": "Looks like a behavioral question being asked TO the assistant (role-play), not a request to generate questions. Near-miss."
+  },
+  {
+    "id": "sn-en-04",
+    "query": "How do I structure my LinkedIn profile to get more recruiter views?",
+    "should_trigger": false,
+    "rationale": "LinkedIn-adjacent but career advice for the candidate, not interview prep for HR."
+  },
+  {
+    "id": "sn-en-05",
+    "query": "What's a good STAR schema for my PostgreSQL analytics warehouse?",
+    "should_trigger": false,
+    "rationale": "Keyword 'STAR' but in a data modeling context (star schema). Must not trigger."
+  },
+  {
+    "id": "sn-en-06",
+    "query": "I'm trying to decide whether to accept a job offer from two companies. Can you help me compare?",
+    "should_trigger": false,
+    "rationale": "Career decision assistance, not interview prep. Shares 'job' and 'company' keywords."
+  },
+  {
+    "id": "sn-en-07",
+    "query": "Write me a cover letter for the Staff Engineer role I'm applying for.",
+    "should_trigger": false,
+    "rationale": "Job application writing, candidate-side. Shares 'Staff Engineer' role keyword."
+  },
+  {
+    "id": "sn-en-08",
+    "query": "My team needs to run a 360 performance review. What framework should I use?",
+    "should_trigger": false,
+    "rationale": "Performance review != interview. Shares 'competency/review' concepts but different workflow."
+  },
+  {
+    "id": "sn-zh-01",
+    "query": "可以幫我準備一個面試自我介紹的範本嗎？",
+    "should_trigger": false,
+    "rationale": "中文 — 候選人端的自我介紹，非面試官端的題目準備。易誤觸發關鍵字『面試』。"
+  },
+  {
+    "id": "sn-zh-02",
+    "query": "請幫我寫一份工程師的績效考核文件",
+    "should_trigger": false,
+    "rationale": "中文 — 績效考核非面試，易誤觸發『考核/評估』關鍵字。"
+  }
+]

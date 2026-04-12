@@ -145,9 +145,10 @@ Before diving in, reading [examples/README.md](examples/README.md) gives you a c
 
 ## Available Scripts
 
-- **`scripts/generate-questions.py`** — Generate question bank from job title. Run `--list-roles` / `--list-competencies` for options, `--help` for full flags.
+- **`scripts/generate-questions.py`** — Generate question bank from job title or LinkedIn URL. Run `--list-roles` / `--list-competencies` for options, `--help` for full flags.
 - **`scripts/record-interview.py`** — Build and validate interview record JSON. Supports `--new`, `--add-response`, `--validate`.
 - **`scripts/generate-report.py`** — Produce candidate report from interview record. Supports markdown (default) and `--json` output.
+- **`scripts/eval-triggers.py`** — Validate and score the skill's trigger eval set at `evals/trigger_queries.json`. Supports `--summary`, `--split`, and `--score RESULTS`. See [evals/README.md](evals/README.md) for the full description-optimization loop.
 
 All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ with standard library only).
 

@@ -10,3 +10,5 @@ __pycache__/
 /tmp/
 *-local.md
 *-local.json
+# Regenerable eval splits (produced by scripts/eval-triggers.py --split)
+evals/splits/
