@@ -21,52 +21,75 @@ Exit codes:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
+
+
+def keyword_in_title(keyword: str, title_lower: str) -> bool:
+    """Match a keyword against a lowercased title with word-boundary semantics.
+
+    Multi-word phrases (containing a space) use plain substring match,
+    so "of product" correctly matches "director of product".
+    Single-token keywords use regex \\b word boundaries, so "cto" does
+    NOT match "director" (which contains the letters c-t-o inside the word).
+    """
+    if " " in keyword or "-" in keyword:
+        return keyword in title_lower
+    return re.search(r"\b" + re.escape(keyword) + r"\b", title_lower) is not None
 
 # Role category mapping: keyword -> category
 ROLE_KEYWORDS = {
     "engineering": [
-        "engineer", "developer", "architect", "sre", "devops", "programmer",
-        "data scientist", "ml engineer", "machine learning", "backend", "frontend",
-        "fullstack", "full-stack", "ios", "android", "mobile", "security engineer",
-        "qa", "test engineer", "infrastructure",
+        "engineer", "engineering", "developer", "architect", "sre", "devops",
+        "programmer", "data scientist", "ml engineer", "machine learning",
+        "backend", "frontend", "fullstack", "full-stack", "ios", "android",
+        "mobile", "security engineer", "qa", "test engineer", "infrastructure",
+        "of engineering", "head of engineering", "cto",
     ],
     "product": [
         "product manager", "product owner", "tpm", "technical program manager",
         "product lead", "group product manager", "chief product",
+        "of product", "head of product", "cpo",
     ],
     "design": [
         "designer", "ux", "ui", "visual designer", "product designer",
         "design lead", "creative director",
+        "of design", "head of design",
     ],
     "marketing": [
         "marketing", "growth", "content", "seo", "brand", "demand generation",
         "performance marketing", "community manager",
+        "of marketing", "head of marketing", "cmo",
     ],
     "sales": [
         "sales", "account executive", "bdr", "sdr", "revenue", "account manager",
         "business development",
+        "of sales", "head of sales", "cro",
     ],
     "operations": [
         "operations", "program manager", "chief of staff", "analyst",
         "business operations", "revenue operations", "people operations",
+        "of operations", "head of operations", "coo",
     ],
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
-        "ceo", "cto", "cfo", "coo", "cmo", "lead", "principal",
+        "ceo", "cfo", "lead", "principal",
     ],
 }
 
-# Seniority detection keywords
+# Seniority detection keywords — single tokens get \b word-boundary match;
+# multi-word phrases use substring match. Roman-numeral level markers are
+# treated as standalone tokens. C-suite acronyms are checked in detect_seniority.
 SENIORITY_KEYWORDS = {
-    "junior": ["junior", "entry", "associate", "intern", "i ", "grad"],
-    "mid": ["mid", "ii", "2"],
-    "senior": ["senior", "iii", "sr."],
-    "staff": ["staff", "principal", "iv", "distinguished"],
+    "junior": ["junior", "entry", "associate", "intern", "grad", "i"],
+    "mid": ["mid", "ii"],
+    "senior": ["senior", "sr", "iii"],
+    "staff": ["staff", "principal", "distinguished", "iv"],
     "manager": ["manager", "lead"],
     "director": ["director", "head of"],
-    "vp": ["vp", "vice president", "chief"],
+    "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
+           "cfo", "coo", "cro"],
 }
 
 # Competency definitions
@@ -529,34 +552,42 @@ QUESTION_TEMPLATES = {
 
 
 def detect_role_category(title: str) -> str:
-    """Map a job title to a role category."""
+    """Map a job title to a role category.
+
+    Prefers functional category (engineering, product, etc.) over leadership,
+    so titles like "VP of Engineering" or "Engineering Manager" map to
+    "engineering" — the seniority level separately triggers leadership
+    competencies in select_competencies().
+    """
     title_lower = title.lower()
-    # Leadership check first (more specific — a "Product Manager" matches both, leadership is often more specific)
-    for category in ["leadership"]:
-        for kw in ROLE_KEYWORDS[category]:
-            if kw in title_lower:
-                # But if it's a "Product Manager" we want "product"
-                if "product manager" in title_lower or "product owner" in title_lower:
-                    return "product"
-                return category
+    # Check functional categories first — they carry more signal than "manager"/"vp" alone
     for category, keywords in ROLE_KEYWORDS.items():
         if category == "leadership":
             continue
         for kw in keywords:
-            if kw in title_lower:
+            if keyword_in_title(kw, title_lower):
                 return category
+    # Fall back to leadership only if no functional category matched
+    # (e.g., bare "Manager", "VP", "Director of Strategy")
+    for kw in ROLE_KEYWORDS["leadership"]:
+        if keyword_in_title(kw, title_lower):
+            return "leadership"
     return "operations"  # default fallback
 
 
 def detect_seniority(title: str, explicit: str | None = None) -> str:
-    """Detect seniority level from title or explicit argument."""
+    """Detect seniority level from title or explicit argument.
+
+    Uses word-boundary matching so "ux designer" doesn't match the "i"
+    token for junior, and "iii" only matches as a standalone word.
+    """
     if explicit:
         return explicit.lower()
     title_lower = title.lower()
     # Check in priority order: highest first
     for level in ["vp", "director", "manager", "staff", "senior", "junior", "mid"]:
         for kw in SENIORITY_KEYWORDS[level]:
-            if kw.strip() in title_lower:
+            if keyword_in_title(kw, title_lower):
                 return level
     return "mid"
 
@@ -578,12 +609,24 @@ def select_competencies(category: str, level: str) -> list[str]:
     # For leadership roles, prioritize leadership competencies over IC role competencies
     if level in ("manager", "director", "vp"):
         leadership = list(ROLE_COMPETENCIES.get("leadership", {}).keys())
-        role_specific = leadership[:3] + role_specific[:1]
+        if category == "leadership":
+            # Already leadership category; take top 4 directly
+            role_specific = leadership[:4]
+        else:
+            # Mix leadership with one functional competency
+            role_specific = leadership[:3] + [c for c in role_specific if c not in leadership][:1]
     else:
         # Take top 2-3 role competencies
         role_specific = role_specific[:3]
 
-    return universal + role_specific
+    # Deduplicate while preserving order
+    seen = set()
+    combined = []
+    for c in universal + role_specific:
+        if c not in seen:
+            seen.add(c)
+            combined.append(c)
+    return combined
 
 
 def generate_question_bank(title: str, level: str, industry: str, category: str,
