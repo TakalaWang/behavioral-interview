@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = []
+# ///
+"""
+record-interview.py — Build and validate interview records from structured input.
+
+This script helps agents build well-formed JSON interview records that can be
+passed to generate-report.py. It validates structure, flags missing fields,
+and can merge partial records.
+
+Usage:
+    # Validate an existing record
+    uv run scripts/record-interview.py --validate interview.json
+
+    # Create a new empty record skeleton
+    uv run scripts/record-interview.py --new --candidate "Jane Doe" --role "SWE" \\
+        --interviewer "John" --output interview.json
+
+    # Add a response to an existing record
+    uv run scripts/record-interview.py --add-response \\
+        --input interview.json \\
+        --question "Tell me about..." --competency "ownership" \\
+        --score 4 --star "1111" \\
+        --summary "Described leading a migration" \\
+        --notes "Strong personal ownership"
+
+STAR encoding: 4-char string of 1/0 for situation/task/action/result
+    "1111" = all present
+    "1101" = situation, task, and result present; action missing
+
+Exit codes:
+    0 - Success
+    1 - Invalid arguments
+    2 - Validation failure
+"""
+
+import argparse
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+REQUIRED_RECORD_FIELDS = ["candidate", "role", "interviewer", "date", "responses"]
+REQUIRED_RESPONSE_FIELDS = ["question", "competency", "score"]
+OPTIONAL_RESPONSE_FIELDS = ["star", "summary", "quote", "notes"]
+
+
+def validate(data: dict) -> list[str]:
+    """Validate an interview record. Returns list of error messages."""
+    errors = []
+
+    for field in REQUIRED_RECORD_FIELDS:
+        if field not in data:
+            errors.append(f"Missing required top-level field: '{field}'")
+
+    if "responses" in data:
+        if not isinstance(data["responses"], list):
+            errors.append("'responses' must be an array")
+        else:
+            for i, r in enumerate(data["responses"]):
+                if not isinstance(r, dict):
+                    errors.append(f"Response {i}: must be an object")
+                    continue
+                for field in REQUIRED_RESPONSE_FIELDS:
+                    if field not in r:
+                        errors.append(f"Response {i}: missing '{field}'")
+
+                if "score" in r:
+                    score = r["score"]
+                    if not isinstance(score, (int, float)) or not (1 <= score <= 5):
+                        errors.append(f"Response {i}: 'score' must be 1-5, got {score}")
+
+                if "star" in r:
+                    star = r["star"]
+                    if not isinstance(star, dict):
+                        errors.append(f"Response {i}: 'star' must be an object")
+                    else:
+                        for k in ["situation", "task", "action", "result"]:
+                            if k not in star:
+                                errors.append(f"Response {i}: star missing '{k}'")
+                            elif not isinstance(star[k], bool):
+                                errors.append(f"Response {i}: star.{k} must be boolean")
+
+    return errors
+
+
+def new_record(candidate: str, role: str, interviewer: str,
+               level: str = "mid", date_str: str | None = None) -> dict:
+    """Create a new empty record."""
+    return {
+        "candidate": candidate,
+        "role": role,
+        "level": level,
+        "interviewer": interviewer,
+        "date": date_str or date.today().isoformat(),
+        "responses": [],
+    }
+
+
+def parse_star(star_str: str) -> dict:
+    """Parse a 4-char binary string into STAR dict."""
+    if len(star_str) != 4 or not all(c in "01" for c in star_str):
+        raise ValueError("--star must be a 4-character string of 0/1, e.g. '1110'")
+    keys = ["situation", "task", "action", "result"]
+    return {k: (c == "1") for k, c in zip(keys, star_str)}
+
+
+def add_response(data: dict, question: str, competency: str, score: int,
+                 star: dict | None = None, summary: str = "",
+                 quote: str = "", notes: str = "") -> dict:
+    """Add a response to an interview record."""
+    response = {
+        "question": question,
+        "competency": competency,
+        "score": score,
+    }
+    if star:
+        response["star"] = star
+    if summary:
+        response["summary"] = summary
+    if quote:
+        response["quote"] = quote
+    if notes:
+        response["notes"] = notes
+
+    if "responses" not in data:
+        data["responses"] = []
+    data["responses"].append(response)
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Build and validate interview records",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("--validate", metavar="FILE", help="Validate an existing record file")
+    parser.add_argument("--new", action="store_true", help="Create a new empty record")
+    parser.add_argument("--add-response", action="store_true", help="Add a response to an existing record")
+
+    # Common fields
+    parser.add_argument("--input", "-i", help="Input JSON file path (for --add-response)")
+    parser.add_argument("--output", "-o", help="Output JSON file path (default: stdout)")
+
+    # New record fields
+    parser.add_argument("--candidate", help="Candidate name")
+    parser.add_argument("--role", help="Target role/title")
+    parser.add_argument("--level", default="mid", help="Seniority level (default: mid)")
+    parser.add_argument("--interviewer", help="Interviewer name")
+    parser.add_argument("--date", help="Interview date YYYY-MM-DD (default: today)")
+
+    # Response fields
+    parser.add_argument("--question", help="Question text")
+    parser.add_argument("--competency", help="Competency being evaluated")
+    parser.add_argument("--score", type=int, help="Score 1-5")
+    parser.add_argument("--star", help="STAR presence as 4-char string '1111'")
+    parser.add_argument("--summary", default="", help="Response summary")
+    parser.add_argument("--quote", default="", help="Verbatim quote from candidate")
+    parser.add_argument("--notes", default="", help="Interviewer notes")
+
+    args = parser.parse_args()
+
+    if args.validate:
+        path = Path(args.validate)
+        if not path.exists():
+            print(f"Error: file not found: {args.validate}", file=sys.stderr)
+            return 1
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            print(f"Error: invalid JSON: {e}", file=sys.stderr)
+            return 2
+        errors = validate(data)
+        if errors:
+            print("Validation FAILED:", file=sys.stderr)
+            for e in errors:
+                print(f"  - {e}", file=sys.stderr)
+            return 2
+        print(f"Validation PASSED: {len(data.get('responses', []))} responses", file=sys.stderr)
+        return 0
+
+    if args.new:
+        if not args.candidate or not args.role or not args.interviewer:
+            print("Error: --new requires --candidate, --role, and --interviewer", file=sys.stderr)
+            return 1
+        data = new_record(args.candidate, args.role, args.interviewer, args.level, args.date)
+        output = json.dumps(data, indent=2, ensure_ascii=False)
+        if args.output:
+            Path(args.output).write_text(output, encoding="utf-8")
+            print(f"New record written to {args.output}", file=sys.stderr)
+        else:
+            print(output)
+        return 0
+
+    if args.add_response:
+        if not args.input:
+            print("Error: --add-response requires --input", file=sys.stderr)
+            return 1
+        if not args.question or not args.competency or args.score is None:
+            print("Error: --add-response requires --question, --competency, --score", file=sys.stderr)
+            return 1
+        if not (1 <= args.score <= 5):
+            print("Error: --score must be 1-5", file=sys.stderr)
+            return 1
+
+        path = Path(args.input)
+        if not path.exists():
+            print(f"Error: input not found: {args.input}", file=sys.stderr)
+            return 1
+        data = json.loads(path.read_text(encoding="utf-8"))
+
+        star = None
+        if args.star:
+            try:
+                star = parse_star(args.star)
+            except ValueError as e:
+                print(f"Error: {e}", file=sys.stderr)
+                return 1
+
+        data = add_response(data, args.question, args.competency, args.score,
+                           star=star, summary=args.summary, quote=args.quote, notes=args.notes)
+
+        output = json.dumps(data, indent=2, ensure_ascii=False)
+        out_path = args.output or args.input
+        Path(out_path).write_text(output, encoding="utf-8")
+        print(f"Response added. Record has {len(data['responses'])} responses.", file=sys.stderr)
+        return 0
+
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

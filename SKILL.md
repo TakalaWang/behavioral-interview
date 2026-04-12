@@ -1,0 +1,141 @@
+---
+name: behavioral-interview
+description: >
+  Generate tailored behavioral interview question banks, conduct structured
+  interviews, and produce candidate analysis reports. Use when preparing
+  behavioral or competency-based interview questions for a specific job title
+  or role, when conducting a structured behavioral interview session, when
+  evaluating candidate responses using the STAR method, or when generating
+  a post-interview assessment report. Relevant when the user mentions
+  interview preparation, hiring, candidate evaluation, competency assessment,
+  STAR method, or behavioral questions — even without explicitly naming
+  "behavioral interview."
+license: MIT
+metadata:
+  author: takala
+  version: "1.0"
+compatibility: Requires Python 3.10+ and uv for running scripts.
+---
+
+# Behavioral Interview Skill
+
+Generate role-specific behavioral interview question banks, guide structured interview sessions, and produce candidate analysis reports.
+
+## When to Use
+
+- Preparing behavioral interview questions for a specific role or job title
+- Conducting a structured behavioral interview with STAR-method evaluation
+- Evaluating and scoring a candidate's interview responses
+- Generating a post-interview analysis report with hiring recommendations
+
+## Core Workflows
+
+### Workflow 1: Generate Question Bank
+
+**Trigger**: User provides a job title (e.g., from LinkedIn) and wants interview questions.
+
+1. Extract the job title, seniority level, and industry from user input
+2. Read [references/competency-matrix.md](references/competency-matrix.md) to identify the top 5-7 competencies for the role
+3. For each competency, generate 2-3 behavioral questions in STAR format
+4. Include follow-up probing questions for each main question
+5. Use the template in [assets/question-bank-template.md](assets/question-bank-template.md) for output format
+6. Run the generation script for structured output:
+   ```bash
+   uv run scripts/generate-questions.py --title "Job Title" --level "senior" --industry "tech"
+   ```
+
+**Competency selection guidelines:**
+- Map job title to role category (engineering, product, design, marketing, sales, operations, leadership)
+- Adjust competencies by seniority: IC roles emphasize execution competencies; leadership roles emphasize strategic and people competencies
+- Include 1-2 role-specific competencies and 3-5 universal competencies
+
+### Workflow 2: Conduct Interview Session
+
+**Trigger**: User wants to conduct or simulate a behavioral interview.
+
+1. Load the question bank (from Workflow 1 or user-provided)
+2. Present questions one at a time with evaluation criteria
+3. For each question:
+   - Present the question and its competency context
+   - Record the candidate's response (user provides notes or transcription)
+   - Evaluate using STAR completeness: Did they describe Situation, Task, Action, Result?
+   - Suggest follow-up probes for incomplete STAR elements
+4. Track progress through the question bank
+5. Use [assets/interview-record-template.md](assets/interview-record-template.md) for structured recording
+
+**Recording format per question:**
+```markdown
+### Q[N]: [Question text]
+**Competency**: [competency name]
+**STAR Assessment**:
+- Situation: [present/absent] — [brief note]
+- Task: [present/absent] — [brief note]
+- Action: [present/absent] — [brief note]
+- Result: [present/absent] — [brief note]
+**Score**: [1-5]
+**Notes**: [interviewer observations]
+```
+
+### Workflow 3: Generate Analysis Report
+
+**Trigger**: User has completed an interview and wants a candidate report.
+
+1. Collect all interview records from the session
+2. Read [references/scoring-rubric.md](references/scoring-rubric.md) for evaluation criteria
+3. For each competency, compute:
+   - Average score across related questions
+   - STAR completeness rate
+   - Key strengths and concerns observed
+4. Generate the report using [assets/report-template.md](assets/report-template.md)
+5. Run the report generation script:
+   ```bash
+   uv run scripts/generate-report.py --input interview-record.json --output report.md
+   ```
+
+**Report sections:**
+- Executive Summary: overall recommendation (Strong Hire / Hire / No Hire / Strong No Hire)
+- Competency Breakdown: per-competency scores with evidence
+- STAR Analysis: response quality patterns
+- Strengths & Development Areas
+- Hiring Recommendation with rationale
+
+## Scoring Scale
+
+| Score | Label | Description |
+|-------|-------|-------------|
+| 5 | Exceptional | Exceeds expectations with concrete, impactful examples |
+| 4 | Strong | Clear STAR responses with meaningful results |
+| 3 | Adequate | Complete STAR but lacks depth or impact |
+| 2 | Below Average | Incomplete STAR, vague, or hypothetical responses |
+| 1 | Insufficient | Cannot provide relevant examples |
+
+## Gotchas
+
+- **LinkedIn titles vary wildly**: "Software Engineer" at a startup vs. FAANG implies very different competency expectations. Always ask for company context or team size if unclear.
+- **Seniority mapping is ambiguous**: "Senior" means different things across companies. Use years of experience or scope of responsibility as secondary signals.
+- **Cultural fit questions are not behavioral questions**: Keep questions focused on past behavior ("Tell me about a time..."), not hypotheticals ("What would you do if...").
+- **One question per competency is not enough**: Use 2-3 questions per critical competency to avoid single-point-of-failure evaluation.
+- **Follow-up probes are essential**: Candidates often give rehearsed surface answers. The probes reveal depth and authenticity.
+- **Bilingual context**: When the interview is conducted in 中文, translate question stems but keep competency terms in English for consistency with HR systems.
+
+## Available Scripts
+
+- **`scripts/generate-questions.py`** — Generate question bank from job title. Run `--list-roles` / `--list-competencies` for options, `--help` for full flags.
+- **`scripts/record-interview.py`** — Build and validate interview record JSON. Supports `--new`, `--add-response`, `--validate`.
+- **`scripts/generate-report.py`** — Produce candidate report from interview record. Supports markdown (default) and `--json` output.
+
+All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ with standard library only).
+
+## Quick Reference
+
+| Task | Command |
+|------|---------|
+| Generate question bank | `uv run scripts/generate-questions.py --title "TITLE" --level LEVEL` |
+| Start a new interview record | `uv run scripts/record-interview.py --new --candidate NAME --role TITLE --interviewer YOU --output record.json` |
+| Add a response | `uv run scripts/record-interview.py --add-response -i record.json --question "..." --competency NAME --score N --star 1111 --summary "..."` |
+| Validate a record | `uv run scripts/record-interview.py --validate record.json` |
+| Generate report | `uv run scripts/generate-report.py --input record.json --output report.md` |
+| Competency lookup | Read `references/competency-matrix.md` |
+| Question library (100+) | Read `references/question-library.md` |
+| STAR / PARADE guide | Read `references/star-method.md` |
+| Scoring rubric | Read `references/scoring-rubric.md` |

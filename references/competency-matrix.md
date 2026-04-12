@@ -1,0 +1,113 @@
+# Competency Matrix by Role Category
+
+Use this matrix to select 5-7 competencies for a given job title. Map the job title to a role category, then select competencies based on seniority level.
+
+## Role Category Mapping
+
+| Keywords in Title | Category |
+|---|---|
+| Engineer, Developer, Architect, SRE, DevOps, Data Scientist, ML Engineer | Engineering |
+| Product Manager, Product Owner, TPM | Product |
+| Designer, UX, UI, Design Lead | Design |
+| Marketing, Growth, Content, SEO, Brand | Marketing |
+| Sales, Account Executive, BDR, SDR, Revenue | Sales |
+| Operations, Program Manager, Chief of Staff, Analyst | Operations |
+| Manager, Director, VP, Head of, C-suite, Lead (people mgmt) | Leadership |
+
+## Universal Competencies (select 3-5)
+
+These apply across all roles. Adjust emphasis by seniority.
+
+| Competency | IC Focus | Leadership Focus |
+|---|---|---|
+| **Communication** | Explaining technical concepts clearly | Aligning stakeholders, influencing without authority |
+| **Problem Solving** | Breaking down ambiguous problems | Setting problem-solving frameworks for teams |
+| **Collaboration** | Working effectively in cross-functional teams | Building collaborative team cultures |
+| **Adaptability** | Handling changing requirements gracefully | Leading through organizational change |
+| **Ownership** | Taking initiative on tasks beyond scope | Driving accountability across teams |
+| **Growth Mindset** | Seeking feedback, learning from mistakes | Developing talent, coaching |
+| **Conflict Resolution** | Resolving technical disagreements | Mediating team conflicts, navigating politics |
+
+## Role-Specific Competencies (select 1-3)
+
+### Engineering
+| Competency | Description |
+|---|---|
+| **Technical Decision Making** | Evaluating trade-offs, choosing appropriate solutions |
+| **System Design** | Designing scalable, maintainable systems |
+| **Code Quality** | Writing clean, tested, reviewable code |
+| **Debugging & Incident Response** | Systematic troubleshooting under pressure |
+| **Technical Mentorship** | Leveling up teammates through code review and pairing |
+
+### Product
+| Competency | Description |
+|---|---|
+| **Customer Empathy** | Deep understanding of user needs and pain points |
+| **Prioritization** | Making data-informed trade-off decisions |
+| **Strategic Thinking** | Connecting product decisions to business outcomes |
+| **Stakeholder Management** | Balancing competing interests across teams |
+| **Data-Driven Decision Making** | Using metrics to validate hypotheses |
+
+### Design
+| Competency | Description |
+|---|---|
+| **Design Thinking** | Applying human-centered design processes |
+| **User Research** | Translating research insights into design decisions |
+| **Visual Communication** | Presenting design rationale to non-designers |
+| **Design Systems** | Building and maintaining scalable design systems |
+| **Iteration** | Incorporating feedback and iterating rapidly |
+
+### Marketing
+| Competency | Description |
+|---|---|
+| **Creative Strategy** | Developing compelling narratives and campaigns |
+| **Analytical Thinking** | Measuring and optimizing campaign performance |
+| **Audience Understanding** | Segmenting and targeting effectively |
+| **Cross-Channel Execution** | Coordinating across multiple marketing channels |
+| **Brand Stewardship** | Maintaining brand consistency and voice |
+
+### Sales
+| Competency | Description |
+|---|---|
+| **Relationship Building** | Developing trust with prospects and clients |
+| **Negotiation** | Finding mutually beneficial outcomes |
+| **Pipeline Management** | Forecasting and managing deal flow |
+| **Objection Handling** | Addressing concerns with empathy and evidence |
+| **Customer Success Orientation** | Ensuring long-term value beyond the deal |
+
+### Operations
+| Competency | Description |
+|---|---|
+| **Process Optimization** | Identifying and eliminating inefficiencies |
+| **Cross-Functional Coordination** | Orchestrating work across multiple teams |
+| **Risk Management** | Anticipating and mitigating operational risks |
+| **Execution Rigor** | Delivering complex projects on time and scope |
+| **Systems Thinking** | Understanding how changes cascade through the organization |
+
+## Seniority Adjustments
+
+### Junior / Entry-Level (0-2 years)
+- Emphasize: Growth Mindset, Collaboration, Communication
+- De-emphasize: Strategic Thinking, Stakeholder Management
+- Questions focus on: learning moments, team contributions, handling feedback
+
+### Mid-Level (3-5 years)
+- Emphasize: Problem Solving, Ownership, role-specific competencies
+- Questions focus on: independent contributions, technical decisions, cross-team work
+
+### Senior (6-10 years)
+- Emphasize: Technical Decision Making, Mentorship, Conflict Resolution
+- Questions focus on: leading initiatives, influencing outcomes, handling ambiguity
+
+### Staff / Principal (10+ years)
+- Emphasize: Strategic Thinking, Organizational Impact, Technical Vision
+- Questions focus on: company-wide impact, long-term decision making, setting direction
+
+### Manager / Director
+- Emphasize: all Leadership Focus competencies
+- Add: Team Building, Performance Management, Organizational Design
+- Questions focus on: people development, team outcomes, navigating organizational challenges
+
+### VP / Executive
+- Emphasize: Strategic Vision, Board Communication, Culture Building
+- Questions focus on: transformational leadership, market-level decisions, crisis management

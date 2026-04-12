@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+*.swp
+*.bak
+.DS_Store
+# Local test fixtures
+/tmp/
+*-local.md
+*-local.json
