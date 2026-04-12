@@ -1193,6 +1193,34 @@ def main():
     parser = argparse.ArgumentParser(
         description="Generate a behavioral interview question bank",
         formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""\
+Examples:
+  # Generate a question bank from a plain title
+  %(prog)s --title "Senior Software Engineer" --level senior --industry tech
+
+  # Generate from a LinkedIn job-posting URL (slug parsed automatically)
+  %(prog)s --linkedin-url "https://www.linkedin.com/jobs/view/senior-software-engineer-at-google-1234567890"
+
+  # Preview what the URL parses to without generating questions
+  %(prog)s --linkedin-url "<url>" --parse-url-only
+
+  # Generate in Traditional Chinese (台灣 HR 使用者首選)
+  %(prog)s --title "Staff Backend Engineer" --lang zh-TW
+
+  # Write the output to a file instead of stdout
+  %(prog)s --title "Product Manager" --output question-bank.md
+
+  # Structured JSON output (pipe to jq, etc.)
+  %(prog)s --title "UX Designer" --json
+
+  # Explore what's available
+  %(prog)s --list-roles
+  %(prog)s --list-competencies
+
+Tip: seniority level and role category are auto-detected from the title.
+Use --level to override, e.g. "Senior Accountant" is detected as finance/senior,
+but you can force --level mid if the candidate has less experience than the title suggests.
+""",
     )
     parser.add_argument("--title", help="Job title (e.g., 'Senior Software Engineer')")
     parser.add_argument("--linkedin-url", help="LinkedIn job-posting or profile URL; the script parses "

@@ -143,6 +143,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Load and analyze behavioral-interview trigger eval queries",
         formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""\
+Examples:
+  # Show coverage summary of the trigger eval set
+  %(prog)s --summary
+
+  # Split queries 60/40 into train and validation (seeded, reproducible)
+  %(prog)s --split --out-dir evals/splits
+
+  # Score external runner results (trigger counts per query)
+  # Input format: [{"id": "st-en-01", "triggers": 3, "runs": 3}, ...]
+  %(prog)s --score runner-results.json
+
+Note: this script does NOT invoke an agent. Run the actual trigger eval in your
+agent client (Claude Code, Cursor, etc.), collect per-query trigger counts,
+then pipe them here with --score to compute pass rates.
+
+See evals/README.md for the full description-optimization loop.
+""",
     )
     parser.add_argument("--summary", action="store_true", help="Print coverage summary")
     parser.add_argument("--split", action="store_true", help="Write train/validation split files")

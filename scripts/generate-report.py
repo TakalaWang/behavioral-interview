@@ -308,6 +308,32 @@ def main():
     parser = argparse.ArgumentParser(
         description="Generate a candidate analysis report from interview records",
         formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""\
+Examples:
+  # Generate a markdown report from an interview record
+  %(prog)s --input jane-interview.json --output jane-report.md
+
+  # Print to stdout instead of a file
+  %(prog)s --input jane-interview.json
+
+  # Get just the statistics as JSON (e.g. to pipe into dashboards)
+  %(prog)s --input jane-interview.json --json
+
+  # See what the input JSON should look like
+  %(prog)s --example
+
+The report includes: overall score, hiring recommendation (Strong Hire..No Hire),
+per-competency breakdown sorted by score, STAR completeness analysis, strengths,
+development areas, and suggested next steps.
+
+Recommendation thresholds (overall avg):
+  ≥ 4.0  Strong Hire
+  3.5-3.9 Hire
+  3.0-3.4 Lean Hire
+  2.5-2.9 Lean No Hire
+  < 2.5  No Hire
+Critical competency < 2.0 overrides to No Hire regardless of overall.
+""",
     )
     parser.add_argument("--input", "-i", help="Input JSON file path")
     parser.add_argument("--output", "-o", help="Output markdown file (default: stdout)")

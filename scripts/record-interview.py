@@ -135,6 +135,35 @@ def main():
     parser = argparse.ArgumentParser(
         description="Build and validate interview records",
         formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""\
+Examples:
+  # Start a new empty record for a candidate
+  %(prog)s --new \\
+      --candidate "Jane Doe" \\
+      --role "Staff Backend Engineer" \\
+      --interviewer "Alex Chen" \\
+      --output jane-interview.json
+
+  # Add a response to an existing record
+  # STAR is a 4-char string of 0/1 for situation/task/action/result
+  %(prog)s --add-response -i jane-interview.json \\
+      --question "Tell me about a complex technical decision you made." \\
+      --competency "technical-decision-making" \\
+      --score 4 --star "1111" \\
+      --summary "Evaluated 3 database options with POCs" \\
+      --quote "I built a proof of concept for three options before recommending Postgres." \\
+      --notes "Clear methodology, quantified impact"
+
+  # Validate the record structure (run before generate-report.py)
+  %(prog)s --validate jane-interview.json
+
+STAR encoding:
+  "1111" = all four elements present (situation/task/action/result)
+  "1110" = missing result
+  "1010" = only situation and action described
+
+Workflow: --new → repeat --add-response → --validate → pass to generate-report.py
+""",
     )
     parser.add_argument("--validate", metavar="FILE", help="Validate an existing record file")
     parser.add_argument("--new", action="store_true", help="Create a new empty record")
