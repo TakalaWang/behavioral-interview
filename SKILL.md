@@ -66,7 +66,7 @@ Generate role-specific behavioral interview question banks, guide structured int
    uv run scripts/generate-questions.py --title "Senior Software Engineer" --lang zh-TW
    ```
 
-**Language**: Default is English. Pass `--lang zh-TW` to emit Traditional Chinese labels and universal-competency question templates. Role-specific competencies fall back to English with a visible footnote — this is incremental coverage, not a bug. Keep competency names themselves in English (they're used as keys in interview records and reports, and translating them would break the record → report pipeline).
+**Language**: Default is English. Pass `--lang zh-TW` to emit Traditional Chinese labels and question templates. Coverage by role category: engineering and product are fully translated (including role-specific questions); universal competencies are translated for all roles; finance / hr-people / customer-success / design / marketing / sales / operations / leadership still fall back to English on role-specific questions with a visible footnote. Keep competency names themselves in English (they're used as keys in interview records and reports, and translating them would break the record → report pipeline). `generate-report.py` also supports `--lang zh-TW` for Chinese report output.
 
 **Competency selection guidelines:**
 - Map job title to role category (engineering, product, design, marketing, sales, operations, leadership)
@@ -172,6 +172,7 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 | Add a response | `uv run scripts/record-interview.py --add-response -i record.json --question "..." --competency NAME --score N --star 1111 --summary "..."` |
 | Validate a record | `uv run scripts/record-interview.py --validate record.json` |
 | Generate report | `uv run scripts/generate-report.py --input record.json --output report.md` |
+| Generate report in 繁體中文 | `uv run scripts/generate-report.py --input record.json --lang zh-TW --output report.md` |
 | Competency lookup | Read `references/competency-matrix.md` |
 | Question library (100+) | Read `references/question-library.md` |
 | STAR / PARADE guide | Read `references/star-method.md` |

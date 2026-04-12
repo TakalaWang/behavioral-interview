@@ -133,8 +133,11 @@ def compute_star_stats(responses: list[dict]) -> dict:
 
 
 def compute_recommendation(overall_avg: float, competency_scores: dict) -> tuple[str, str]:
-    """Compute hiring recommendation and rationale."""
-    # Check for critical competency failure
+    """Compute hiring recommendation label + rationale.
+
+    Always returns English internal keys. Callers that want localized
+    display text should pass the label through RECOMMENDATION_LOCALIZED.
+    """
     critical_failures = [
         comp for comp, data in competency_scores.items()
         if data["avg_score"] < 2.0
@@ -166,6 +169,170 @@ def compute_recommendation(overall_avg: float, competency_scores: dict) -> tuple
     return label, rationale
 
 
+# Markdown rendering labels for report sections, keyed by language.
+REPORT_LABELS = {
+    "en": {
+        "report_title": "Candidate Interview Analysis Report",
+        "overview": "Overview",
+        "field": "Field",
+        "value": "Value",
+        "candidate": "Candidate",
+        "target_role": "Target Role",
+        "seniority_level": "Seniority Level",
+        "interview_date": "Interview Date",
+        "interviewers": "Interviewer(s)",
+        "overall_score": "Overall Score",
+        "recommendation": "Recommendation",
+        "executive_summary": "Executive Summary",
+        "exec_interviewed_for": "{candidate} interviewed for the {role} position ({level} level).",
+        "exec_strengths": "Demonstrated strength in: {list}.",
+        "exec_concerns": "Areas of concern include: {list}.",
+        "exec_avg": "Overall average score: {avg}/5.00.",
+        "competency_breakdown": "Competency Breakdown",
+        "questions_asked": "Questions asked",
+        "range": "Range",
+        "star_completeness": "STAR completeness",
+        "key_evidence": "Key Evidence",
+        "q": "Q",
+        "score": "Score",
+        "no_summary": "No summary",
+        "notes": "Notes",
+        "star_analysis": "STAR Response Quality Analysis",
+        "metric": "Metric",
+        "total_responses": "Total Responses Analyzed",
+        "complete_star_rate": "Complete STAR Rate",
+        "strongest_element": "Strongest Element",
+        "weakest_element": "Weakest Element",
+        "element_breakdown": "Element-by-element breakdown",
+        "strengths": "Strengths",
+        "evidence": "Evidence",
+        "development_areas": "Development Areas",
+        "concern": "Concern",
+        "hiring_recommendation": "Hiring Recommendation",
+        "recommendation_prefix": "Recommendation",
+        "rationale": "Rationale",
+        "suggested_next_steps": "Suggested Next Steps",
+        "next_proceed": "Proceed to next interview round",
+        "next_reference": "Conduct reference checks",
+        "next_validate": "Validate concerns in: {list}",
+        "next_additional_interview": "Additional interview to explore development areas",
+        "next_team_debrief": "Team debrief on fit",
+        "next_share_feedback": "Share specific feedback with recruiting",
+        "next_other_roles": "Consider for other roles if applicable",
+        "footer": "*Report generated from behavioral interview data. Combine with other assessment methods (technical, reference, etc.) for final hiring decision.*",
+        "situation": "Situation",
+        "task": "Task",
+        "action": "Action",
+        "result": "Result",
+    },
+    "zh-TW": {
+        "report_title": "候選人面試分析報告",
+        "overview": "總覽",
+        "field": "欄位",
+        "value": "內容",
+        "candidate": "候選人",
+        "target_role": "目標職位",
+        "seniority_level": "資深程度",
+        "interview_date": "面試日期",
+        "interviewers": "面試官",
+        "overall_score": "總分",
+        "recommendation": "建議",
+        "executive_summary": "評估摘要",
+        "exec_interviewed_for": "{candidate} 參與 {role}({level} 層級)的面試。",
+        "exec_strengths": "表現突出的職能:{list}。",
+        "exec_concerns": "需關注的職能:{list}。",
+        "exec_avg": "總平均分數:{avg}/5.00。",
+        "competency_breakdown": "職能分項評估",
+        "questions_asked": "題目數",
+        "range": "分數範圍",
+        "star_completeness": "STAR 完整度",
+        "key_evidence": "關鍵佐證",
+        "q": "題",
+        "score": "分數",
+        "no_summary": "無摘要",
+        "notes": "備註",
+        "star_analysis": "STAR 回答品質分析",
+        "metric": "指標",
+        "total_responses": "已分析回答數",
+        "complete_star_rate": "STAR 完整率",
+        "strongest_element": "最強元素",
+        "weakest_element": "最弱元素",
+        "element_breakdown": "各元素出現率",
+        "strengths": "優勢",
+        "evidence": "佐證",
+        "development_areas": "發展空間",
+        "concern": "疑慮",
+        "hiring_recommendation": "錄用建議",
+        "recommendation_prefix": "建議",
+        "rationale": "理由",
+        "suggested_next_steps": "建議後續步驟",
+        "next_proceed": "進入下一輪面試",
+        "next_reference": "進行資歷查核 (reference check)",
+        "next_validate": "在後續流程中進一步驗證:{list}",
+        "next_additional_interview": "加開一輪面試深入探討發展空間",
+        "next_team_debrief": "團隊 debrief 討論適配度",
+        "next_share_feedback": "將具體回饋交給招募團隊",
+        "next_other_roles": "評估是否適合其他職位",
+        "footer": "*本報告由行為面試資料產生。最終錄用決策請結合技術面試、資歷查核等其他評估方式。*",
+        "situation": "情境 (Situation)",
+        "task": "任務 (Task)",
+        "action": "行動 (Action)",
+        "result": "結果 (Result)",
+    },
+}
+
+# Recommendation display strings (keyed by lang, then by internal English key)
+RECOMMENDATION_LOCALIZED = {
+    "en": {
+        "Strong Hire": "Strong Hire",
+        "Hire": "Hire",
+        "Lean Hire": "Lean Hire",
+        "Lean No Hire": "Lean No Hire",
+        "No Hire": "No Hire",
+    },
+    "zh-TW": {
+        "Strong Hire": "強力錄用 (Strong Hire)",
+        "Hire": "錄用 (Hire)",
+        "Lean Hire": "傾向錄用 (Lean Hire)",
+        "Lean No Hire": "傾向不錄用 (Lean No Hire)",
+        "No Hire": "不錄用 (No Hire)",
+    },
+}
+
+# Rationale translations (keyed on the English prefix to avoid re-running logic)
+RATIONALE_LOCALIZED_ZH = {
+    "Candidate consistently exceeded expectations across competencies.":
+        "候選人在各項職能上一貫地超越預期。",
+    "Candidate meets expectations with demonstrable strengths.":
+        "候選人符合預期,並展現具體優勢。",
+    "Candidate meets minimum bar; development areas should be monitored.":
+        "候選人達到基本門檻,但有需持續追蹤的發展空間。",
+    "Candidate falls below the bar in multiple areas despite some positives.":
+        "候選人在多個面向低於門檻,雖有部分正面表現。",
+    "Candidate does not meet minimum expectations across evaluated competencies.":
+        "候選人在所評估的職能上未達最低預期。",
+}
+
+
+def localize_rationale(rationale: str, lang: str) -> str:
+    """Translate a rationale string. Handles both standard templates and the
+    dynamic 'Critical failure in: ...' prefix for the override path."""
+    if lang != "zh-TW":
+        return rationale
+    if rationale in RATIONALE_LOCALIZED_ZH:
+        return RATIONALE_LOCALIZED_ZH[rationale]
+    if rationale.startswith("Critical failure in:"):
+        # "Critical failure in: X, Y. One or more competencies scored below the minimum bar (2.0)."
+        import re as _re
+        m = _re.match(r"Critical failure in: (.+?)\. One or more.*", rationale)
+        failures = m.group(1) if m else "—"
+        return (
+            f"關鍵職能不合格:{failures}。"
+            f"有一項以上的職能分數低於最低門檻 (2.0)。"
+        )
+    return rationale
+
+
 def star_rating(score: float) -> str:
     """Convert numeric score to star visualization."""
     full = int(score)
@@ -174,8 +341,8 @@ def star_rating(score: float) -> str:
     return "★" * full + "½" * half + "☆" * empty
 
 
-def generate_report(data: dict) -> str:
-    """Generate the markdown report from interview data."""
+def generate_report(data: dict, lang: str = "en") -> str:
+    """Generate the markdown report from interview data in the requested language."""
     responses = data.get("responses", [])
     if not responses:
         raise ValueError("No responses found in input data")
@@ -187,119 +354,121 @@ def generate_report(data: dict) -> str:
     star_stats = compute_star_stats(responses)
     recommendation, rationale = compute_recommendation(overall_avg, comp_scores)
 
+    L = REPORT_LABELS.get(lang, REPORT_LABELS["en"])
+    rec_display = RECOMMENDATION_LOCALIZED.get(lang, RECOMMENDATION_LOCALIZED["en"]).get(
+        recommendation, recommendation
+    )
+    rationale_display = localize_rationale(rationale, lang)
+
     out = []
-    out.append("# Candidate Interview Analysis Report\n")
-    out.append("## Overview")
-    out.append("| Field | Value |")
+    out.append(f"# {L['report_title']}\n")
+    out.append(f"## {L['overview']}")
+    out.append(f"| {L['field']} | {L['value']} |")
     out.append("|---|---|")
-    out.append(f"| **Candidate** | {data.get('candidate', 'N/A')} |")
-    out.append(f"| **Target Role** | {data.get('role', 'N/A')} |")
-    out.append(f"| **Seniority Level** | {data.get('level', 'N/A')} |")
-    out.append(f"| **Interview Date** | {data.get('date', 'N/A')} |")
-    out.append(f"| **Interviewer(s)** | {data.get('interviewer', 'N/A')} |")
-    out.append(f"| **Overall Score** | {overall_avg:.2f} / 5.00 |")
-    out.append(f"| **Recommendation** | **{recommendation}** |")
+    out.append(f"| **{L['candidate']}** | {data.get('candidate', 'N/A')} |")
+    out.append(f"| **{L['target_role']}** | {data.get('role', 'N/A')} |")
+    out.append(f"| **{L['seniority_level']}** | {data.get('level', 'N/A')} |")
+    out.append(f"| **{L['interview_date']}** | {data.get('date', 'N/A')} |")
+    out.append(f"| **{L['interviewers']}** | {data.get('interviewer', 'N/A')} |")
+    out.append(f"| **{L['overall_score']}** | {overall_avg:.2f} / 5.00 |")
+    out.append(f"| **{L['recommendation']}** | **{rec_display}** |")
     out.append("")
 
     # Executive summary
-    out.append("## Executive Summary\n")
+    out.append(f"## {L['executive_summary']}\n")
     strengths = [c for c, d in comp_scores.items() if d["avg_score"] >= 4.0]
     concerns = [c for c, d in comp_scores.items() if d["avg_score"] < 3.0]
 
     summary_parts = [
-        f"{data.get('candidate', 'The candidate')} interviewed for the "
-        f"{data.get('role', 'target role')} position "
-        f"({data.get('level', 'unspecified')} level)."
+        L["exec_interviewed_for"].format(
+            candidate=data.get("candidate", "The candidate"),
+            role=data.get("role", "target role"),
+            level=data.get("level", "unspecified"),
+        )
     ]
     if strengths:
-        summary_parts.append(
-            f"Demonstrated strength in: {', '.join(strengths)}."
-        )
+        summary_parts.append(L["exec_strengths"].format(list=", ".join(strengths)))
     if concerns:
-        summary_parts.append(
-            f"Areas of concern include: {', '.join(concerns)}."
-        )
-    summary_parts.append(f"Overall average score: {overall_avg:.2f}/5.00.")
+        summary_parts.append(L["exec_concerns"].format(list=", ".join(concerns)))
+    summary_parts.append(L["exec_avg"].format(avg=f"{overall_avg:.2f}"))
     out.append(" ".join(summary_parts))
     out.append("")
 
     # Competency breakdown
-    out.append("## Competency Breakdown\n")
+    out.append(f"## {L['competency_breakdown']}\n")
     sorted_comps = sorted(comp_scores.items(), key=lambda x: -x[1]["avg_score"])
     for comp, data_c in sorted_comps:
         rating = star_rating(data_c["avg_score"])
         out.append(f"### {comp} — {data_c['avg_score']:.2f}/5.00 {rating}")
-        out.append(f"**Questions asked**: {data_c['count']}")
-        out.append(f"**Range**: {data_c['min_score']} - {data_c['max_score']}")
-        out.append(f"**STAR completeness**: {data_c['star_completeness']:.0%}")
+        out.append(f"**{L['questions_asked']}**: {data_c['count']}")
+        out.append(f"**{L['range']}**: {data_c['min_score']} - {data_c['max_score']}")
+        out.append(f"**{L['star_completeness']}**: {data_c['star_completeness']:.0%}")
         out.append("")
-        out.append("**Key Evidence**:")
+        out.append(f"**{L['key_evidence']}**:")
         for r in data_c["responses"]:
-            out.append(f"- **Q**: {r['question']}")
-            out.append(f"  **Score**: {r['score']}/5 — {r.get('summary', 'No summary')}")
+            out.append(f"- **{L['q']}**: {r['question']}")
+            out.append(f"  **{L['score']}**: {r['score']}/5 — {r.get('summary', L['no_summary'])}")
             if r.get("quote"):
                 out.append(f"  > \"{r['quote']}\"")
             if r.get("notes"):
-                out.append(f"  *Notes*: {r['notes']}")
+                out.append(f"  *{L['notes']}*: {r['notes']}")
         out.append("")
 
     # STAR analysis
-    out.append("## STAR Response Quality Analysis\n")
-    out.append("| Metric | Value |")
+    out.append(f"## {L['star_analysis']}\n")
+    out.append(f"| {L['metric']} | {L['value']} |")
     out.append("|---|---|")
-    out.append(f"| **Total Responses Analyzed** | {star_stats['total_responses']} |")
-    out.append(f"| **Complete STAR Rate** | {star_stats['complete_star_rate']:.0%} |")
-    out.append(f"| **Strongest Element** | {star_stats['strongest_element']} ({star_stats['element_rates'].get(star_stats['strongest_element'], 0):.0%}) |")
-    out.append(f"| **Weakest Element** | {star_stats['weakest_element']} ({star_stats['element_rates'].get(star_stats['weakest_element'], 0):.0%}) |")
+    out.append(f"| **{L['total_responses']}** | {star_stats['total_responses']} |")
+    out.append(f"| **{L['complete_star_rate']}** | {star_stats['complete_star_rate']:.0%} |")
+    out.append(f"| **{L['strongest_element']}** | {star_stats['strongest_element']} ({star_stats['element_rates'].get(star_stats['strongest_element'], 0):.0%}) |")
+    out.append(f"| **{L['weakest_element']}** | {star_stats['weakest_element']} ({star_stats['element_rates'].get(star_stats['weakest_element'], 0):.0%}) |")
     out.append("")
-    out.append("**Element-by-element breakdown**:")
+    out.append(f"**{L['element_breakdown']}**:")
     for elem in ["situation", "task", "action", "result"]:
         rate = star_stats["element_rates"].get(elem, 0)
-        out.append(f"- **{elem.capitalize()}**: {rate:.0%}")
+        out.append(f"- **{L[elem]}**: {rate:.0%}")
     out.append("")
 
     # Strengths & development
     if strengths:
-        out.append("## Strengths\n")
+        out.append(f"## {L['strengths']}\n")
         for s in strengths:
             data_s = comp_scores[s]
             out.append(f"**{s}** ({data_s['avg_score']:.1f}/5.0)")
             top_response = max(data_s["responses"], key=lambda r: r["score"])
-            out.append(f"- Evidence: {top_response.get('summary', 'N/A')}")
+            out.append(f"- {L['evidence']}: {top_response.get('summary', 'N/A')}")
             out.append("")
 
     if concerns:
-        out.append("## Development Areas\n")
+        out.append(f"## {L['development_areas']}\n")
         for c in concerns:
             data_c = comp_scores[c]
             out.append(f"**{c}** ({data_c['avg_score']:.1f}/5.0)")
             weakest_response = min(data_c["responses"], key=lambda r: r["score"])
-            out.append(f"- Concern: {weakest_response.get('notes', weakest_response.get('summary', 'N/A'))}")
+            out.append(f"- {L['concern']}: {weakest_response.get('notes', weakest_response.get('summary', 'N/A'))}")
             out.append("")
 
     # Recommendation
-    out.append("## Hiring Recommendation\n")
-    out.append(f"**Recommendation: {recommendation}**\n")
-    out.append(f"**Rationale**: {rationale}")
+    out.append(f"## {L['hiring_recommendation']}\n")
+    out.append(f"**{L['recommendation_prefix']}: {rec_display}**\n")
+    out.append(f"**{L['rationale']}**: {rationale_display}")
     out.append("")
 
-    out.append("**Suggested Next Steps**:")
+    out.append(f"**{L['suggested_next_steps']}**:")
     if recommendation in ("Strong Hire", "Hire"):
-        out.append("- [ ] Proceed to next interview round")
-        out.append("- [ ] Conduct reference checks")
+        out.append(f"- [ ] {L['next_proceed']}")
+        out.append(f"- [ ] {L['next_reference']}")
         if concerns:
-            out.append(f"- [ ] Validate concerns in: {', '.join(concerns)}")
+            out.append(f"- [ ] {L['next_validate'].format(list=', '.join(concerns))}")
     elif recommendation == "Lean Hire":
-        out.append("- [ ] Additional interview to explore development areas")
-        out.append("- [ ] Team debrief on fit")
+        out.append(f"- [ ] {L['next_additional_interview']}")
+        out.append(f"- [ ] {L['next_team_debrief']}")
     else:
-        out.append("- [ ] Share specific feedback with recruiting")
-        out.append("- [ ] Consider for other roles if applicable")
+        out.append(f"- [ ] {L['next_share_feedback']}")
+        out.append(f"- [ ] {L['next_other_roles']}")
     out.append("")
     out.append("---\n")
-    out.append(f"*Report generated from behavioral interview data. "
-               f"Combine with other assessment methods (technical, reference, etc.) "
-               f"for final hiring decision.*")
+    out.append(L["footer"])
 
     return "\n".join(out)
 
@@ -339,6 +508,11 @@ Critical competency < 2.0 overrides to No Hire regardless of overall.
     parser.add_argument("--output", "-o", help="Output markdown file (default: stdout)")
     parser.add_argument("--example", action="store_true", help="Print example input JSON format")
     parser.add_argument("--json", action="store_true", help="Output statistics as JSON")
+    parser.add_argument("--lang", choices=["en", "zh-TW"], default="en",
+                        help="Report language (default: en). zh-TW emits Traditional "
+                             "Chinese section headers, labels, recommendation text, and "
+                             "rationales. Candidate content (summary, quote, notes) is "
+                             "passed through verbatim.")
 
     args = parser.parse_args()
 
@@ -390,7 +564,7 @@ Critical competency < 2.0 overrides to No Hire regardless of overall.
         }, indent=2, ensure_ascii=False)
     else:
         try:
-            output = generate_report(data)
+            output = generate_report(data, lang=args.lang)
         except ValueError as e:
             print(f"Error: {e}", file=sys.stderr)
             return 2
