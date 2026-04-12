@@ -139,6 +139,10 @@ Generate role-specific behavioral interview question banks, guide structured int
 - **Follow-up probes are essential**: Candidates often give rehearsed surface answers. The probes reveal depth and authenticity.
 - **Bilingual context**: When the interview is conducted in 中文, translate question stems but keep competency terms in English for consistency with HR systems.
 
+## Worked Example
+
+Before diving in, reading [examples/README.md](examples/README.md) gives you a complete picture of what this skill produces: a real question bank, a filled interview record, and the final report — all for a single Staff Backend Engineer scenario. If you're unsure what "good output" looks like, start there.
+
 ## Available Scripts
 
 - **`scripts/generate-questions.py`** — Generate question bank from job title. Run `--list-roles` / `--list-competencies` for options, `--help` for full flags.
