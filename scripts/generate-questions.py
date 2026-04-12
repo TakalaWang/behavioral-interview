@@ -910,6 +910,133 @@ QUESTION_TEMPLATES_ZH_TW = {
             ],
         },
     ],
+    # === Engineering role-specific (台灣科技業最常使用) ===
+    "technical-decision-making": [
+        {
+            "q": "請帶我走過一個你做過的重要技術決策,你權衡了哪些因素?",
+            "look_for": "取捨分析、利害關係人意見、長期思考",
+            "probes": [
+                "你考慮過哪些其他方案?為什麼放棄它們?",
+                "你如何驗證你的選擇是對的?",
+                "如果今天重新決定,你會有什麼不同?",
+            ],
+        },
+    ],
+    "system-design": [
+        {
+            "q": "描述一個你設計過、後來必須大幅擴展或演進的系統。哪些地方你設計對了?哪些地方有遺憾?",
+            "look_for": "對成長方向的理解、適當的抽象層次、務實取捨",
+            "probes": [
+                "哪些假設後來被驗證?哪些沒有?",
+                "如果現在重新設計,你會怎麼做?",
+                "你如何處理累積的技術債?",
+            ],
+        },
+    ],
+    "code-quality": [
+        {
+            "q": "分享一次你必須在「快速上線」與「維持程式碼品質」之間做選擇的經驗,你如何決定?",
+            "look_for": "情境依賴的判斷、取捨的清楚溝通、後續收尾",
+            "probes": [
+                "你跟誰一起做這個決定?",
+                "你有累積技術債嗎?你如何追蹤?",
+                "最終結果如何?",
+            ],
+        },
+    ],
+    "debugging": [
+        {
+            "q": "請帶我走過你除過最難的一個 bug。你的除錯流程是什麼?",
+            "look_for": "系統化的調查、假設測試、從失敗中學習",
+            "probes": [
+                "你最初的假設是什麼?為什麼錯了?",
+                "哪些工具或技巧最有幫助?",
+                "你後來如何避免類似的 bug?",
+            ],
+        },
+    ],
+    "technical-mentorship": [
+        {
+            "q": "分享一次你幫助隊友成長的經驗。你具體做了什麼?",
+            "look_for": "針對個人需求調整方法、可測量的成長、耐心投入",
+            "probes": [
+                "你如何判斷對方需要什麼?",
+                "哪些技巧有效?哪些無效?",
+                "這段關係後來如何演變?",
+            ],
+        },
+    ],
+    # === Product role-specific ===
+    "customer-empathy": [
+        {
+            "q": "分享一次你為某個使用者需求發聲、但這個需求並沒有反映在數據上的經驗。你如何說服別人?",
+            "look_for": "質性洞察、用證據說故事、利害關係人的說服力",
+            "probes": [
+                "你是怎麼發現這個需求的?",
+                "你遇到什麼阻力?",
+                "結果如何?",
+            ],
+        },
+    ],
+    "prioritization": [
+        {
+            "q": "分享一次你必須對重要的利害關係人說「不」的經驗。你如何處理?",
+            "look_for": "取捨的框架、透明溝通、維持關係",
+            "probes": [
+                "你用什麼標準來判斷?",
+                "對方的反應如何?",
+                "你給了什麼作為交換?",
+            ],
+        },
+    ],
+    "strategic-thinking": [
+        {
+            "q": "請帶我走過一個短期與長期目標相衝突的產品決策。你如何化解?",
+            "look_for": "長期視野、願意做不受歡迎的選擇、追蹤結果",
+            "probes": [
+                "你如何對齊利害關係人?",
+                "你接受了什麼短期的代價?",
+                "這個長期賭注後來有回報嗎?",
+            ],
+        },
+    ],
+    "stakeholder-management": [
+        {
+            "q": "分享一次工程、業務、客戶成功三方都想要不同東西時,你如何處理的經驗。",
+            "look_for": "談判、找到共同目標、透明的取捨",
+            "probes": [
+                "你如何把衝突攤開來談?",
+                "各方分別放棄了什麼?",
+                "這些團隊後來怎麼看你?",
+            ],
+        },
+    ],
+    "data-driven": [
+        {
+            "q": "描述一次數據與你的直覺相矛盾的經驗。你後來怎麼做?",
+            "look_for": "誠實面對、同時檢查數據與直覺、更新信念",
+            "probes": [
+                "你如何驗證數據是對的?",
+                "最後證實是哪一邊正確?",
+                "這個經驗如何改變你後來做決策的方式?",
+            ],
+        },
+    ],
+}
+
+# Traditional Chinese descriptions for role-specific competencies
+# (Only the ones with templates — keep in sync with QUESTION_TEMPLATES_ZH_TW.)
+ROLE_COMPETENCIES_ZH_TW = {
+    "technical-decision-making": "評估取捨,選擇適當的解決方案",
+    "system-design": "設計可擴展、可維護的系統",
+    "code-quality": "撰寫乾淨、有測試、易審閱的程式碼",
+    "debugging": "在壓力下系統化地排除問題",
+    "technical-mentorship": "透過 code review 與 pairing 提升隊友能力",
+    "customer-empathy": "深入理解使用者需求",
+    "prioritization": "做出有數據依據的取捨決策",
+    "strategic-thinking": "將決策連結到商業成果",
+    "stakeholder-management": "平衡各方利益",
+    "data-driven": "用指標驗證假設",
 }
 
 # Traditional Chinese competency descriptions (universal only)
@@ -1092,6 +1219,7 @@ def generate_question_bank(title: str, level: str, industry: str, category: str,
     L = LABELS.get(lang, LABELS["en"])
     templates_zh = QUESTION_TEMPLATES_ZH_TW if lang == "zh-TW" else {}
     universal_desc_zh = UNIVERSAL_COMPETENCIES_ZH_TW if lang == "zh-TW" else {}
+    role_desc_zh = ROLE_COMPETENCIES_ZH_TW if lang == "zh-TW" else {}
 
     out = []
     out.append(f"# {L['title']}\n")
@@ -1123,6 +1251,7 @@ def generate_question_bank(title: str, level: str, industry: str, category: str,
 
         # Description — prefer localized if available
         desc = universal_desc_zh.get(comp) or \
+               role_desc_zh.get(comp) or \
                UNIVERSAL_COMPETENCIES.get(comp) or \
                ROLE_COMPETENCIES.get(category, {}).get(comp) or \
                ROLE_COMPETENCIES.get("leadership", {}).get(comp, "")
