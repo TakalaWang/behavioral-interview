@@ -632,6 +632,229 @@ QUESTION_TEMPLATES = {
     ],
 }
 
+# Traditional Chinese (zh-TW) templates for universal competencies only.
+# Role-specific competencies fall back to English with a note.
+QUESTION_TEMPLATES_ZH_TW = {
+    "communication": [
+        {
+            "q": "請分享一次你必須向非技術背景的聽眾說明複雜技術或策略概念的經驗，你是怎麼做的？",
+            "look_for": "對聽眾的理解、善用類比、確認對方是否理解",
+            "probes": [
+                "你怎麼知道對方有沒有聽懂？",
+                "在過程中你有做出哪些即時調整？",
+                "如果重來一次,你會怎麼做?",
+            ],
+        },
+        {
+            "q": "描述一次因為溝通不良而造成明顯問題的情境,你後來如何處理?",
+            "look_for": "承擔溝通責任、具體的補救行動、系統性改進",
+            "probes": [
+                "事後回顧,根本原因是什麼?",
+                "你如何重建受影響方的信任?",
+                "你後續建立了哪些流程或機制來避免再發生?",
+            ],
+        },
+    ],
+    "problem-solving": [
+        {
+            "q": "請帶我走過一個你解決、但別人之前卡住的複雜問題。是什麼讓你能突破?",
+            "look_for": "結構化方法、獨到觀點、從根本原因著手而非處理症狀",
+            "probes": [
+                "別人之前嘗試過什麼做法但行不通?",
+                "你如何驗證你的解法是對的?",
+                "你考慮過哪些其他方案?",
+            ],
+        },
+        {
+            "q": "分享一次你在資訊不完整的情況下必須做決策的經驗,你是怎麼處理的?",
+            "look_for": "辨識關鍵不確定性、設定決策標準、管理風險",
+            "probes": [
+                "當時你最希望能有哪些額外資訊?",
+                "你如何為決策錯誤做準備?",
+                "結果如何?",
+            ],
+        },
+    ],
+    "collaboration": [
+        {
+            "q": "描述一次你與背景差異很大的其他職能一起合作的跨部門專案,過程中有什麼挑戰?",
+            "look_for": "跨越詞彙與思維模式差異、建立共同目標、處理衝突",
+            "probes": [
+                "你們如何對齊優先順序?",
+                "不同職能之間在哪裡產生摩擦?最後怎麼解決?",
+                "從這次合作,你對這個職能有什麼新的認識?",
+            ],
+        },
+        {
+            "q": "請分享一次你必須與工作風格跟你差異很大的人合作的經驗。",
+            "look_for": "適應力、換位思考、尋找共同點",
+            "probes": [
+                "你一開始嘗試什麼方式但行不通?",
+                "這段關係後來如何演變?",
+                "如果重來你會怎麼做?",
+            ],
+        },
+    ],
+    "adaptability": [
+        {
+            "q": "分享一次專案範圍或優先順序在進行中突然大幅改變的經驗,你如何因應?",
+            "look_for": "情緒穩定、重新規劃、向利害關係人溝通變化",
+            "probes": [
+                "當下你的感受是什麼?",
+                "你如何向團隊或利害關係人溝通這個變化?",
+                "哪些東西你選擇放棄,哪些你堅持保留?",
+            ],
+        },
+        {
+            "q": "描述一次為了趕上時程,你必須快速學會一個新技能或技術的經驗。",
+            "look_for": "學習策略、知識優先排序、懂得求助",
+            "probes": [
+                "你如何決定先學什麼?",
+                "你向誰請教?",
+                "哪些捷徑幫到你?哪些反而害你繞遠路?",
+            ],
+        },
+    ],
+    "ownership": [
+        {
+            "q": "請分享一次你接手了本來不屬於你職責範圍的問題的經驗,為什麼你選擇介入?",
+            "look_for": "責任感、對介入時機的判斷、最終結果",
+            "probes": [
+                "你如何判斷這值得花你的時間?",
+                "原本的負責人有什麼反應?",
+                "如果再遇到類似情況,你還會介入嗎?",
+            ],
+        },
+        {
+            "q": "描述你職涯中最大的錯誤,以及你後來怎麼處理。",
+            "look_for": "負責任、具體補救、反省學習、避免再犯的機制",
+            "probes": [
+                "你是什麼時候意識到這是個錯誤?",
+                "你什麼時候告訴誰?",
+                "這個經驗如何改變你後來的行為模式?",
+            ],
+        },
+    ],
+    "growth-mindset": [
+        {
+            "q": "請分享你收過最具挑戰性的一次回饋,你當時怎麼反應?",
+            "look_for": "對批評的開放態度、具體的行為改變、後續跟進",
+            "probes": [
+                "你的第一反應是什麼?事後反思又是什麼?",
+                "你具體改變了哪些行為?",
+                "你怎麼確認自己真的進步了?",
+            ],
+        },
+        {
+            "q": "描述一個你察覺到自己有不足、而主動培養的技能,你是怎麼做的?",
+            "look_for": "自我覺察、刻意練習、可測量的進步",
+            "probes": [
+                "你是如何發現這個不足的?",
+                "你的學習計畫是什麼?",
+                "你怎麼知道自己有進步?",
+            ],
+        },
+    ],
+    "conflict-resolution": [
+        {
+            "q": "分享一次你與同事或主管在專業上意見不合的經驗,後來如何收尾?",
+            "look_for": "尊重但堅持立場、以證據論述、接受最終結果的成熟度",
+            "probes": [
+                "分歧的核心是什麼?",
+                "你嘗試從哪些角度找共識?",
+                "最後怎麼解決?你學到什麼?",
+            ],
+        },
+    ],
+}
+
+# Traditional Chinese competency descriptions (universal only)
+UNIVERSAL_COMPETENCIES_ZH_TW = {
+    "communication": "清楚表達想法、主動聆聽、依對象調整溝通風格",
+    "problem-solving": "有系統地拆解模糊或複雜的問題",
+    "collaboration": "跨團隊與跨職能的有效合作",
+    "adaptability": "面對變化與不確定時保持彈性",
+    "ownership": "主動超越職責範圍承擔責任",
+    "growth-mindset": "尋求回饋、從錯誤中學習",
+    "conflict-resolution": "以建設性方式處理分歧",
+}
+
+# Structural labels used in the markdown output, keyed by language
+LABELS = {
+    "en": {
+        "title": "Behavioral Interview Question Bank",
+        "candidate_info": "Candidate Information",
+        "target_role": "Target Role",
+        "role_category": "Role Category",
+        "seniority_level": "Seniority Level",
+        "industry": "Industry",
+        "generated_date": "Generated Date",
+        "selected_competencies": "Selected Competencies",
+        "competency": "Competency",
+        "category": "Category",
+        "priority": "Priority",
+        "universal": "Universal",
+        "specific_suffix": "-specific",
+        "critical": "Critical",
+        "important": "Important",
+        "competency_heading": "Competency",
+        "purpose": "Purpose",
+        "look_for": "Look For",
+        "probes": "Follow-Up Probes",
+        "scoring_anchors": "Scoring Anchors",
+        "anchor_5": "5: Rich STAR with quantified impact and clear personal ownership",
+        "anchor_3": "3: Complete STAR but lacking specificity or depth",
+        "anchor_1": "1: Hypothetical, team-only language, or no relevant example",
+        "flow_heading": "Interview Flow Recommendations",
+        "flow_warmup": "**Warm-up** (5 min): Start with a universal competency question — communication or collaboration",
+        "flow_core": "**Core competencies** (30-40 min): Cover questions in priority order",
+        "flow_deep": "**Deep dive** (10-15 min): Spend extra time on the most critical competency",
+        "flow_candidate_q": "**Candidate questions** (5-10 min): Reserve time for candidate's questions",
+        "notes_heading": "Notes for Interviewer",
+        "note_probes": "Use follow-up probes liberally — they reveal more than prepared answers",
+        "note_specifics": "Take notes on specific examples, not just impressions",
+        "note_quotes": "Record verbatim quotes when possible for report accuracy",
+        "note_star": "Watch for STAR completeness: Situation, Task, Action, Result",
+        "fallback_note": "",
+    },
+    "zh-TW": {
+        "title": "行為面試題庫",
+        "candidate_info": "候選人資訊",
+        "target_role": "目標職位",
+        "role_category": "角色類別",
+        "seniority_level": "資深程度",
+        "industry": "產業",
+        "generated_date": "產生日期",
+        "selected_competencies": "選定職能",
+        "competency": "職能",
+        "category": "類別",
+        "priority": "優先度",
+        "universal": "通用",
+        "specific_suffix": "-專屬",
+        "critical": "關鍵",
+        "important": "重要",
+        "competency_heading": "職能",
+        "purpose": "目的",
+        "look_for": "觀察重點",
+        "probes": "後續追問",
+        "scoring_anchors": "評分錨點",
+        "anchor_5": "5 分：完整 STAR 並含量化影響與清楚的個人貢獻",
+        "anchor_3": "3 分：STAR 完整但深度或具體性不足",
+        "anchor_1": "1 分：假設性、團隊式語言、或無相關實例",
+        "flow_heading": "面試流程建議",
+        "flow_warmup": "**熱身** (5 分鐘)：從通用職能問題開始,如溝通或協作",
+        "flow_core": "**核心職能** (30-40 分鐘)：依優先順序涵蓋所有問題",
+        "flow_deep": "**深度挖掘** (10-15 分鐘)：在最關鍵的職能上多花時間",
+        "flow_candidate_q": "**候選人提問** (5-10 分鐘)：保留時間讓候選人提問",
+        "notes_heading": "面試官筆記",
+        "note_probes": "大量使用後續追問 — 追問比準備好的答案更能揭露真實行為",
+        "note_specifics": "記錄具體案例,不要只記印象",
+        "note_quotes": "盡可能保留候選人的原話,對後續報告寫作有幫助",
+        "note_star": "注意 STAR 完整度：情境 Situation、任務 Task、行動 Action、結果 Result",
+        "fallback_note": "> 備註:此職能目前僅提供英文題目模板。進階職能題目請參考 references/question-library.md",
+    },
+}
+
 
 def detect_role_category(title: str) -> str:
     """Map a job title to a role category.
@@ -712,30 +935,39 @@ def select_competencies(category: str, level: str) -> list[str]:
 
 
 def generate_question_bank(title: str, level: str, industry: str, category: str,
-                           competencies: list[str]) -> str:
-    """Generate the markdown question bank."""
+                           competencies: list[str], lang: str = "en") -> str:
+    """Generate the markdown question bank in the requested language.
+
+    lang: "en" (default) or "zh-TW". For zh-TW, universal competencies use
+    translated templates and all labels are in Traditional Chinese. Role-
+    specific competencies fall back to English with a footnote.
+    """
     from datetime import date
     today = date.today().isoformat()
 
+    L = LABELS.get(lang, LABELS["en"])
+    templates_zh = QUESTION_TEMPLATES_ZH_TW if lang == "zh-TW" else {}
+    universal_desc_zh = UNIVERSAL_COMPETENCIES_ZH_TW if lang == "zh-TW" else {}
+
     out = []
-    out.append("# Behavioral Interview Question Bank\n")
-    out.append("## Candidate Information")
-    out.append(f"- **Target Role**: {title}")
-    out.append(f"- **Role Category**: {category}")
-    out.append(f"- **Seniority Level**: {level}")
-    out.append(f"- **Industry**: {industry}")
-    out.append(f"- **Generated Date**: {today}")
+    out.append(f"# {L['title']}\n")
+    out.append(f"## {L['candidate_info']}")
+    out.append(f"- **{L['target_role']}**: {title}")
+    out.append(f"- **{L['role_category']}**: {category}")
+    out.append(f"- **{L['seniority_level']}**: {level}")
+    out.append(f"- **{L['industry']}**: {industry}")
+    out.append(f"- **{L['generated_date']}**: {today}")
     out.append("")
-    out.append("## Selected Competencies")
-    out.append("| # | Competency | Category | Priority |")
+    out.append(f"## {L['selected_competencies']}")
+    out.append(f"| # | {L['competency']} | {L['category']} | {L['priority']} |")
     out.append("|---|---|---|---|")
 
     for i, comp in enumerate(competencies, 1):
         if comp in UNIVERSAL_COMPETENCIES:
-            cat = "Universal"
+            cat = L["universal"]
         else:
-            cat = f"{category.title()}-specific"
-        priority = "Critical" if i <= 3 else "Important"
+            cat = f"{category.title()}{L['specific_suffix']}"
+        priority = L["critical"] if i <= 3 else L["important"]
         out.append(f"| {i} | {comp} | {cat} | {priority} |")
     out.append("")
 
@@ -743,61 +975,72 @@ def generate_question_bank(title: str, level: str, industry: str, category: str,
     q_num = 1
     for comp in competencies:
         out.append(f"---\n")
-        out.append(f"## Competency: {comp}")
+        out.append(f"## {L['competency_heading']}: {comp}")
 
-        desc = UNIVERSAL_COMPETENCIES.get(comp) or \
+        # Description — prefer localized if available
+        desc = universal_desc_zh.get(comp) or \
+               UNIVERSAL_COMPETENCIES.get(comp) or \
                ROLE_COMPETENCIES.get(category, {}).get(comp) or \
                ROLE_COMPETENCIES.get("leadership", {}).get(comp, "")
         out.append(f"*{desc}*\n")
 
-        templates = QUESTION_TEMPLATES.get(comp, [])
-        if not templates:
-            # Fallback generic question if no template exists
-            out.append(f"### Q{q_num}: Tell me about a time you demonstrated {comp} in a meaningful way.")
-            out.append(f"**Purpose**: Evaluate {comp}")
-            out.append("**Look For**: Specific behavior, clear individual contribution, measurable outcome")
+        # Pick templates: zh-TW universal → role-specific falls back to English
+        templates = templates_zh.get(comp) or QUESTION_TEMPLATES.get(comp, [])
+        using_fallback = (lang == "zh-TW" and comp not in templates_zh and templates)
+        if using_fallback and L.get("fallback_note"):
+            out.append(L["fallback_note"])
             out.append("")
-            out.append("**Follow-Up Probes**:")
+
+        # Prefix for "Purpose: ..." — "Evaluate" in English, "評估" in zh-TW
+        purpose_prefix = "評估 " if lang == "zh-TW" else "Evaluate "
+
+        if not templates:
+            # Fallback generic question if no template exists at all
+            out.append(f"### Q{q_num}: Tell me about a time you demonstrated {comp} in a meaningful way.")
+            out.append(f"**{L['purpose']}**: {purpose_prefix}{comp}")
+            out.append(f"**{L['look_for']}**: Specific behavior, clear individual contribution, measurable outcome")
+            out.append("")
+            out.append(f"**{L['probes']}**:")
             out.append("1. What made this situation challenging?")
             out.append("2. What alternatives did you consider?")
             out.append("3. What did you learn?")
             out.append("")
-            out.append("**Scoring Anchors**:")
-            out.append("- 5: Concrete example with clear personal actions and measurable impact")
-            out.append("- 3: Complete but lacks depth")
-            out.append("- 1: Hypothetical or no clear example")
+            out.append(f"**{L['scoring_anchors']}**:")
+            out.append(f"- {L['anchor_5']}")
+            out.append(f"- {L['anchor_3']}")
+            out.append(f"- {L['anchor_1']}")
             out.append("")
             q_num += 1
             continue
 
         for tpl in templates:
             out.append(f"### Q{q_num}: {tpl['q']}")
-            out.append(f"**Purpose**: Evaluate {comp}")
-            out.append(f"**Look For**: {tpl['look_for']}")
+            out.append(f"**{L['purpose']}**: {purpose_prefix}{comp}")
+            out.append(f"**{L['look_for']}**: {tpl['look_for']}")
             out.append("")
-            out.append("**Follow-Up Probes**:")
+            out.append(f"**{L['probes']}**:")
             for j, probe in enumerate(tpl["probes"], 1):
                 out.append(f"{j}. {probe}")
             out.append("")
-            out.append("**Scoring Anchors**:")
-            out.append("- 5: Rich STAR with quantified impact and clear personal ownership")
-            out.append("- 3: Complete STAR but lacking specificity or depth")
-            out.append("- 1: Hypothetical, team-only language, or no relevant example")
+            out.append(f"**{L['scoring_anchors']}**:")
+            out.append(f"- {L['anchor_5']}")
+            out.append(f"- {L['anchor_3']}")
+            out.append(f"- {L['anchor_1']}")
             out.append("")
             q_num += 1
 
     out.append("---\n")
-    out.append("## Interview Flow Recommendations")
-    out.append("- **Warm-up** (5 min): Start with a universal competency question — communication or collaboration")
-    out.append("- **Core competencies** (30-40 min): Cover questions in priority order")
-    out.append("- **Deep dive** (10-15 min): Spend extra time on the most critical competency")
-    out.append("- **Candidate questions** (5-10 min): Reserve time for candidate's questions")
+    out.append(f"## {L['flow_heading']}")
+    out.append(f"- {L['flow_warmup']}")
+    out.append(f"- {L['flow_core']}")
+    out.append(f"- {L['flow_deep']}")
+    out.append(f"- {L['flow_candidate_q']}")
     out.append("")
-    out.append("## Notes for Interviewer")
-    out.append("- Use follow-up probes liberally — they reveal more than prepared answers")
-    out.append("- Take notes on specific examples, not just impressions")
-    out.append("- Record verbatim quotes when possible for report accuracy")
-    out.append("- Watch for STAR completeness: Situation, Task, Action, Result")
+    out.append(f"## {L['notes_heading']}")
+    out.append(f"- {L['note_probes']}")
+    out.append(f"- {L['note_specifics']}")
+    out.append(f"- {L['note_quotes']}")
+    out.append(f"- {L['note_star']}")
 
     return "\n".join(out)
 
@@ -812,6 +1055,11 @@ def main():
                                                 "the URL structure only and never fetches the page.")
     parser.add_argument("--level", help="Seniority level (junior, mid, senior, staff, manager, director, vp)")
     parser.add_argument("--industry", default="general", help="Industry context (default: general)")
+    parser.add_argument("--lang", choices=["en", "zh-TW"], default="en",
+                        help="Output language (default: en). 'zh-TW' uses Traditional "
+                             "Chinese for all labels and for universal-competency question "
+                             "templates. Role-specific templates fall back to English with "
+                             "a footnote.")
     parser.add_argument("--output", "-o", help="Output file path (default: stdout)")
     parser.add_argument("--json", action="store_true", help="Output as JSON instead of Markdown")
     parser.add_argument("--list-roles", action="store_true", help="List available role categories")
@@ -888,7 +1136,7 @@ def main():
             ],
         }, indent=2, ensure_ascii=False)
     else:
-        output = generate_question_bank(args.title, level, args.industry, category, competencies)
+        output = generate_question_bank(args.title, level, args.industry, category, competencies, args.lang)
 
     if args.output:
         Path(args.output).write_text(output, encoding="utf-8")

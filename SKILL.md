@@ -61,7 +61,12 @@ Generate role-specific behavioral interview question banks, guide structured int
 
    # Option C: preview what the URL parses to, without generating questions
    uv run scripts/generate-questions.py --linkedin-url "<url>" --parse-url-only
+
+   # Option D: Traditional Chinese output (labels + universal-competency questions in 繁體中文)
+   uv run scripts/generate-questions.py --title "Senior Software Engineer" --lang zh-TW
    ```
+
+**Language**: Default is English. Pass `--lang zh-TW` to emit Traditional Chinese labels and universal-competency question templates. Role-specific competencies fall back to English with a visible footnote — this is incremental coverage, not a bug. Keep competency names themselves in English (they're used as keys in interview records and reports, and translating them would break the record → report pipeline).
 
 **Competency selection guidelines:**
 - Map job title to role category (engineering, product, design, marketing, sales, operations, leadership)
@@ -159,6 +164,7 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 |------|---------|
 | Generate question bank (title) | `uv run scripts/generate-questions.py --title "TITLE" --level LEVEL` |
 | Generate question bank (LinkedIn URL) | `uv run scripts/generate-questions.py --linkedin-url "https://linkedin.com/jobs/view/..."` |
+| Generate question bank in 繁體中文 | `uv run scripts/generate-questions.py --title "TITLE" --lang zh-TW` |
 | Preview LinkedIn URL parsing | `uv run scripts/generate-questions.py --linkedin-url URL --parse-url-only` |
 | Start a new interview record | `uv run scripts/record-interview.py --new --candidate NAME --role TITLE --interviewer YOU --output record.json` |
 | Add a response | `uv run scripts/record-interview.py --add-response -i record.json --question "..." --competency NAME --score N --star 1111 --summary "..."` |
