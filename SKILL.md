@@ -138,6 +138,7 @@ Generate role-specific behavioral interview question banks, guide structured int
 - **One question per competency is not enough**: Use 2-3 questions per critical competency to avoid single-point-of-failure evaluation.
 - **Follow-up probes are essential**: Candidates often give rehearsed surface answers. The probes reveal depth and authenticity.
 - **Bilingual context**: When the interview is conducted in 中文, translate question stems but keep competency terms in English for consistency with HR systems.
+- **Avoid anti-patterns**: Before generating a question bank or guiding an interview, skim [references/anti-patterns.md](references/anti-patterns.md). The most common mistakes (leading questions, hypotheticals, anchoring, halo effect) cost more than any single improvement you can add later. Apply the checklists at the bottom of that file before finalizing.
 
 ## Worked Example
 
@@ -167,3 +168,4 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 | Question library (100+) | Read `references/question-library.md` |
 | STAR / PARADE guide | Read `references/star-method.md` |
 | Scoring rubric | Read `references/scoring-rubric.md` |
+| Anti-patterns & common mistakes | Read `references/anti-patterns.md` |
