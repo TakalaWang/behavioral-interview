@@ -1262,6 +1262,10 @@ def generate_question_bank(title: str, level: str, industry: str, category: str,
     for i, comp in enumerate(competencies, 1):
         if comp in UNIVERSAL_COMPETENCIES:
             cat = L["universal"]
+        elif category != "leadership" and comp in ROLE_COMPETENCIES.get("leadership", {}):
+            # Leadership competency injected into a functional category
+            # (happens at manager/director/vp level). Label it honestly.
+            cat = f"Leadership{L['specific_suffix']}"
         else:
             cat = f"{category.title()}{L['specific_suffix']}"
         priority = L["critical"] if i <= 3 else L["important"]
