@@ -224,6 +224,9 @@ declare -a CASES=(
   "CHRO|hr-people|vp"
   "Chief Technology Officer|engineering|vp"
   "Chief Operating Officer|operations|vp"
+  "Jr. Developer|engineering|junior"
+  "Dir of Engineering|engineering|director"
+  "Indirect Tax Manager|leadership|manager"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )

@@ -293,13 +293,13 @@ ROLE_KEYWORDS = {
 # treated as standalone tokens. C-suite acronyms are checked in detect_seniority.
 # CJK keywords use substring match (see keyword_in_title).
 SENIORITY_KEYWORDS = {
-    "junior": ["junior", "entry", "associate", "intern", "grad", "i",
+    "junior": ["junior", "jr", "entry", "associate", "intern", "grad", "i",
                "初級", "新進", "實習"],
     "mid": ["mid", "ii", "中級"],
     "senior": ["senior", "sr", "iii", "資深", "高級"],
     "staff": ["staff", "principal", "distinguished", "iv", "首席", "正職"],
     "manager": ["manager", "lead", "主任", "組長", "經理", "主管"],
-    "director": ["director", "head of", "總監", "處長", "協理"],
+    "director": ["director", "dir", "head of", "總監", "處長", "協理"],
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
            "cfo", "coo", "cro", "chro", "副總", "執行長", "總經理", "財務長",
            # "general counsel" is typically a C-suite/VP-level legal role
