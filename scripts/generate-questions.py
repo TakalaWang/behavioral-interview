@@ -2033,7 +2033,11 @@ but you can force --level mid if the candidate has less experience than the titl
     parser.add_argument("--title", help="Job title (e.g., 'Senior Software Engineer')")
     parser.add_argument("--linkedin-url", help="LinkedIn job-posting or profile URL; the script parses "
                                                 "the URL structure only and never fetches the page.")
-    parser.add_argument("--level", help="Seniority level (junior, mid, senior, staff, manager, director, vp)")
+    parser.add_argument(
+        "--level",
+        choices=["junior", "mid", "senior", "staff", "manager", "director", "vp"],
+        help="Seniority level. If omitted, it's auto-detected from the title.",
+    )
     parser.add_argument("--industry", default="general", help="Industry context (default: general)")
     parser.add_argument("--lang", choices=["en", "zh-TW"], default="en",
                         help="Output language (default: en). 'zh-TW' uses Traditional "
@@ -2084,6 +2088,11 @@ but you can force --level mid if the candidate has less experience than the titl
             if url_info.get("company"):
                 print(f"  Company: {url_info['company']}", file=sys.stderr)
 
+    # Treat whitespace-only title as empty. Otherwise "   " would pass the
+    # "if not args.title" check below and produce an empty-role question bank.
+    if args.title is not None and not args.title.strip():
+        args.title = None
+
     if not args.title:
         if url_info and not url_info.get("title"):
             print("Error: Could not extract a job title from the LinkedIn URL.", file=sys.stderr)
@@ -2133,7 +2142,11 @@ but you can force --level mid if the candidate has less experience than the titl
         output = generate_question_bank(args.title, level, args.industry, category, competencies, args.lang)
 
     if args.output:
-        Path(args.output).write_text(output, encoding="utf-8")
+        try:
+            Path(args.output).write_text(output, encoding="utf-8")
+        except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
+            print(f"Error writing --output {args.output}: {e}", file=sys.stderr)
+            return 1
         print(f"Question bank written to {args.output}", file=sys.stderr)
     else:
         print(output)
