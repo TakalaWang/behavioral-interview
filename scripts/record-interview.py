@@ -414,7 +414,25 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
         if not path.exists():
             print(f"Error: input not found: {args.input}", file=sys.stderr)
             return 1
-        data = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            print(f"Error: invalid JSON in {args.input}: {e}", file=sys.stderr)
+            return 2
+
+        # Validate the loaded file BEFORE modifying it. Appending to an
+        # already-corrupt record would silently preserve the corruption.
+        # Fail loudly so the user knows to fix the file first.
+        existing_errors = validate(data)
+        if existing_errors:
+            print(
+                f"Error: input file {args.input} has pre-existing validation issues. "
+                f"Fix them first, or re-create with --new.",
+                file=sys.stderr,
+            )
+            for err in existing_errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 2
 
         star = None
         if args.star:
