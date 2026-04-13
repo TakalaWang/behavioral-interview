@@ -1194,6 +1194,109 @@ QUESTION_TEMPLATES_ZH_TW = {
             ],
         },
     ],
+    # === Design-specific ===
+    "design-thinking": [
+        {
+            "q": "請帶我走過你最近一個專案的設計流程,從問題定義到最終解決方案。",
+            "look_for": "以使用者為中心、發散式探索、有依據地收斂",
+            "probes": [
+                "你如何定義這個問題?",
+                "你捨棄了哪些想法?為什麼?",
+                "你如何驗證最後的解決方案?",
+            ],
+        },
+    ],
+    "user-research": [
+        {
+            "q": "請分享一次使用者研究的洞察大幅改變了你設計方向的經驗。",
+            "look_for": "願意承認自己原本想錯、研究成果的綜合、可執行的轉譯",
+            "probes": [
+                "你原本預期會發現什麼?",
+                "你如何說服利害關係人轉向?",
+                "如果重來你會怎麼設計這個研究?",
+            ],
+        },
+    ],
+    "visual-communication": [
+        {
+            "q": "描述一次你必須向抱持懷疑的利害關係人呈現設計理念的經驗。",
+            "look_for": "清楚的敘事、立基於使用者需求、處理質疑",
+            "probes": [
+                "當時有哪些質疑?",
+                "你當下如何回應?",
+                "下次準備時你會有什麼不同?",
+            ],
+        },
+    ],
+    # === Sales-specific ===
+    "relationship-building": [
+        {
+            "q": "描述一段你建立的長期客戶關係。你如何經營這段關係?",
+            "look_for": "真誠的投入、持續提供價值、處理關係中的變化",
+            "probes": [
+                "你最一開始如何建立信任?",
+                "有哪些挑戰考驗過這段關係?",
+                "它隨時間如何演變?",
+            ],
+        },
+    ],
+    "negotiation": [
+        {
+            "q": "請分享一次困難的談判中你找到雙贏結果的經驗。你是怎麼做到的?",
+            "look_for": "理解對方的利益、創意、耐心",
+            "probes": [
+                "一開始卡住的點是什麼?",
+                "你學到對方的哪些優先順序?",
+                "什麼取捨讓這個案子談成?",
+            ],
+        },
+    ],
+    # === Operations-specific ===
+    "process-optimization": [
+        {
+            "q": "描述一個你顯著改善過的流程。你如何找出問題並實施改變?",
+            "look_for": "根本原因分析、可衡量的改善、變革管理、持續的影響",
+            "probes": [
+                "你如何量化改善的幅度?",
+                "你遇到什麼阻力?",
+                "這個改善有持續維持下去嗎?",
+            ],
+        },
+    ],
+    "execution-rigor": [
+        {
+            "q": "請分享一個你準時依範圍交付的複雜專案。讓它成功的關鍵是什麼?",
+            "look_for": "規劃、風險管理、溝通、從挫折中復原",
+            "probes": [
+                "什麼事情差點讓它出軌?",
+                "你如何讓利害關係人持續掌握進度?",
+                "有什麼你會改進的地方?",
+            ],
+        },
+    ],
+    # === Marketing-specific ===
+    "creative-strategy": [
+        {
+            "q": "請分享一次你開發出真的打中受眾的行銷活動。這個點子是怎麼來的?",
+            "look_for": "對受眾的洞察、創意的原創性、扣緊商業目的",
+            "probes": [
+                "是什麼讓你有信心這個會成功?",
+                "你如何衡量成功?",
+                "如果重來你會有什麼不同?",
+            ],
+        },
+    ],
+    "analytical-thinking": [
+        {
+            "q": "描述一個表現不如預期的行銷活動。你從數據中學到了什麼?",
+            "look_for": "誠實的診斷、分辨訊號與雜訊、把學到的套用到下一次",
+            "probes": [
+                "你檢視了哪些數據?",
+                "根本原因是什麼?",
+                "這個經驗如何改變你下一個活動的做法?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese descriptions for role-specific competencies
@@ -1226,6 +1329,19 @@ ROLE_COMPETENCIES_ZH_TW = {
     "strategic-vision": "設定長期方向",
     "performance-management": "輔導與問責",
     "change-management": "帶領組織轉型",
+    # Design
+    "design-thinking": "應用以人為本的設計流程",
+    "user-research": "把研究洞察轉譯成設計決策",
+    "visual-communication": "向非設計背景的對象呈現設計理由",
+    # Sales
+    "relationship-building": "與潛在客戶建立信任",
+    "negotiation": "找到雙方受益的結果",
+    # Operations
+    "process-optimization": "消除低效流程",
+    "execution-rigor": "準時交付複雜專案",
+    # Marketing
+    "creative-strategy": "開發有感召力的敘事",
+    "analytical-thinking": "衡量並優化活動成效",
 }
 
 # Traditional Chinese competency descriptions (universal only)
