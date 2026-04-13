@@ -184,6 +184,20 @@ ROLE_KEYWORDS = {
         "of sales", "head of sales", "cro",
         "業務", "銷售", "客戶經理", "商務開發", "業務開發",
     ],
+    # IMPORTANT: hr-people is checked BEFORE operations. Reason: hr-people
+    # owns "people operations" / "people ops" as compound keywords, but
+    # operations' bare "operations" would match "People Operations Manager"
+    # first if ordered normally. Putting hr-people earlier lets the more
+    # specific compound win. Same pattern as "data scientist" → engineering
+    # stays in engineering because engineering is earlier in the iteration.
+    "hr-people": [
+        "recruiter", "talent acquisition", "hr business partner", "hrbp",
+        "human resources", "people operations", "people ops",
+        "talent management", "compensation", "learning and development",
+        "l&d specialist", "chro", "of people", "head of people",
+        "of hr", "head of hr",
+        "人資", "人力資源", "招募", "培訓", "薪酬",
+    ],
     "operations": [
         # Note: bare "analyst" is intentionally NOT here. It's too broad —
         # "Financial Analyst" belongs in finance, "Data Analyst" is fine as
@@ -200,14 +214,6 @@ ROLE_KEYWORDS = {
         "treasurer", "auditor", "bookkeeper", "fp&a", "financial analyst",
         "of finance", "head of finance",
         "會計", "財務", "出納", "稽核", "財務長",
-    ],
-    "hr-people": [
-        "recruiter", "talent acquisition", "hr business partner", "hrbp",
-        "human resources", "people operations", "people ops",
-        "talent management", "compensation", "learning and development",
-        "l&d specialist", "chro", "of people", "head of people",
-        "of hr", "head of hr",
-        "人資", "人力資源", "招募", "培訓", "薪酬",
     ],
     "customer-success": [
         # Note: "account manager" is in sales (earlier iteration wins).
