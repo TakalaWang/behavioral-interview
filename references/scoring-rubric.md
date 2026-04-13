@@ -64,9 +64,60 @@ For each competency (averaged across 2-3 questions):
 - **Red flags**: Integrity concerns, inconsistencies, or deceptive indicators should trigger No Hire regardless of scores
 - **Exceptional strength**: Outstanding performance in a high-impact competency may offset weaknesses in less critical areas
 
-## Bias Mitigation Checklist
+## Bias Mitigation
 
-Before finalizing scores, ask yourself:
+Three different classes of bias can distort behavioral interview scoring. Each class has its own countermeasures, and they're documented across three files — use this section as a navigation hub.
+
+### 1. Cognitive biases during scoring
+
+These are the "in-the-moment" thinking errors interviewers make while evaluating a single response or integrating scores across a session.
+
+- **Halo effect**: one strong answer inflates scores on unrelated competencies
+- **Recency bias**: the last 15 minutes drive the final rating
+- **Contrast effect**: scoring relative to the previous candidate instead of the role bar
+- **Confirmation bias**: looking for evidence that matches the resume's story
+- **Anchoring**: deciding hire/no-hire in the first 5 minutes then confirming it
+
+**Countermeasure**: See [anti-patterns.md](anti-patterns.md) section C (Scoring Anti-Patterns) for concrete fixes for each. Key technique: score each competency independently and write down the rationale *before* computing an overall.
+
+### 2. Cultural bias against communication style
+
+Western behavioral frameworks penalize communication patterns that are culturally normal in many East Asian contexts — humble language, collective ("we") framing, harmony-preserving conflict resolution, and reluctance to discuss failure directly.
+
+**Countermeasure**: See [cultural-context.md](cultural-context.md) for Taiwan-specific adjusted probes, reframing techniques, and guidance on separating *culturally-trained indirectness* from *actual competency gaps*. This is the most important read for Taiwan HR users.
+
+### 3. Demographic / protected-class bias
+
+This is the hardest to self-detect because it operates below conscious awareness. Research shows interviewers rate the *same* answer differently when told the speaker has a different age, gender, accent, or name.
+
+**Common manifestations**:
+- **Assertiveness double-bind**: men scored as "confident", women giving the same answer scored as "aggressive" or "abrasive"
+- **Parenting assumption**: assumptions about a female candidate's commitment based on family status (illegal to ask about in most jurisdictions including Taiwan's 就業服務法第 5 條)
+- **Accent / name bias**: treating non-native speakers as less competent on unrelated dimensions
+- **Age bias**: expecting senior candidates to be less "coachable", or junior candidates to lack gravitas
+- **Appearance halo**: rating more attractive candidates higher on unrelated traits
+- **Alma mater halo**: inflating scores for prestigious schools regardless of answer quality
+
+**Self-check questions** (ask yourself AFTER scoring, before finalizing):
+
+- [ ] **Gender swap**: If this candidate were a different gender giving the exact same answer, would I score it the same? Would I describe assertiveness with the same words?
+- [ ] **Resume swap**: If I'd seen a different resume first, would my anchor change?
+- [ ] **Accent/name swap**: Am I downweighting content because of how fluently it's delivered?
+- [ ] **Age swap**: Would I expect different things from this answer if the candidate were 10 years older/younger?
+- [ ] **Prestige swap**: Would a candidate from a less-prestigious school get the same score for this answer?
+- [ ] **Protected categories**: Have I avoided any topics in [cultural-context.md](cultural-context.md) § 7 (marriage, children, age, zodiac, appearance, etc.)?
+
+**Structural countermeasures**:
+1. **Pre-score before the debrief**: Interviewers write per-competency scores BEFORE group discussion. This prevents the first voice from anchoring everyone.
+2. **Standardized question banks**: Use the same questions for every candidate at a given role/level (generate-questions.py provides this automatically).
+3. **Blind initial review**: If possible, have one interviewer review candidate responses without seeing name/photo/school.
+4. **Diverse interviewer panels**: Reduces the "affinity bias" risk of interviewers preferring candidates like themselves.
+5. **Quarterly calibration sessions**: Compare scores across interviewers and look for systematic patterns (see Inter-rater calibration section below).
+6. **Document reasoning**: Written rationales make patterns visible — if all low-scored candidates happen to share a demographic, that's a red flag worth investigating.
+
+### Legacy pre-score checklist (keep running this)
+
+Before finalizing individual scores, ask yourself:
 - [ ] Am I scoring based on the content of answers, not delivery style?
 - [ ] Have I adjusted my expectations for the candidate's experience level?
 - [ ] Am I evaluating against the role requirements, not against other candidates?
