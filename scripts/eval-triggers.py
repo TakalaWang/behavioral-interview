@@ -211,6 +211,35 @@ See evals/README.md for the full description-optimization loop.
             return 1
         report = score_results(queries, results, args.threshold)
         print(json.dumps(report, indent=2, ensure_ascii=False))
+
+        # Reject "silently successful" results where nothing was actually
+        # scored. Empty results or all-unknown-ids would otherwise exit 0
+        # with pass_rate=0.0 — misleading the caller into thinking the
+        # eval passed when it really didn't run.
+        total_scored = report["passed"] + report["failed"]
+        if total_scored == 0:
+            print(
+                "Error: no queries were scored. "
+                "The results file is empty or all IDs are unknown.",
+                file=sys.stderr,
+            )
+            if report["unknown_ids"]:
+                print(
+                    f"Unknown IDs in results (likely stale file from "
+                    f"an older eval set): {report['unknown_ids']}",
+                    file=sys.stderr,
+                )
+            return 1
+
+        # Warn about unknown IDs even when some queries WERE scored —
+        # it means the results file is partially stale.
+        if report["unknown_ids"]:
+            print(
+                f"Warning: {len(report['unknown_ids'])} unknown IDs "
+                f"in results (likely stale): {report['unknown_ids']}",
+                file=sys.stderr,
+            )
+
         return 0 if not report["failed"] else 2
 
     parser.print_help()
