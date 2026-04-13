@@ -144,6 +144,17 @@ These apply across all roles. Adjust emphasis by seniority.
 | **Interdisciplinary Teamwork** | Coordinating with doctors, nurses, pharmacists, and specialists without ego |
 | **Compliance and Documentation** | Meticulous charting, adherence to protocols, legal/regulatory awareness |
 
+### Leadership
+| Competency | Description |
+|---|---|
+| **Team Building** | Hiring and developing talent, creating psychological safety |
+| **Strategic Vision** | Setting long-term direction grounded in context and translating it to action |
+| **Performance Management** | Coaching and holding people accountable with clarity and fairness |
+| **Organizational Design** | Structuring teams for impact; deciding what goes where and why |
+| **Change Management** | Leading through transformation; stakeholder mapping, communication, handling resistance |
+
+*Note*: when the interviewee's title is at **manager/director/vp level** but their functional area is something like engineering or product, the question bank generator automatically **injects the top 3 leadership competencies alongside 1 functional competency**. That's why a "VP of Engineering" bank shows team-building / strategic-vision / performance-management + technical-decision-making, not just engineering-specific competencies. See `scripts/generate-questions.py select_competencies()`.
+
 ## Seniority Adjustments
 
 ### Junior / Entry-Level (0-2 years)
