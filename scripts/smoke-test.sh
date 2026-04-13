@@ -201,6 +201,10 @@ declare -a CASES=(
   "Impersonator|operations|mid"
   "Tech Lead|engineering|manager"
   "Team Lead|leadership|manager"
+  "Associate Professor|research|senior"
+  "Assistant Professor|research|mid"
+  "副教授|research|senior"
+  "Associate Engineer|engineering|junior"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )

@@ -214,8 +214,11 @@ ROLE_KEYWORDS = {
         "research fellow", "lab lead", "lab manager",
         "scientist", "biostatistician",
         "of research", "head of research",
+        # Academic faculty positions
+        "professor", "lecturer", "teaching fellow",
         # Chinese
         "研究員", "研究科學家", "博士後", "實驗室", "研發科學",
+        "教授", "講師",
     ],
     "legal": [
         # In-house counsel, law firm attorneys, compliance/legal-ops.
@@ -1755,18 +1758,35 @@ def detect_seniority(title: str, explicit: str | None = None,
     Uses word-boundary matching so "ux designer" doesn't match the "i"
     token for junior, and "iii" only matches as a standalone word.
 
-    category, if provided, allows context-aware overrides. In healthcare,
-    "staff" is intentionally skipped because "Staff Nurse" / "Staff
-    Physician" / "Staff Pharmacist" are base-clinical titles, not the
-    tech industry's senior-IC "Staff" seniority level.
+    category, if provided, allows context-aware overrides:
+    - **healthcare**: "staff" is intentionally skipped because "Staff Nurse"
+      / "Staff Physician" / "Staff Pharmacist" are base-clinical titles, not
+      the tech industry's senior-IC "Staff" seniority level.
+    - **research + professor**: academic faculty titles use "associate" and
+      "assistant" as compound modifiers (Associate Professor = mid-career
+      tenured, Assistant Professor = early-career tenure-track), NOT as
+      junior-level markers like "Associate Engineer". Detect compounds
+      directly instead of falling through to bare "associate" → junior.
     """
     if explicit:
         return explicit.lower()
     title_lower = title.lower()
+
+    # Academic faculty compounds — detect BEFORE normal keyword loop so
+    # "associate professor" doesn't get captured by the junior "associate"
+    # keyword. All three are tenure-track / tenured faculty; map to the
+    # closest universal level: assistant → mid, associate → senior,
+    # full/bare professor → staff.
+    if category == "research" and ("professor" in title_lower or "教授" in title_lower):
+        if "assistant professor" in title_lower or "助理教授" in title_lower:
+            return "mid"
+        if "associate professor" in title_lower or "副教授" in title_lower:
+            return "senior"
+        # "Full Professor", "Tenured Professor", or bare "Professor"/"教授"
+        return "staff"
+
     levels = ["vp", "director", "manager", "staff", "senior", "junior", "mid"]
     if category == "healthcare":
-        # "Staff Nurse" = base clinical, not staff-IC. Skip "staff" level
-        # detection so higher signals ("senior" → senior, otherwise → mid) win.
         levels = [l for l in levels if l != "staff"]
     for level in levels:
         for kw in SENIORITY_KEYWORDS[level]:
