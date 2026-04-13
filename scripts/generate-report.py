@@ -224,6 +224,10 @@ REPORT_LABELS = {
         "task": "Task",
         "action": "Action",
         "result": "Result",
+        "panel_disagreements": "Panel Disagreements",
+        "panel_disagreements_intro": "The following competencies had a score spread of 2+ across panel members. Calibrate before finalizing.",
+        "panel_no_disagreements": "No significant score disagreements across the panel (all spreads < 2).",
+        "score_range": "range",
     },
     "zh-TW": {
         "report_title": "候選人面試分析報告",
@@ -278,6 +282,10 @@ REPORT_LABELS = {
         "task": "任務 (Task)",
         "action": "行動 (Action)",
         "result": "結果 (Result)",
+        "panel_disagreements": "面試官之間的評分分歧",
+        "panel_disagreements_intro": "下列職能在面試官之間出現 2 分以上的差距,定案前請先 calibrate。",
+        "panel_no_disagreements": "面試官之間沒有顯著分歧(所有差距 < 2)。",
+        "score_range": "差距",
     },
 }
 
@@ -452,6 +460,26 @@ def generate_report(data: dict, lang: str = "en") -> str:
                 out.append(f"  > \"{r['quote']}\"")
             if r.get("notes"):
                 out.append(f"  *{L['notes']}*: {r['notes']}")
+        out.append("")
+
+    # Panel disagreements (only rendered for merged panel records)
+    if "disagreements" in data or "panel" in data:
+        out.append(f"## {L['panel_disagreements']}\n")
+        disagreements = data.get("disagreements", []) or []
+        if disagreements:
+            out.append(L["panel_disagreements_intro"])
+            out.append("")
+            for d in disagreements:
+                scores_str = ", ".join(
+                    f"{s['by']} = {s['avg_score']}"
+                    for s in d.get("interviewer_scores", [])
+                )
+                out.append(
+                    f"- **{d['competency']}** — {L['score_range']}: {d['range']} "
+                    f"({scores_str})"
+                )
+        else:
+            out.append(L["panel_no_disagreements"])
         out.append("")
 
     # STAR analysis
