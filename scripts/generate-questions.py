@@ -194,6 +194,20 @@ ROLE_KEYWORDS = {
         "of customer success", "head of customer success",
         "客戶成功", "客戶支援", "客服", "導入顧問",
     ],
+    "research": [
+        # Pure research roles: scientists, postdocs, lab leads, academic
+        # and R&D settings. Distinguished from engineering by scientific
+        # process, long-horizon work, and publication culture.
+        # Note: "data scientist" stays in engineering (earlier iteration wins);
+        # "research scientist" / bare "scientist" → research.
+        "research scientist", "researcher", "postdoc", "post-doc",
+        "postdoctoral", "principal investigator", "phd researcher",
+        "research fellow", "lab lead", "lab manager",
+        "scientist", "biostatistician",
+        "of research", "head of research",
+        # Chinese
+        "研究員", "研究科學家", "博士後", "實驗室", "研發科學",
+    ],
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
         "ceo", "cfo", "lead", "principal",
@@ -294,6 +308,13 @@ ROLE_COMPETENCIES = {
         "proactive-outreach": "Anticipating problems before customers raise them",
         "cross-team-translation": "Bridging customer language and internal product/engineering language",
         "retention-mindset": "Optimizing for long-term value, not single transactions",
+    },
+    "research": {
+        "scientific-rigor": "Hypothesis-driven investigation, empirical validation, intellectual honesty",
+        "research-communication": "Publishing, presenting, translating findings for varied audiences",
+        "long-horizon-thinking": "Sustaining focus and judgment on multi-year open questions",
+        "interdisciplinary-collaboration": "Working productively across fields with different vocabularies and standards",
+        "experimental-design": "Designing studies and experiments that actually answer the question",
     },
     "leadership": {
         "team-building": "Hiring and developing talent",
@@ -799,6 +820,40 @@ QUESTION_TEMPLATES = {
             ],
         },
     ],
+    # Research-specific
+    "scientific-rigor": [
+        {
+            "q": "Walk me through a time you got a result that was too good to be true — how did you stress-test it?",
+            "look_for": "Suspicion of favorable results, explicit null-hypothesis thinking, willingness to invalidate own work",
+            "probes": [
+                "What were the most likely ways this could be an artifact?",
+                "What sanity checks did you run before publishing or reporting it?",
+                "Have you ever chosen NOT to publish something for this reason?",
+            ],
+        },
+    ],
+    "research-communication": [
+        {
+            "q": "Tell me about a time you had to explain your research to a very different audience — executives, clinicians, journalists, or a funding body. How did you adapt?",
+            "look_for": "Audience awareness, avoiding jargon without losing fidelity, comfort with simplification",
+            "probes": [
+                "What did you cut, and what did you keep?",
+                "What was the hardest concept to translate?",
+                "How did you know if they understood?",
+            ],
+        },
+    ],
+    "long-horizon-thinking": [
+        {
+            "q": "Describe a research question you've stayed with for more than two years. What kept you focused through the slow periods?",
+            "look_for": "Intrinsic motivation, tolerance for ambiguity, pivoting vs. abandoning distinction",
+            "probes": [
+                "When did you most doubt whether to continue?",
+                "What milestones did you use to know you were still making progress?",
+                "If you had to drop it tomorrow, what would you regret not doing?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese (zh-TW) templates for universal competencies only.
@@ -1297,6 +1352,40 @@ QUESTION_TEMPLATES_ZH_TW = {
             ],
         },
     ],
+    # === Research-specific ===
+    "scientific-rigor": [
+        {
+            "q": "請分享一次你得到一個「好到不像真的」結果的經驗。你如何做壓力測試?",
+            "look_for": "對正向結果的懷疑、明確的 null hypothesis 思考、願意推翻自己的結論",
+            "probes": [
+                "最可能讓這是一個 artifact 的原因有哪些?",
+                "你在發表或回報之前做了哪些 sanity check?",
+                "你有沒有因為這個原因決定不發表某個結果?",
+            ],
+        },
+    ],
+    "research-communication": [
+        {
+            "q": "請分享一次你必須向非常不同的對象解釋你的研究 — 像是高層、臨床人員、記者或贊助單位。你如何調整?",
+            "look_for": "對聽眾的理解、去除術語但不失真、接受必要的簡化",
+            "probes": [
+                "你砍掉了什麼?保留了什麼?",
+                "最難翻譯的概念是什麼?",
+                "你怎麼確認對方真的理解了?",
+            ],
+        },
+    ],
+    "long-horizon-thinking": [
+        {
+            "q": "描述一個你持續投入超過兩年的研究問題。低潮期是什麼讓你繼續保持專注?",
+            "look_for": "內在動機、對模糊的容忍度、分得清 pivot 與放棄的差別",
+            "probes": [
+                "你最懷疑要不要繼續的是什麼時候?",
+                "你用什麼里程碑判斷自己還在前進?",
+                "如果明天必須放棄,你最不甘心沒做的是什麼?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese descriptions for role-specific competencies
@@ -1342,6 +1431,10 @@ ROLE_COMPETENCIES_ZH_TW = {
     # Marketing
     "creative-strategy": "開發有感召力的敘事",
     "analytical-thinking": "衡量並優化活動成效",
+    # Research
+    "scientific-rigor": "假設驅動的研究、實證驗證、智識誠實",
+    "research-communication": "發表、簡報、針對不同對象翻譯研究成果",
+    "long-horizon-thinking": "在多年開放問題上維持專注與判斷力",
 }
 
 # Traditional Chinese competency descriptions (universal only)

@@ -15,6 +15,7 @@ Use this matrix to select 5-7 competencies for a given job title. Map the job ti
 | Accountant, Controller, Finance, FP&A, Auditor, Treasurer | Finance |
 | Recruiter, HRBP, Talent Acquisition, People Ops, Head of People | HR-People |
 | Customer Success, Customer Support, Client Success, Implementation | Customer-Success |
+| Research Scientist, Researcher, Postdoc, Principal Investigator, Scientist | Research |
 | Manager, Director, VP, Head of, C-suite, Lead (people mgmt) | Leadership |
 
 ## Universal Competencies (select 3-5)
@@ -113,6 +114,15 @@ These apply across all roles. Adjust emphasis by seniority.
 | **Proactive Outreach** | Anticipating problems before customers raise them |
 | **Cross-Team Translation** | Bridging customer language and internal product/engineering language |
 | **Retention Mindset** | Optimizing for long-term value, not single transactions |
+
+### Research
+| Competency | Description |
+|---|---|
+| **Scientific Rigor** | Hypothesis-driven investigation, empirical validation, intellectual honesty |
+| **Research Communication** | Publishing, presenting, translating findings for varied audiences |
+| **Long-Horizon Thinking** | Sustaining focus and judgment on multi-year open questions |
+| **Interdisciplinary Collaboration** | Working productively across fields with different vocabularies and standards |
+| **Experimental Design** | Designing studies and experiments that actually answer the question |
 
 ## Seniority Adjustments
 
