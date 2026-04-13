@@ -220,6 +220,10 @@ declare -a CASES=(
   "People Operations Manager|hr-people|manager"
   "People Ops Lead|hr-people|manager"
   "Operations Manager|operations|manager"
+  "CFO|finance|vp"
+  "CHRO|hr-people|vp"
+  "Chief Technology Officer|engineering|vp"
+  "Chief Operating Officer|operations|vp"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )

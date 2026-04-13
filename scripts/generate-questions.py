@@ -134,7 +134,7 @@ ROLE_KEYWORDS = {
         "programmer", "data scientist", "ml engineer", "machine learning",
         "backend", "frontend", "fullstack", "full-stack", "ios", "android",
         "mobile", "security engineer", "qa", "test engineer", "infrastructure",
-        "of engineering", "head of engineering", "cto",
+        "of engineering", "head of engineering", "cto", "chief technology",
         # Tech/Technical Lead are IC-track engineering titles (the "lead"
         # ladder: Senior → Staff → Tech Lead → Principal), not people
         # management. Without these compound keywords, "Tech Lead" falls
@@ -196,6 +196,7 @@ ROLE_KEYWORDS = {
         "talent management", "compensation", "learning and development",
         "l&d specialist", "chro", "of people", "head of people",
         "of hr", "head of hr",
+        "chief hr", "chief human resources", "chief people",
         "人資", "人力資源", "招募", "培訓", "薪酬",
     ],
     "operations": [
@@ -206,13 +207,13 @@ ROLE_KEYWORDS = {
         # Analyst" before finance's "financial analyst" compound can match.
         "operations", "program manager", "chief of staff",
         "business operations", "revenue operations",
-        "of operations", "head of operations", "coo",
+        "of operations", "head of operations", "coo", "chief operating",
         "營運", "專案經理", "幕僚長",
     ],
     "finance": [
         "accountant", "accounting", "finance", "financial", "controller",
         "treasurer", "auditor", "bookkeeper", "fp&a", "financial analyst",
-        "of finance", "head of finance",
+        "of finance", "head of finance", "cfo",
         "會計", "財務", "出納", "稽核", "財務長",
     ],
     "customer-success": [
@@ -300,7 +301,7 @@ SENIORITY_KEYWORDS = {
     "manager": ["manager", "lead", "主任", "組長", "經理", "主管"],
     "director": ["director", "head of", "總監", "處長", "協理"],
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
-           "cfo", "coo", "cro", "副總", "執行長", "總經理", "財務長",
+           "cfo", "coo", "cro", "chro", "副總", "執行長", "總經理", "財務長",
            # "general counsel" is typically a C-suite/VP-level legal role
            "general counsel",
            # Founders are top-of-the-org-chart by definition
