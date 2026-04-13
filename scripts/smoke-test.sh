@@ -290,7 +290,163 @@ else
 fi
 
 log ""
-log "=== 9. Detection spot checks ==="
+log "=== 9. conduct-interview.py (Workflow 2 runner) ==="
+
+# Build a tiny synthetic bank with 2 questions so --start/--next/--respond/
+# --status can all be exercised without a full bank regen.
+CI_BANK="$TMP/ci-bank.md"
+CI_REC="$TMP/ci-rec.json"
+cat > "$CI_BANK" <<'BANK_EOF'
+## Competency: problem-solving
+### Q1: Test question one about problem solving.
+**Purpose**: Evaluate problem-solving
+**Look For**: Something specific
+
+**Follow-Up Probes**:
+1. First probe
+2. Second probe
+3. Third probe
+
+### Q2: Test question two about problem solving.
+**Purpose**: Evaluate problem-solving
+**Look For**: Something else
+BANK_EOF
+
+if python3 scripts/conduct-interview.py --start --bank "$CI_BANK" --record "$CI_REC" \
+    --candidate "CI Test" --role "CI Role" --interviewer "CI" > /dev/null 2>&1 \
+    && [ -s "$CI_REC" ]; then
+  check "conduct-interview: --start creates record" pass
+else
+  check "conduct-interview: --start creates record" fail
+fi
+
+if python3 scripts/conduct-interview.py --next --bank "$CI_BANK" --record "$CI_REC" 2>&1 \
+    | grep -q "Question 1 of 2"; then
+  check "conduct-interview: --next shows question 1 of 2" pass
+else
+  check "conduct-interview: --next shows question 1 of 2" fail
+fi
+
+if python3 scripts/conduct-interview.py --respond --bank "$CI_BANK" --record "$CI_REC" \
+    --score 4 --star 1111 --summary "Good answer" --notes "Solid" > /dev/null 2>&1; then
+  check "conduct-interview: --respond advances past q1" pass
+else
+  check "conduct-interview: --respond advances past q1" fail
+fi
+
+if python3 scripts/record-interview.py --validate "$CI_REC" > /dev/null 2>&1; then
+  check "conduct-interview: record passes validation after respond" pass
+else
+  check "conduct-interview: record passes validation after respond" fail
+fi
+
+if python3 scripts/conduct-interview.py --status --bank "$CI_BANK" --record "$CI_REC" 2>&1 \
+    | grep -q "1/2"; then
+  check "conduct-interview: --status reports 1/2 progress" pass
+else
+  check "conduct-interview: --status reports 1/2 progress" fail
+fi
+
+log ""
+log "=== 10. merge-interviews.py (panel merge) ==="
+
+MI_A="$TMP/mi-a.json"
+MI_B="$TMP/mi-b.json"
+MI_PANEL="$TMP/mi-panel.json"
+MI_RPT="$TMP/mi-rpt.md"
+
+cat > "$MI_A" <<'JSON_EOF'
+{
+  "candidate": "Panel Test",
+  "role": "Test Role",
+  "level": "senior",
+  "interviewer": "Alex",
+  "date": "2026-04-13",
+  "responses": [
+    {"question": "q1", "competency": "ownership", "score": 4, "star": {"situation": true, "task": true, "action": true, "result": true}, "summary": "ok"},
+    {"question": "q2", "competency": "code-quality", "score": 3, "star": {"situation": true, "task": true, "action": true, "result": false}, "summary": "meh"}
+  ]
+}
+JSON_EOF
+cat > "$MI_B" <<'JSON_EOF'
+{
+  "candidate": "Panel Test",
+  "role": "Test Role",
+  "level": "senior",
+  "interviewer": "Ming",
+  "date": "2026-04-14",
+  "responses": [
+    {"question": "q3", "competency": "debugging", "score": 5, "star": {"situation": true, "task": true, "action": true, "result": true}, "summary": "great"},
+    {"question": "q4", "competency": "code-quality", "score": 5, "star": {"situation": true, "task": true, "action": true, "result": true}, "summary": "strong"}
+  ]
+}
+JSON_EOF
+
+if python3 scripts/merge-interviews.py "$MI_A" "$MI_B" --output "$MI_PANEL" > /dev/null 2>&1 \
+    && [ -s "$MI_PANEL" ]; then
+  check "merge-interviews: --output writes merged record" pass
+else
+  check "merge-interviews: --output writes merged record" fail
+fi
+
+if python3 -c "
+import json
+d = json.load(open('$MI_PANEL'))
+assert d['panel'] == ['Alex', 'Ming'], f'panel={d[\"panel\"]}'
+assert len(d['responses']) == 4, f'responses={len(d[\"responses\"])}'
+assert all('by' in r for r in d['responses']), 'missing by field'
+assert d['interviewer'] == 'Panel: Alex, Ming', f'interviewer={d[\"interviewer\"]}'
+" 2>/dev/null; then
+  check "merge-interviews: merged record shape correct" pass
+else
+  check "merge-interviews: merged record shape correct" fail
+fi
+
+if python3 -c "
+import json
+d = json.load(open('$MI_PANEL'))
+assert len(d['disagreements']) == 1, f'disagreements={d[\"disagreements\"]}'
+assert d['disagreements'][0]['competency'] == 'code-quality'
+assert d['disagreements'][0]['range'] == 2.0
+" 2>/dev/null; then
+  check "merge-interviews: disagreement flagged (code-quality range 2)" pass
+else
+  check "merge-interviews: disagreement flagged (code-quality range 2)" fail
+fi
+
+if python3 scripts/record-interview.py --validate "$MI_PANEL" > /dev/null 2>&1; then
+  check "merge-interviews: merged record passes validator" pass
+else
+  check "merge-interviews: merged record passes validator" fail
+fi
+
+if python3 scripts/generate-report.py --input "$MI_PANEL" --output "$MI_RPT" > /dev/null 2>&1 \
+    && grep -q "Panel Disagreements" "$MI_RPT" \
+    && grep -q "Panel: Alex, Ming" "$MI_RPT"; then
+  check "merge-interviews: report shows Panel Disagreements section" pass
+else
+  check "merge-interviews: report shows Panel Disagreements section" fail
+fi
+
+# Consistency check: mismatched candidate must hard-fail.
+cat > "$TMP/mi-conflict.json" <<'JSON_EOF'
+{
+  "candidate": "Different Person",
+  "role": "Test Role",
+  "interviewer": "Sam",
+  "date": "2026-04-15",
+  "responses": []
+}
+JSON_EOF
+if ! python3 scripts/merge-interviews.py "$MI_A" "$TMP/mi-conflict.json" --output "$TMP/should-not-exist.json" > /dev/null 2>&1 \
+    && [ ! -f "$TMP/should-not-exist.json" ]; then
+  check "merge-interviews: rejects candidate mismatch" pass
+else
+  check "merge-interviews: rejects candidate mismatch" fail
+fi
+
+log ""
+log "=== 11. Detection spot checks ==="
 
 # Spot check key role/seniority detection cases (regression guards)
 declare -a CASES=(

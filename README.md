@@ -43,15 +43,18 @@ See each client's docs for the exact skills directory location.
 
 ```
 behavioral-interview/
-├── SKILL.md                              # Core agent instructions (~240 lines)
+├── SKILL.md                              # Core agent instructions (~270 lines)
 ├── README.md                             # This file
 ├── LICENSE                               # MIT
 ├── scripts/
 │   ├── generate-questions.py             # Generate question bank (title / URL / --lang zh-TW)
+│   ├── _templates_extra.py               # Q2 variants + gap-fill templates (auto-loaded)
+│   ├── conduct-interview.py              # Workflow 2 session runner (stateless, en/zh)
 │   ├── record-interview.py               # Build / validate / export interview records
+│   ├── merge-interviews.py               # Merge panel interviewers into one record
 │   ├── generate-report.py                # Produce analysis report (markdown + JSON, en/zh-TW)
 │   ├── eval-triggers.py                  # Validate + score skill trigger eval set
-│   └── smoke-test.sh                     # 82-item regression suite
+│   └── smoke-test.sh                     # 93-item regression suite
 ├── references/
 │   ├── competency-matrix.md              # Role-based competency framework
 │   ├── question-library.md               # 100+ categorized questions
@@ -74,7 +77,7 @@ behavioral-interview/
 │   └── example-report-zh.md              # 繁體中文: 錄用 (Hire) 3.78/5.00
 └── evals/
     ├── README.md                         # Description-optimization workflow
-    └── trigger_queries.json              # 32 queries (19 positive / 13 negative, 10 中文)
+    └── trigger_queries.json              # 46 queries (24 positive / 22 negative, 15 中文)
 ```
 
 ## Quick start
@@ -145,11 +148,11 @@ For LinkedIn profile URLs or pasted profile text, see `SKILL.md` → Workflow 1 
 
 When a user mentions behavioral interviews, hiring, candidate evaluation, STAR-method preparation, or shares a LinkedIn URL, the agent reads `SKILL.md` and follows one of three workflows:
 
-1. **Question-bank generation**: User provides a job title / LinkedIn URL / pasted profile text → agent runs `generate-questions.py` (or synthesizes from references if a custom competency set is needed)
-2. **Interview recording**: Agent walks through questions, records STAR assessments via `record-interview.py --add-response`, validates with `--validate`
-3. **Report generation**: Agent runs `generate-report.py` to produce the final candidate analysis (markdown for sharing, `--json` for programmatic consumption)
+1. **Question-bank generation**: User provides a job title / LinkedIn URL / pasted profile text → agent runs `generate-questions.py` (or synthesizes from references if a custom competency set is needed). Coverage: 72/72 competencies have templates (50 with 2 question variants, 22 with 1).
+2. **Interview recording**: Agent drives the session with `conduct-interview.py` (stateless --next/--respond loop) or builds a record manually with `record-interview.py --add-response`. For panel interviews, each interviewer keeps their own record; agent merges them with `merge-interviews.py` before reporting.
+3. **Report generation**: Agent runs `generate-report.py` to produce the final candidate analysis (markdown for sharing, `--json` for programmatic consumption). Panel records automatically get a "Panel Disagreements" section when score spread ≥ 2.
 
-The skill's `description` field in `SKILL.md` frontmatter has been tuned against 32 eval queries in `evals/trigger_queries.json` to fire reliably on interviewer-side requests and stay silent for candidate-side prep, resume writing, and performance reviews of existing employees.
+The skill's `description` field in `SKILL.md` frontmatter has been tuned against 46 eval queries in `evals/trigger_queries.json` to fire reliably on interviewer-side requests and stay silent for candidate-side prep, resume writing, performance reviews of existing employees, exit interviews, user research interviews, and media interviews.
 
 ## Scoring model
 
@@ -165,7 +168,7 @@ The skill's `description` field in `SKILL.md` frontmatter has been tuned against
 ## Running tests
 
 ```bash
-bash scripts/smoke-test.sh          # Full 82-check regression suite
+bash scripts/smoke-test.sh          # Full 93-check regression suite
 bash scripts/smoke-test.sh --quiet  # Only print failures
 ```
 

@@ -105,6 +105,27 @@ When the user pastes text rather than a URL (a very common workflow — they're 
 
 **Trigger**: User wants to conduct or simulate a behavioral interview.
 
+**Preferred path (`conduct-interview.py`)**: For an agent-driven session, use the Workflow 2 runner. It parses the question bank markdown, tracks progress via the record's `responses` length (no hidden state), and keeps the bank and record in sync automatically. Supports both English and Chinese banks.
+
+```bash
+# 1. Start the session (creates record)
+uv run scripts/conduct-interview.py --start \
+    --bank question-bank.md --record interview.json \
+    --candidate "Jane Doe" --role "Senior Software Engineer" \
+    --interviewer "You"
+
+# 2. Loop until complete: show next, capture answer, record with score
+uv run scripts/conduct-interview.py --next --bank question-bank.md --record interview.json
+uv run scripts/conduct-interview.py --respond --bank question-bank.md --record interview.json \
+    --score 4 --star 1111 \
+    --summary "Candidate described..." \
+    --quote "The key sentence" \
+    --notes "Strong ownership, weak on quantification"
+
+# 3. Check progress any time
+uv run scripts/conduct-interview.py --status --bank question-bank.md --record interview.json
+```
+
 1. Load the question bank (from Workflow 1 or user-provided)
 2. Present questions one at a time with evaluation criteria
 3. For each question:
@@ -114,12 +135,14 @@ When the user pastes text rather than a URL (a very common workflow — they're 
    - Suggest follow-up probes for incomplete STAR elements
 4. Track progress through the question bank
 
+**Panel interviews**: When multiple interviewers each keep their own `interview.json`, merge them with `scripts/merge-interviews.py` before running Workflow 3. The merged record shows up in the report with a "Panel Disagreements" section if any competency had a score spread of 2+ across interviewers.
+
 #### Where to store the responses
 
 The interview record has **two valid storage formats**, and you need to pick one up front:
 
 **Format A: JSON (required if you plan to run `generate-report.py`)**
-Build the record directly with `scripts/record-interview.py`. This is the format Workflow 3 consumes.
+Build the record directly with `scripts/record-interview.py` or drive it with `scripts/conduct-interview.py`. This is the format Workflow 3 consumes.
 
 ```bash
 # Create the record once at the start of the interview
@@ -211,11 +234,13 @@ Each scenario shows the full pipeline: question bank → filled interview record
 
 ## Available Scripts
 
-- **`scripts/generate-questions.py`** — Generate question bank from job title or LinkedIn URL. Run `--list-roles` / `--list-competencies` for options, `--help` for full flags.
-- **`scripts/record-interview.py`** — Build and validate interview record JSON. Supports `--new`, `--add-response`, `--validate`.
-- **`scripts/generate-report.py`** — Produce candidate report from interview record. Supports markdown (default) and `--json` output.
-- **`scripts/eval-triggers.py`** — Validate and score the skill's trigger eval set at `evals/trigger_queries.json`. Supports `--summary`, `--split`, and `--score RESULTS`. See [evals/README.md](evals/README.md) for the full description-optimization loop.
-- **`scripts/smoke-test.sh`** — 82-item regression suite: SKILL.md format validation, byte-for-byte example reproducibility (English + Chinese), interview record validation, eval-triggers structure check, end-to-end pipeline integration tests (English + Chinese), and ~50 role/seniority detection spot checks. Run this after any change to the skill. `--quiet` mode prints only failures.
+- **`scripts/generate-questions.py`** — Generate question bank from job title or LinkedIn URL. Run `--list-roles` / `--list-competencies` for options, `--help` for full flags. 72/72 competencies have templates (50 with 2 question variants, 22 with 1).
+- **`scripts/conduct-interview.py`** — Workflow 2 runner: stateless session driver that parses a bank markdown file and walks through it one question at a time. Supports `--start`, `--next`, `--respond`, `--status`, `--list`. Works with both English and Chinese banks.
+- **`scripts/record-interview.py`** — Build and validate interview record JSON. Supports `--new`, `--add-response`, `--validate`, `--export-markdown`.
+- **`scripts/merge-interviews.py`** — Combine multiple panel interviewers' records into one. Validates candidate/role/level consistency, stamps `by` on each response, flags competencies where the score range across interviewers is ≥ 2 (shown in the report as "Panel Disagreements").
+- **`scripts/generate-report.py`** — Produce candidate report from interview record. Supports markdown (default) and `--json` output, `--lang zh-TW` for Chinese, and renders a "Panel Disagreements" section when the record was produced by `merge-interviews.py`.
+- **`scripts/eval-triggers.py`** — Validate and score the skill's trigger eval set at `evals/trigger_queries.json` (46 queries: 24 positive, 22 negative). Supports `--summary`, `--split`, and `--score RESULTS`. See [evals/README.md](evals/README.md) for the full description-optimization loop.
+- **`scripts/smoke-test.sh`** — 93-item regression suite: SKILL.md format validation, byte-for-byte example reproducibility (English + Chinese), interview record validation, eval-triggers structure check, end-to-end pipeline integration tests (English + Chinese), conduct-interview session runner tests, merge-interviews panel tests, and ~50 role/seniority detection spot checks. Run this after any change. `--quiet` mode prints only failures.
 
 All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ with standard library only).
 
@@ -231,6 +256,10 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 | Add a response | `uv run scripts/record-interview.py --add-response -i record.json --question "..." --competency NAME --score N --star 1111 --summary "..."` |
 | Validate a record | `uv run scripts/record-interview.py --validate record.json` |
 | Export record as human-readable markdown | `uv run scripts/record-interview.py --export-markdown record.json --output record.md` |
+| Drive an interview session (Workflow 2) | `uv run scripts/conduct-interview.py --start --bank bank.md --record iv.json --candidate NAME --role TITLE --interviewer YOU` |
+| Show next question in session | `uv run scripts/conduct-interview.py --next --bank bank.md --record iv.json` |
+| Record a response and advance | `uv run scripts/conduct-interview.py --respond --bank bank.md --record iv.json --score 4 --star 1111 --summary "..." --notes "..."` |
+| Merge panel interviewers into one record | `uv run scripts/merge-interviews.py alex.json ming.json --output panel.json` |
 | Generate report | `uv run scripts/generate-report.py --input record.json --output report.md` |
 | Generate report in 繁體中文 | `uv run scripts/generate-report.py --input record.json --lang zh-TW --output report.md` |
 | Competency lookup | Read `references/competency-matrix.md` |
