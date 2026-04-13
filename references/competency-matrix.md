@@ -17,6 +17,7 @@ Use this matrix to select 5-7 competencies for a given job title. Map the job ti
 | Customer Success, Customer Support, Client Success, Implementation | Customer-Success |
 | Research Scientist, Researcher, Postdoc, Principal Investigator, Scientist | Research |
 | Counsel, Attorney, Lawyer, Compliance, Legal Ops, Contract Manager | Legal |
+| Nurse, Physician, Pharmacist, Medical Technologist, Therapist, 護理師, 藥師 | Healthcare |
 | Manager, Director, VP, Head of, C-suite, Lead (people mgmt) | Leadership |
 
 ## Universal Competencies (select 3-5)
@@ -133,6 +134,15 @@ These apply across all roles. Adjust emphasis by seniority.
 | **Client Counseling** | Translating legal analysis into actionable business advice |
 | **Regulatory Navigation** | Staying current with evolving laws/regulations and applying them pragmatically |
 | **Ethical Judgment** | Recognizing and handling conflicts, privilege, and professional responsibility |
+
+### Healthcare
+| Competency | Description |
+|---|---|
+| **Patient Safety** | Systematic error prevention, speaking up when something seems wrong |
+| **Clinical Judgment** | Making decisions under diagnostic uncertainty, knowing when to escalate |
+| **Empathy Under Pressure** | Maintaining compassionate care during emotionally difficult situations |
+| **Interdisciplinary Teamwork** | Coordinating with doctors, nurses, pharmacists, and specialists without ego |
+| **Compliance and Documentation** | Meticulous charting, adherence to protocols, legal/regulatory awareness |
 
 ## Seniority Adjustments
 

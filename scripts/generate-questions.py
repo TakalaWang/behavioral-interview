@@ -221,6 +221,23 @@ ROLE_KEYWORDS = {
         # Chinese
         "律師", "法務", "法遵", "合規", "顧問律師", "特助律師",
     ],
+    "healthcare": [
+        # Clinical and allied health roles. Distinguished from research by
+        # patient-care focus rather than investigation.
+        # "clinical" alone is intentionally excluded — it mis-catches
+        # "Clinical Trial Manager" (research/ops) and "Clinical Lead" (ambiguous).
+        # Specific titles below are clearer.
+        "nurse", "physician", "surgeon", "pharmacist",
+        "medical technologist", "radiographer", "sonographer",
+        "physical therapist", "occupational therapist", "dietitian",
+        "respiratory therapist", "ekg technician",
+        "medical assistant", "phlebotomist",
+        # Note: "doctor" is ambiguous (could mean PhD) — omitted. Users
+        # with a medical doctor should type "physician" or "surgeon".
+        # Chinese
+        "護理師", "醫師", "藥師", "醫檢師", "放射師", "營養師",
+        "物理治療", "職能治療", "呼吸治療", "心理師",
+    ],
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
         "ceo", "cfo", "lead", "principal",
@@ -337,6 +354,13 @@ ROLE_COMPETENCIES = {
         "client-counseling": "Translating legal analysis into actionable business advice",
         "regulatory-navigation": "Staying current with evolving laws/regulations and applying them pragmatically",
         "ethical-judgment": "Recognizing and handling conflicts, privilege, and professional responsibility",
+    },
+    "healthcare": {
+        "patient-safety": "Systematic error prevention, speaking up when something seems wrong",
+        "clinical-judgment": "Making decisions under diagnostic uncertainty, knowing when to escalate",
+        "empathy-under-pressure": "Maintaining compassionate care during emotionally difficult situations",
+        "interdisciplinary-teamwork": "Coordinating with doctors, nurses, pharmacists, and specialists without ego",
+        "compliance-and-documentation": "Meticulous charting, adherence to protocols, legal/regulatory awareness",
     },
     "leadership": {
         "team-building": "Hiring and developing talent",
@@ -910,6 +934,40 @@ QUESTION_TEMPLATES = {
             ],
         },
     ],
+    # Healthcare-specific
+    "patient-safety": [
+        {
+            "q": "Tell me about a time you spoke up about a patient safety concern — even if it meant questioning a senior colleague or a standard procedure.",
+            "look_for": "Willingness to escalate despite hierarchy, systematic thinking about errors, follow-through",
+            "probes": [
+                "What made you notice the issue?",
+                "How did you raise it? Who did you tell?",
+                "What changed as a result?",
+            ],
+        },
+    ],
+    "clinical-judgment": [
+        {
+            "q": "Describe a case where you faced significant diagnostic or treatment uncertainty. How did you decide what to do?",
+            "look_for": "Gathering information systematically, knowing when to escalate or consult, avoiding premature closure",
+            "probes": [
+                "What were the top 2-3 possibilities you were weighing?",
+                "Who did you consult, and when?",
+                "How did the case turn out?",
+            ],
+        },
+    ],
+    "empathy-under-pressure": [
+        {
+            "q": "Tell me about a time you cared for a patient or family in a very difficult emotional situation. How did you manage your own response while staying present for them?",
+            "look_for": "Genuine presence, boundaries that protect sustainability, seeking support when needed",
+            "probes": [
+                "What was hardest for you personally?",
+                "How did you process the situation afterward?",
+                "What would you do the same or differently?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese (zh-TW) templates for universal competencies only.
@@ -1476,6 +1534,40 @@ QUESTION_TEMPLATES_ZH_TW = {
             ],
         },
     ],
+    # === Healthcare-specific ===
+    "patient-safety": [
+        {
+            "q": "請分享一次你為病人安全議題發聲的經驗 — 即使那代表要質疑資深同事或既有流程。",
+            "look_for": "願意跨越階層向上呈報、對錯誤的系統性思考、後續追蹤",
+            "probes": [
+                "是什麼讓你注意到這個問題?",
+                "你如何提出?告訴了誰?",
+                "結果有什麼改變?",
+            ],
+        },
+    ],
+    "clinical-judgment": [
+        {
+            "q": "描述一個你面對重大診斷或治療不確定性的個案。你如何決定下一步?",
+            "look_for": "系統化地收集資訊、知道何時向上呈報或會診、避免過早下結論",
+            "probes": [
+                "你當時權衡的前 2-3 個可能性是什麼?",
+                "你向誰諮詢?什麼時候?",
+                "這個個案最後如何收尾?",
+            ],
+        },
+    ],
+    "empathy-under-pressure": [
+        {
+            "q": "請分享一次你照顧處於極度情緒困境的病人或家屬的經驗。你如何同時管理自己的反應又保持在位陪伴?",
+            "look_for": "真誠的同在、能保護自己永續工作的界線、在需要時尋求支持",
+            "probes": [
+                "對你個人來說最難的是什麼?",
+                "事後你如何消化這個情境?",
+                "相同情境再發生,你會做一樣或不一樣的事?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese descriptions for role-specific competencies
@@ -1529,6 +1621,10 @@ ROLE_COMPETENCIES_ZH_TW = {
     "legal-reasoning": "基於法條、判例與實務效應建構嚴謹論點",
     "risk-assessment": "權衡法律風險與商業影響、重大性",
     "client-counseling": "把法律分析翻譯成可執行的商業建議",
+    # Healthcare
+    "patient-safety": "系統化地預防錯誤、遇到疑慮時敢於發聲",
+    "clinical-judgment": "在診斷不確定下做決策、知道何時向上呈報",
+    "empathy-under-pressure": "在高壓情境下仍能提供富同理心的照護",
 }
 
 # Traditional Chinese competency descriptions (universal only)
