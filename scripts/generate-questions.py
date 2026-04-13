@@ -135,6 +135,11 @@ ROLE_KEYWORDS = {
         "backend", "frontend", "fullstack", "full-stack", "ios", "android",
         "mobile", "security engineer", "qa", "test engineer", "infrastructure",
         "of engineering", "head of engineering", "cto",
+        # Tech/Technical Lead are IC-track engineering titles (the "lead"
+        # ladder: Senior → Staff → Tech Lead → Principal), not people
+        # management. Without these compound keywords, "Tech Lead" falls
+        # through to the leadership category via bare "lead".
+        "tech lead", "technical lead",
         # Chinese keywords (substring match — no word boundaries in CJK)
         # "工程" alone catches 工程師/工程主管/工程經理 etc.
         "工程", "開發", "程式設計", "架構師", "資料科學", "後端", "前端",

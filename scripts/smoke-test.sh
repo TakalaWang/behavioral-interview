@@ -199,6 +199,8 @@ declare -a CASES=(
   "Senior PM|product|senior"
   "PM, Growth & Experimentation|product|mid"
   "Impersonator|operations|mid"
+  "Tech Lead|engineering|manager"
+  "Team Lead|leadership|manager"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
