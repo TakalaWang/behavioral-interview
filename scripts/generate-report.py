@@ -341,11 +341,51 @@ def star_rating(score: float) -> str:
     return "★" * full + "½" * half + "☆" * empty
 
 
+def _check_input_types(data: dict) -> None:
+    """Defensive type check for the subset of fields that would cause crashes
+    or garbled output downstream. Raises ValueError with a clear message if
+    the data has the wrong shape.
+
+    This is a lightweight version of record-interview.py's validate() focused
+    on the minimum needed to keep generate_report() from crashing or
+    producing nonsense. Matches the same rules:
+      - candidate/role/level/interviewer must be strings if present
+      - each response's score must be int/float (not bool, not string)
+      - each response's question/competency must be strings
+    """
+    for field in ("candidate", "role", "level", "interviewer"):
+        if field in data and not isinstance(data[field], str):
+            raise ValueError(
+                f"'{field}' must be a string, got {type(data[field]).__name__}: "
+                f"{data[field]!r}. Run scripts/record-interview.py --validate "
+                f"to see all validation issues."
+            )
+
+    for i, r in enumerate(data.get("responses", []) or []):
+        if not isinstance(r, dict):
+            raise ValueError(f"Response {i}: must be an object, got {type(r).__name__}")
+        score = r.get("score")
+        # bool is a subclass of int in Python; reject it explicitly.
+        if not isinstance(score, (int, float)) or isinstance(score, bool):
+            raise ValueError(
+                f"Response {i}: 'score' must be a number 1-5, got "
+                f"{type(score).__name__}: {score!r}"
+            )
+        for field in ("question", "competency"):
+            if field in r and not isinstance(r[field], str):
+                raise ValueError(
+                    f"Response {i}: '{field}' must be a string, got "
+                    f"{type(r[field]).__name__}: {r[field]!r}"
+                )
+
+
 def generate_report(data: dict, lang: str = "en") -> str:
     """Generate the markdown report from interview data in the requested language."""
     responses = data.get("responses", [])
     if not responses:
         raise ValueError("No responses found in input data")
+
+    _check_input_types(data)
 
     scores = [r["score"] for r in responses]
     overall_avg = mean(scores)
@@ -540,6 +580,11 @@ Critical competency < 2.0 overrides to No Hire regardless of overall.
         return 2
 
     if args.json:
+        try:
+            _check_input_types(data)
+        except ValueError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            return 2
         responses = data["responses"]
         overall = mean(r["score"] for r in responses)
         comp_scores = compute_competency_scores(responses)
