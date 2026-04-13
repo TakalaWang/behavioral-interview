@@ -2054,20 +2054,46 @@ but you can force --level mid if the candidate has less experience than the titl
     args = parser.parse_args()
 
     if args.list_roles:
-        print("Available role categories:", file=sys.stderr)
-        for cat in ROLE_KEYWORDS:
-            print(f"  - {cat}: {', '.join(ROLE_KEYWORDS[cat][:3])}...", file=sys.stderr)
+        if args.json:
+            # Structured output for programmatic enumeration — agents can
+            # use this to discover available categories without scraping
+            # the human-readable text form.
+            print(json.dumps({
+                "categories": [
+                    {"name": cat, "sample_keywords": ROLE_KEYWORDS[cat][:5]}
+                    for cat in ROLE_KEYWORDS
+                ],
+            }, indent=2, ensure_ascii=False))
+        else:
+            print("Available role categories:", file=sys.stderr)
+            for cat in ROLE_KEYWORDS:
+                print(f"  - {cat}: {', '.join(ROLE_KEYWORDS[cat][:3])}...", file=sys.stderr)
         return 0
 
     if args.list_competencies:
-        print("Universal competencies:", file=sys.stderr)
-        for comp, desc in UNIVERSAL_COMPETENCIES.items():
-            print(f"  - {comp}: {desc}", file=sys.stderr)
-        print("\nRole-specific competencies:", file=sys.stderr)
-        for cat, comps in ROLE_COMPETENCIES.items():
-            print(f"  [{cat}]", file=sys.stderr)
-            for comp, desc in comps.items():
-                print(f"    - {comp}: {desc}", file=sys.stderr)
+        if args.json:
+            print(json.dumps({
+                "universal": [
+                    {"name": comp, "description": desc}
+                    for comp, desc in UNIVERSAL_COMPETENCIES.items()
+                ],
+                "role_specific": {
+                    cat: [
+                        {"name": comp, "description": desc}
+                        for comp, desc in comps.items()
+                    ]
+                    for cat, comps in ROLE_COMPETENCIES.items()
+                },
+            }, indent=2, ensure_ascii=False))
+        else:
+            print("Universal competencies:", file=sys.stderr)
+            for comp, desc in UNIVERSAL_COMPETENCIES.items():
+                print(f"  - {comp}: {desc}", file=sys.stderr)
+            print("\nRole-specific competencies:", file=sys.stderr)
+            for cat, comps in ROLE_COMPETENCIES.items():
+                print(f"  [{cat}]", file=sys.stderr)
+                for comp, desc in comps.items():
+                    print(f"    - {comp}: {desc}", file=sys.stderr)
         return 0
 
     # Handle --linkedin-url: try to extract a title from the URL structure
