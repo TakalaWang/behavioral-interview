@@ -71,6 +71,40 @@ When a STAR element is missing or weak, use these probes:
 - "What did you learn from this experience?"
 - "If you could do it again, what would you change?"
 
+## 中文追問語 (Follow-Up Probes in 繁體中文)
+
+台灣 HR 在中文面試中使用。與上面的英文版一一對應。
+
+### 缺少「情境 (Situation)」
+- 「可以幫我設定一下場景嗎?當時的背景是什麼?」
+- 「這件事是什麼時候發生的?那時公司或團隊在做什麼?」
+- 「是什麼讓這個情境變得有挑戰性或值得一提?」
+
+### 缺少「任務 (Task)」
+- 「你在這個情境中具體的角色是什麼?」
+- 「你個人負責的是哪一塊?」
+- 「這個任務是怎麼分配給你的?對你的期望是什麼?」
+
+### 缺少「行動 (Action)」
+- 「帶我走一遍你採取的具體步驟。」
+- 「當你決定處理這件事時,你做的第一件事是什麼?」
+- 「你剛剛提到團隊做了 X — 你個人貢獻的是哪部分?」
+- 「你有考慮過其他做法嗎?為什麼最後選這個方向?」
+
+### 缺少「結果 (Result)」
+- 「你的行動帶來什麼結果?」
+- 「你如何衡量這件事算成功?」
+- 「影響是什麼 — 可以用數字、回饋或具體結果描述嗎?」
+- 「你從這個經驗學到什麼?」
+- 「如果重來一次,你會改變什麼?」
+
+### 台灣文化情境下的追問注意事項
+
+因為台灣職場文化偏向謙遜與團體導向,候選人常用「我們」而非「我」,
+這不代表 ownership 不足 — 直接依上面的追問向下深掘即可。詳見
+[cultural-context.md](cultural-context.md) 的「謙遜 vs 自我表述」
+章節與對應的重新框架技巧。
+
 ## Common Response Patterns
 
 ### Strong Responses
