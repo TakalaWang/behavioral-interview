@@ -145,7 +145,10 @@ ROLE_KEYWORDS = {
         # - swe = Software Engineer (Google/Meta/Airbnb convention)
         # - sde = Software Development Engineer (Amazon convention)
         # - sdet = Software Development Engineer in Test
-        "swe", "sde", "sdet",
+        # - eng = casual shorthand ("Sr Eng", "Eng. Manager", "Eng Lead")
+        #   Safe because \beng\b doesn't match inside "engineering",
+        #   "length", "strength" etc.
+        "swe", "sde", "sdet", "eng",
         # Chinese keywords (substring match — no word boundaries in CJK)
         # "工程" alone catches 工程師/工程主管/工程經理 etc.
         "工程", "開發", "程式設計", "架構師", "資料科學", "後端", "前端",
@@ -158,7 +161,9 @@ ROLE_KEYWORDS = {
         # Short-form PM abbreviations (word-boundary matched, so these don't
         # collide with "tpm" which stays in product anyway, or random "pm"
         # substrings inside other words).
-        "pm", "apm", "gpm",
+        # "prod" covers "Prod Mgr" / "Prod Lead". Safe because \bprod\b
+        # doesn't match inside "product" or "productivity".
+        "pm", "apm", "gpm", "prod",
         "產品經理", "產品負責", "產品企劃",
     ],
     "design": [
@@ -171,6 +176,9 @@ ROLE_KEYWORDS = {
         "marketing", "growth", "content", "seo", "brand", "demand generation",
         "performance marketing", "community manager",
         "of marketing", "head of marketing", "cmo",
+        # "mktg" is a casual shorthand for marketing in job titles.
+        # Word-boundary matched so it only catches standalone "mktg".
+        "mktg",
         "行銷", "品牌", "成長", "內容", "社群經營",
     ],
     "sales": [
@@ -298,7 +306,7 @@ SENIORITY_KEYWORDS = {
     "mid": ["mid", "ii", "中級"],
     "senior": ["senior", "sr", "iii", "資深", "高級"],
     "staff": ["staff", "principal", "distinguished", "iv", "首席", "正職"],
-    "manager": ["manager", "lead", "主任", "組長", "經理", "主管"],
+    "manager": ["manager", "mgr", "lead", "主任", "組長", "經理", "主管"],
     "director": ["director", "dir", "head of", "總監", "處長", "協理"],
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
            "cfo", "coo", "cro", "chro", "副總", "執行長", "總經理", "財務長",

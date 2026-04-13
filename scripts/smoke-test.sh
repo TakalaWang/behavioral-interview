@@ -227,6 +227,11 @@ declare -a CASES=(
   "Jr. Developer|engineering|junior"
   "Dir of Engineering|engineering|director"
   "Indirect Tax Manager|leadership|manager"
+  "Eng. Manager|engineering|manager"
+  "Sr Eng|engineering|senior"
+  "Prod Mgr|product|manager"
+  "Strength Coach|operations|mid"
+  "Productivity Expert|operations|mid"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
