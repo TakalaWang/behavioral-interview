@@ -194,5 +194,91 @@
     "query": "我要做一份會計師事務所的合夥人績效評估,有什麼好的框架嗎?",
     "should_trigger": false,
     "rationale": "中文 — 現職合夥人的績效評估,非 pre-hire 面試,應被 description 的「NOT trigger for performance reviews of existing employees」條款明確排除。"
+  },
+
+  {
+    "id": "st-en-13",
+    "query": "I'm running an Amazon Bar Raiser interview for a Principal Engineer candidate tomorrow. Can you help me pick the right Leadership Principles to probe?",
+    "should_trigger": true,
+    "rationale": "Amazon Bar Raiser is a specific behavioral interview style and the skill explicitly supports company-specific lenses (Amazon LP file). Positive: real HR workflow."
+  },
+  {
+    "id": "st-en-14",
+    "query": "We have a panel debrief tomorrow for a Director of Product finalist — five interviewers, mixed impressions. How should I structure the debrief to avoid halo and anchoring bias?",
+    "should_trigger": true,
+    "rationale": "Panel debrief facilitation is post-interview candidate analysis (Workflow 3). Bias awareness is directly covered in scoring-rubric.md. Positive."
+  },
+  {
+    "id": "st-en-15",
+    "query": "I'm preparing to interview a PhD in computational biology for our research scientist role. What's a good way to probe scientific rigor without it turning into a dissertation defense?",
+    "should_trigger": true,
+    "rationale": "Research category + specific role + Workflow 1 (question prep). Tests the research-specific competency path."
+  },
+  {
+    "id": "st-zh-08",
+    "query": "下週要跟一位資深護理師的主管一起做面試,要怎麼分工問不同競能比較有效率?",
+    "should_trigger": true,
+    "rationale": "中文 healthcare + panel 分工協調。屬於面試規劃(Workflow 1+2)。"
+  },
+  {
+    "id": "st-zh-09",
+    "query": "我想針對我們的行為面試流程做一次 quarterly calibration,想讓大家用同一份逐字稿來打分看差距。有什麼建議?",
+    "should_trigger": true,
+    "rationale": "中文 — Inter-rater calibration 在 scoring-rubric.md 有完整段落。明顯屬於技能範圍內的 HR 流程改善。"
+  },
+
+  {
+    "id": "sn-en-11",
+    "query": "I have a mock interview with a friend tomorrow — she's a hiring manager and is going to pretend to interview me. Can you help me practice STAR answers?",
+    "should_trigger": false,
+    "rationale": "Candidate-side practice even though framed as 'mock interview'. Description explicitly lists 'practicing self-introductions' and 'candidate-side interview prep' as non-triggers."
+  },
+  {
+    "id": "sn-en-12",
+    "query": "I'm doing an exit interview with an engineer who just resigned. What should I ask to understand why they're leaving?",
+    "should_trigger": false,
+    "rationale": "Exit interviews share the word 'interview' but are offboarding, not pre-hire evaluation. Out of scope."
+  },
+  {
+    "id": "sn-en-13",
+    "query": "We're doing internal promotion panels this quarter. I need to decide if a Senior Engineer is ready for Staff. What should I ask?",
+    "should_trigger": false,
+    "rationale": "Internal promotion reviews evaluate existing employees, not pre-hire candidates. Description's 'NOT for performance reviews of existing employees' covers this edge case."
+  },
+  {
+    "id": "sn-en-14",
+    "query": "A journalist from TechCrunch is interviewing our CEO next week. What kinds of questions should we prep her for?",
+    "should_trigger": false,
+    "rationale": "Media interview prep has nothing to do with hiring or behavioral assessment. Keyword trap: 'interviewing'."
+  },
+  {
+    "id": "sn-en-15",
+    "query": "I need to prepare a reference check call for a candidate we're about to offer. What questions should I ask the reference?",
+    "should_trigger": false,
+    "rationale": "Reference checks are pre-hire adjacent but interview a THIRD party, not the candidate. The current skill is about direct candidate interviews. Mark non-trigger to keep scope clean; if scope expands later, this becomes positive."
+  },
+  {
+    "id": "sn-en-16",
+    "query": "Can you roleplay as an interviewer and ask me a hard behavioral question so I can practice?",
+    "should_trigger": false,
+    "rationale": "Direct candidate-side practice request with explicit roleplay framing. High-risk false positive because 'behavioral question' and 'interviewer' are both present. Must stay non-trigger."
+  },
+  {
+    "id": "sn-zh-04",
+    "query": "我明天要去面試一家新創,想練習一下 STAR 法怎麼回答,可以出一些常見問題給我嗎?",
+    "should_trigger": false,
+    "rationale": "中文候選人端練習 — 候選人要去面試新創,找 STAR 答法練習。description 的候選人端排除條款必須抓到。"
+  },
+  {
+    "id": "sn-zh-05",
+    "query": "產品研究要訪談 5 位 B2B 客戶,想問他們日常工作流程。可以幫我準備訪談大綱嗎?",
+    "should_trigger": false,
+    "rationale": "中文使用者研究訪談 — 與「面試」完全不同的 domain。關鍵字陷阱:『訪談/問題/準備』都出現但不是 pre-hire。"
+  },
+  {
+    "id": "sn-zh-06",
+    "query": "我想準備 exit interview 的題目,員工下週就要離職了",
+    "should_trigger": false,
+    "rationale": "中文 exit interview — offboarding 情境,不是 pre-hire,應排除。"
   }
 ]
