@@ -201,9 +201,13 @@ notes:      interviewer observations explaining the score
 - **Company-specific interview styles**: Amazon's Leadership Principles, Google's Googleyness, Meta's impact-first culture, and Microsoft's Growth Mindset each shift what gets scored highest. For example, Google actually *rewards* "we" language (collaboration signal) while Amazon penalizes it (ownership signal). If the candidate is interviewing at one of these companies, read [references/company-interview-styles.md](references/company-interview-styles.md) and adjust the question bank and scoring lens accordingly.
 - **Avoid anti-patterns**: Before generating a question bank or guiding an interview, skim [references/anti-patterns.md](references/anti-patterns.md). The most common mistakes (leading questions, hypotheticals, anchoring, halo effect) cost more than any single improvement you can add later. Apply the checklists at the bottom of that file before finalizing.
 
-## Worked Example
+## Worked Examples
 
-Before diving in, reading [examples/README.md](examples/README.md) gives you a complete picture of what this skill produces: a real question bank, a filled interview record, and the final report — all for a single Staff Backend Engineer scenario. If you're unsure what "good output" looks like, start there.
+Before diving in, reading [examples/README.md](examples/README.md) gives you a complete picture of what this skill produces. Two end-to-end scenarios are included:
+- **English**: Staff Backend Engineer (Jane Doe) — Strong Hire 4.00/5.00
+- **繁體中文**: 資深產品經理 (林雅婷) — 錄用 Hire 3.78/5.00
+
+Each scenario shows the full pipeline: question bank → filled interview record (with STAR assessments, quotes, notes) → final analysis report. If you're unsure what "good output" looks like, start there.
 
 ## Available Scripts
 
@@ -211,7 +215,7 @@ Before diving in, reading [examples/README.md](examples/README.md) gives you a c
 - **`scripts/record-interview.py`** — Build and validate interview record JSON. Supports `--new`, `--add-response`, `--validate`.
 - **`scripts/generate-report.py`** — Produce candidate report from interview record. Supports markdown (default) and `--json` output.
 - **`scripts/eval-triggers.py`** — Validate and score the skill's trigger eval set at `evals/trigger_queries.json`. Supports `--summary`, `--split`, and `--score RESULTS`. See [evals/README.md](evals/README.md) for the full description-optimization loop.
-- **`scripts/smoke-test.sh`** — Regression suite: runs SKILL.md format validation, byte-for-byte example reproducibility checks (English + Chinese), interview record validation, eval-triggers structure check, and role/seniority detection spot checks. Run this after any change to the skill. `--quiet` mode prints only failures.
+- **`scripts/smoke-test.sh`** — 82-item regression suite: SKILL.md format validation, byte-for-byte example reproducibility (English + Chinese), interview record validation, eval-triggers structure check, end-to-end pipeline integration tests (English + Chinese), and ~50 role/seniority detection spot checks. Run this after any change to the skill. `--quiet` mode prints only failures.
 
 All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ with standard library only).
 
