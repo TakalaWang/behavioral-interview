@@ -1,6 +1,15 @@
-# Worked example: Staff Backend Engineer
+# Worked examples
 
-A complete end-to-end walkthrough showing what this skill produces for a realistic scenario. Use this as a reference when you're not sure what "good" output looks like.
+Two complete end-to-end walkthroughs showing what this skill produces. Use them as references when you're not sure what "good" output looks like.
+
+| Example | Language | Scenario | Outcome |
+|---|---|---|---|
+| 1. English | English | Staff Backend Engineer (Jane Doe) | Strong Hire (4.00/5.0) |
+| 2. 繁體中文 | 繁體中文 | 資深產品經理 (林雅婷) — fintech | Hire (3.78/5.0) |
+
+---
+
+# Example 1: Staff Backend Engineer (English)
 
 ## Scenario
 
@@ -67,3 +76,67 @@ uv run scripts/generate-report.py \
 ```
 
 The question bank and report should regenerate identically. The interview record is hand-written and not generated, so it won't change unless you edit it.
+
+---
+
+# Example 2: 資深產品經理 (繁體中文)
+
+完整的繁體中文端到端範例,情境是台灣 fintech 新創面試資深產品經理,候選人為林雅婷,面試官為陳志強。對照 Example 1 展示同一套工具的繁中輸出。
+
+## 情境
+
+- **職位**:資深產品經理(台灣 fintech 新創)
+- **候選人**:林雅婷
+- **面試官**:陳志強
+- **結果**:錄用 (Hire) — 總分 3.78/5.00
+
+## 三份產出
+
+### 1. `example-question-bank-zh.md`
+由以下指令產生:
+
+```bash
+uv run scripts/generate-questions.py --title "資深產品經理" \
+    --lang zh-TW --output examples/example-question-bank-zh.md
+```
+
+注意幾個重點:
+- **中文職稱直接偵測**:script 從「資深產品經理」自動判斷出 role=product、level=manager,無需使用者手動指定 `--level`
+- **Leadership 能力正確標示**:manager 層級注入了 team-building、strategic-vision、performance-management 三個 leadership 能力,類別欄正確顯示「Leadership-專屬」(而非誤標為 Product-專屬)
+- **Product-specific 職能**:customer-empathy 顯示「Product-專屬」
+
+### 2. `example-interview-record-zh.json`
+手寫的 9 題面試記錄,含繁中 summary、verbatim quote、STAR 布林與評分。特別展示幾個文化面向:
+
+- 候選人 ownership 題的回答偏謙遜(「不是什麼了不起的事」),面試官 notes 明確指出這可能導致分數被低估,並提到參考 `references/cultural-context.md` 的追問建議調整後續語氣
+- 候選人 conflict-resolution 題示範「柔性反對」的成熟行為 — 沒有在會議上當面頂撞,而是事後以數據重新提出。這種風格在台灣職場是常見且成熟的溝通,不該被當作缺乏主見
+- 分數分布 3-5 分,無完美 5 分的 halo effect
+
+### 3. `example-report-zh.md`
+由以下指令產生:
+
+```bash
+uv run scripts/generate-report.py \
+    --input examples/example-interview-record-zh.json \
+    --lang zh-TW \
+    --output examples/example-report-zh.md
+```
+
+全部區段(總覽、評估摘要、職能分項評估、STAR 分析、優勢、錄用建議、後續步驟)皆為繁體中文。錄用建議以「錄用 (Hire)」格式顯示,括號內保留英文方便 HR 系統整合。
+
+## 重現 Example 2
+
+```bash
+# 從 skill 根目錄執行:
+uv run scripts/generate-questions.py --title "資深產品經理" \
+    --lang zh-TW --output examples/example-question-bank-zh.md
+
+uv run scripts/record-interview.py --validate examples/example-interview-record-zh.json
+
+uv run scripts/generate-report.py \
+    --input examples/example-interview-record-zh.json \
+    --lang zh-TW \
+    --output examples/example-report-zh.md
+```
+
+題庫與報告可被腳本重現,記錄為手寫且不會隨腳本變動。
