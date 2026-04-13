@@ -113,19 +113,45 @@ When the user pastes text rather than a URL (a very common workflow — they're 
    - Evaluate using STAR completeness: Did they describe Situation, Task, Action, Result?
    - Suggest follow-up probes for incomplete STAR elements
 4. Track progress through the question bank
-5. Use [assets/interview-record-template.md](assets/interview-record-template.md) for structured recording
 
-**Recording format per question:**
-```markdown
-### Q[N]: [Question text]
-**Competency**: [competency name]
-**STAR Assessment**:
-- Situation: [present/absent] — [brief note]
-- Task: [present/absent] — [brief note]
-- Action: [present/absent] — [brief note]
-- Result: [present/absent] — [brief note]
-**Score**: [1-5]
-**Notes**: [interviewer observations]
+#### Where to store the responses
+
+The interview record has **two valid storage formats**, and you need to pick one up front:
+
+**Format A: JSON (required if you plan to run `generate-report.py`)**
+Build the record directly with `scripts/record-interview.py`. This is the format Workflow 3 consumes.
+
+```bash
+# Create the record once at the start of the interview
+uv run scripts/record-interview.py --new \
+    --candidate "Jane Doe" --role "Senior Software Engineer" \
+    --interviewer "You" --output interview.json
+
+# Add each response as you finish scoring it
+uv run scripts/record-interview.py --add-response -i interview.json \
+    --question "Tell me about..." --competency "problem-solving" \
+    --score 4 --star "1111" \
+    --summary "Candidate described..." \
+    --quote "The key sentence from their answer" \
+    --notes "Interviewer observations"
+```
+
+**Format B: Markdown (human-readable note-taking only)**
+Use [assets/interview-record-template.md](assets/interview-record-template.md) when a human interviewer wants to write notes by hand during the session. This is NOT consumed by any script — you must convert the filled markdown into Format A before running Workflow 3.
+
+**Conversion (markdown → JSON)**: Read the filled markdown, then for each question block call `record-interview.py --add-response` once with the fields extracted from the block.
+
+**Recommendation**: If an agent is driving the interview, use Format A directly. Format B is for humans who find markdown easier to write live.
+
+**Recording fields per question (applies to both formats)**:
+```
+question:   the exact question text presented
+competency: the competency key (English, e.g. "problem-solving")
+score:      1-5 integer
+star:       presence of each of Situation/Task/Action/Result (4 booleans)
+summary:    2-3 sentences capturing the response
+quote:      a verbatim sentence the candidate said (highest-value field for the final report)
+notes:      interviewer observations explaining the score
 ```
 
 ### Workflow 3: Generate Analysis Report
