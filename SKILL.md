@@ -226,6 +226,7 @@ All scripts use PEP 723 inline dependencies and require `uv` (or Python 3.10+ wi
 | Start a new interview record | `uv run scripts/record-interview.py --new --candidate NAME --role TITLE --interviewer YOU --output record.json` |
 | Add a response | `uv run scripts/record-interview.py --add-response -i record.json --question "..." --competency NAME --score N --star 1111 --summary "..."` |
 | Validate a record | `uv run scripts/record-interview.py --validate record.json` |
+| Export record as human-readable markdown | `uv run scripts/record-interview.py --export-markdown record.json --output record.md` |
 | Generate report | `uv run scripts/generate-report.py --input record.json --output report.md` |
 | Generate report in 繁體中文 | `uv run scripts/generate-report.py --input record.json --lang zh-TW --output report.md` |
 | Competency lookup | Read `references/competency-matrix.md` |

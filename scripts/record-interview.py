@@ -131,6 +131,81 @@ def add_response(data: dict, question: str, competency: str, score: int,
     return data
 
 
+def export_markdown(data: dict) -> str:
+    """Render a JSON record as a human-readable markdown document matching
+    assets/interview-record-template.md structure.
+
+    Used by --export-markdown for sharing records with non-technical
+    reviewers, archiving, or printing. The reverse direction (markdown
+    → JSON) is intentionally NOT supported — parsing free-form markdown
+    is fragile; keep the JSON as the source of truth.
+    """
+    out = []
+    out.append("# Interview Record\n")
+    out.append("## Session Information")
+    out.append(f"- **Candidate Name**: {data.get('candidate', 'N/A')}")
+    out.append(f"- **Target Role**: {data.get('role', 'N/A')}")
+    out.append(f"- **Seniority Level**: {data.get('level', 'N/A')}")
+    out.append(f"- **Interviewer**: {data.get('interviewer', 'N/A')}")
+    out.append(f"- **Date**: {data.get('date', 'N/A')}")
+    out.append("")
+    out.append("---\n")
+    out.append("## Question Records")
+    out.append("")
+
+    responses = data.get("responses", [])
+    for i, r in enumerate(responses, 1):
+        out.append(f"### Q{i}: {r.get('question', '[no question]')}")
+        out.append(f"**Competency**: {r.get('competency', 'N/A')}  ")
+        out.append(f"**Score**: {r.get('score', 'N/A')} / 5")
+        out.append("")
+
+        summary = r.get("summary", "")
+        if summary:
+            out.append("**Candidate Response Summary**:")
+            out.append(f"> {summary}")
+            out.append("")
+
+        star = r.get("star", {})
+        if star:
+            out.append("**STAR Assessment**:")
+            out.append("| Element | Present |")
+            out.append("|---|---|")
+            for k in ["situation", "task", "action", "result"]:
+                present = "✓" if star.get(k) else "✗"
+                out.append(f"| {k.capitalize()} | {present} |")
+            out.append("")
+
+        quote = r.get("quote", "")
+        if quote:
+            out.append("**Notable Quote**:")
+            out.append(f"> \"{quote}\"")
+            out.append("")
+
+        notes = r.get("notes", "")
+        if notes:
+            out.append(f"**Interviewer Notes**: {notes}")
+            out.append("")
+
+        out.append("---")
+        out.append("")
+
+    # Session summary at the end
+    out.append("## Session Summary")
+    out.append(f"**Questions Recorded**: {len(responses)}")
+    if responses:
+        scores = [r.get("score", 0) for r in responses if isinstance(r.get("score"), (int, float))]
+        if scores:
+            avg = sum(scores) / len(scores)
+            out.append(f"**Average Score**: {avg:.2f} / 5.00")
+    out.append("")
+    out.append("*This is a human-readable export of a JSON interview record. "
+               "For the authoritative version and for feeding into generate-report.py, "
+               "use the original `.json` file.*")
+
+    return "\n".join(out)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Build and validate interview records",
@@ -157,6 +232,9 @@ Examples:
   # Validate the record structure (run before generate-report.py)
   %(prog)s --validate jane-interview.json
 
+  # Export a JSON record as human-readable markdown (for sharing/review)
+  %(prog)s --export-markdown jane-interview.json --output jane-notes.md
+
 STAR encoding:
   "1111" = all four elements present (situation/task/action/result)
   "1110" = missing result
@@ -168,6 +246,9 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
     parser.add_argument("--validate", metavar="FILE", help="Validate an existing record file")
     parser.add_argument("--new", action="store_true", help="Create a new empty record")
     parser.add_argument("--add-response", action="store_true", help="Add a response to an existing record")
+    parser.add_argument("--export-markdown", metavar="FILE",
+                        help="Read a JSON record from FILE and emit human-readable markdown. "
+                             "Use --output to write the markdown to a file; default is stdout.")
 
     # Common fields
     parser.add_argument("--input", "-i", help="Input JSON file path (for --add-response)")
@@ -190,6 +271,29 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
     parser.add_argument("--notes", default="", help="Interviewer notes")
 
     args = parser.parse_args()
+
+    if args.export_markdown:
+        path = Path(args.export_markdown)
+        if not path.exists():
+            print(f"Error: file not found: {args.export_markdown}", file=sys.stderr)
+            return 1
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            print(f"Error: invalid JSON: {e}", file=sys.stderr)
+            return 2
+        errors = validate(data)
+        if errors:
+            print("Warning: record has validation issues (exporting anyway):", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+        md = export_markdown(data)
+        if args.output:
+            Path(args.output).write_text(md, encoding="utf-8")
+            print(f"Markdown written to {args.output}", file=sys.stderr)
+        else:
+            print(md)
+        return 0
 
     if args.validate:
         path = Path(args.validate)
