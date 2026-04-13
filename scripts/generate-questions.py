@@ -144,6 +144,10 @@ ROLE_KEYWORDS = {
         "product manager", "product owner", "tpm", "technical program manager",
         "product lead", "group product manager", "chief product",
         "of product", "head of product", "cpo",
+        # Short-form PM abbreviations (word-boundary matched, so these don't
+        # collide with "tpm" which stays in product anyway, or random "pm"
+        # substrings inside other words).
+        "pm", "apm", "gpm",
         "產品經理", "產品負責", "產品企劃",
     ],
     "design": [

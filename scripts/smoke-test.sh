@@ -196,6 +196,9 @@ declare -a CASES=(
   "Staff Nurse|healthcare|mid"
   "Staff Backend Engineer|engineering|staff"
   "Clinical Trial Manager|leadership|manager"
+  "Senior PM|product|senior"
+  "PM, Growth & Experimentation|product|mid"
+  "Impersonator|operations|mid"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
