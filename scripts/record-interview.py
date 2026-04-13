@@ -38,9 +38,13 @@ Exit codes:
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
+
+# ISO 8601 date format: YYYY-MM-DD
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 REQUIRED_RECORD_FIELDS = ["candidate", "role", "interviewer", "date", "responses"]
 REQUIRED_RESPONSE_FIELDS = ["question", "competency", "score"]
@@ -54,6 +58,23 @@ def validate(data: dict) -> list[str]:
     for field in REQUIRED_RECORD_FIELDS:
         if field not in data:
             errors.append(f"Missing required top-level field: '{field}'")
+
+    # Date must be ISO 8601 YYYY-MM-DD so downstream tools (generate-report,
+    # export-markdown) render it consistently. Uses date.fromisoformat() to
+    # catch both format drift ("2026/04/13") and impossible dates
+    # ("2026-13-45", "2026-02-30").
+    if "date" in data:
+        date_value = data["date"]
+        if not isinstance(date_value, str) or not DATE_RE.match(date_value):
+            errors.append(
+                f"'date' must be ISO 8601 format YYYY-MM-DD (e.g. 2026-04-13), "
+                f"got: {date_value!r}"
+            )
+        else:
+            try:
+                date.fromisoformat(date_value)
+            except ValueError as e:
+                errors.append(f"'date' {date_value!r} is not a real calendar date: {e}")
 
     if "responses" in data:
         if not isinstance(data["responses"], list):
