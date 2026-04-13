@@ -205,6 +205,9 @@ declare -a CASES=(
   "Assistant Professor|research|mid"
   "副教授|research|senior"
   "Associate Engineer|engineering|junior"
+  "Senior SWE|engineering|senior"
+  "SDE II|engineering|mid"
+  "Swedish Designer|design|mid"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )

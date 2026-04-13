@@ -140,6 +140,12 @@ ROLE_KEYWORDS = {
         # management. Without these compound keywords, "Tech Lead" falls
         # through to the leadership category via bare "lead".
         "tech lead", "technical lead",
+        # Common software engineer abbreviations (word-boundary matched,
+        # so they don't collide with unrelated words):
+        # - swe = Software Engineer (Google/Meta/Airbnb convention)
+        # - sde = Software Development Engineer (Amazon convention)
+        # - sdet = Software Development Engineer in Test
+        "swe", "sde", "sdet",
         # Chinese keywords (substring match — no word boundaries in CJK)
         # "工程" alone catches 工程師/工程主管/工程經理 etc.
         "工程", "開發", "程式設計", "架構師", "資料科學", "後端", "前端",
