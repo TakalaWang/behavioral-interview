@@ -241,6 +241,54 @@ else
   check "E2E: --json returns expected overall/recommendation" fail
 fi
 
+# --- zh-TW full pipeline: Chinese title → Chinese bank → Chinese record →
+#     Chinese report. Tests that Chinese detection, localized templates,
+#     Chinese content through the record, and zh-TW report rendering all
+#     work together, not just in isolation.
+E2E_ZH_BANK="$TMP/e2e-zh-bank.md"
+E2E_ZH_REC="$TMP/e2e-zh-rec.json"
+E2E_ZH_RPT="$TMP/e2e-zh-rpt.md"
+
+if python3 scripts/generate-questions.py \
+    --title "資深後端工程師" --lang zh-TW \
+    --output "$E2E_ZH_BANK" > /dev/null 2>&1 \
+    && grep -q "資深" "$E2E_ZH_BANK" \
+    && grep -q "職能:" "$E2E_ZH_BANK"; then
+  check "E2E zh-TW: Chinese question bank renders in Chinese" pass
+else
+  check "E2E zh-TW: Chinese question bank renders in Chinese" fail
+fi
+
+if python3 scripts/record-interview.py --new \
+    --candidate "林測試" --role "資深後端工程師" --level senior \
+    --interviewer "陳測試" --output "$E2E_ZH_REC" > /dev/null 2>&1 \
+    && grep -q "林測試" "$E2E_ZH_REC"; then
+  check "E2E zh-TW: --new accepts Chinese candidate/role/interviewer" pass
+else
+  check "E2E zh-TW: --new accepts Chinese candidate/role/interviewer" fail
+fi
+
+if python3 scripts/record-interview.py --add-response -i "$E2E_ZH_REC" \
+    --question "請分享一次你解決複雜問題的經驗" \
+    --competency "problem-solving" --score 4 --star "1111" \
+    --summary "候選人描述了一次資料庫效能調優的經驗" \
+    --quote "我先建立了 benchmark,再系統性地測試不同索引策略" \
+    --notes "方法論清楚,量化結果具體" > /dev/null 2>&1; then
+  check "E2E zh-TW: --add-response handles Chinese content" pass
+else
+  check "E2E zh-TW: --add-response handles Chinese content" fail
+fi
+
+if python3 scripts/generate-report.py --input "$E2E_ZH_REC" --lang zh-TW \
+    --output "$E2E_ZH_RPT" > /dev/null 2>&1 \
+    && grep -q "候選人面試分析報告" "$E2E_ZH_RPT" \
+    && grep -q "錄用建議" "$E2E_ZH_RPT" \
+    && grep -q "林測試" "$E2E_ZH_RPT"; then
+  check "E2E zh-TW: report renders Chinese headers + Chinese content" pass
+else
+  check "E2E zh-TW: report renders Chinese headers + Chinese content" fail
+fi
+
 log ""
 log "=== 9. Detection spot checks ==="
 
