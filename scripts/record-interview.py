@@ -50,6 +50,9 @@ REQUIRED_RECORD_FIELDS = ["candidate", "role", "interviewer", "date", "responses
 REQUIRED_RESPONSE_FIELDS = ["question", "competency", "score"]
 OPTIONAL_RESPONSE_FIELDS = ["star", "summary", "quote", "notes"]
 
+# Canonical seniority levels — must match generate-questions.py --level choices
+VALID_LEVELS = {"junior", "mid", "senior", "staff", "manager", "director", "vp"}
+
 
 def validate_date(value) -> str | None:
     """Check a date value for ISO 8601 YYYY-MM-DD format + calendar validity.
@@ -86,11 +89,19 @@ def validate(data: dict) -> list[str]:
             errors.append(
                 f"'{field}' must be a string, got {type(data[field]).__name__}: {data[field]!r}"
             )
-    # "level" is optional but if present must be a string.
-    if "level" in data and not isinstance(data["level"], str):
-        errors.append(
-            f"'level' must be a string, got {type(data['level']).__name__}: {data['level']!r}"
-        )
+    # "level" is optional but if present must be one of the 7 canonical
+    # seniority levels used by generate-questions.py. Keeps the two scripts
+    # in sync — a record with "level": "MADE_UP_LEVEL" would otherwise
+    # silently flow through into reports with garbled seniority display.
+    if "level" in data:
+        if not isinstance(data["level"], str):
+            errors.append(
+                f"'level' must be a string, got {type(data['level']).__name__}: {data['level']!r}"
+            )
+        elif data["level"] not in VALID_LEVELS:
+            errors.append(
+                f"'level' must be one of {sorted(VALID_LEVELS)}, got: {data['level']!r}"
+            )
 
     # Date must be ISO 8601 YYYY-MM-DD so downstream tools (generate-report,
     # export-markdown) render it consistently.
@@ -322,7 +333,13 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
     # New record fields
     parser.add_argument("--candidate", help="Candidate name")
     parser.add_argument("--role", help="Target role/title")
-    parser.add_argument("--level", default="mid", help="Seniority level (default: mid)")
+    parser.add_argument(
+        "--level",
+        default="mid",
+        choices=["junior", "mid", "senior", "staff", "manager", "director", "vp"],
+        help="Seniority level (default: mid). Must match one of the 7 canonical levels "
+             "used by scripts/generate-questions.py so the two scripts stay in sync.",
+    )
     parser.add_argument("--interviewer", help="Interviewer name")
     parser.add_argument("--date", help="Interview date YYYY-MM-DD (default: today)")
 
