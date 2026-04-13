@@ -78,6 +78,20 @@ def validate(data: dict) -> list[str]:
         if field not in data:
             errors.append(f"Missing required top-level field: '{field}'")
 
+    # Top-level string fields must actually be strings. Without this check
+    # a record like {"candidate": 123} or {"role": null} silently passes
+    # and flows into markdown/report outputs with wrong types.
+    for field in ("candidate", "role", "interviewer"):
+        if field in data and not isinstance(data[field], str):
+            errors.append(
+                f"'{field}' must be a string, got {type(data[field]).__name__}: {data[field]!r}"
+            )
+    # "level" is optional but if present must be a string.
+    if "level" in data and not isinstance(data["level"], str):
+        errors.append(
+            f"'level' must be a string, got {type(data['level']).__name__}: {data['level']!r}"
+        )
+
     # Date must be ISO 8601 YYYY-MM-DD so downstream tools (generate-report,
     # export-markdown) render it consistently.
     if "date" in data:
@@ -96,10 +110,22 @@ def validate(data: dict) -> list[str]:
                 for field in REQUIRED_RESPONSE_FIELDS:
                     if field not in r:
                         errors.append(f"Response {i}: missing '{field}'")
+                # Per-response string fields must be strings.
+                for field in ("question", "competency"):
+                    if field in r and not isinstance(r[field], str):
+                        errors.append(
+                            f"Response {i}: '{field}' must be a string, "
+                            f"got {type(r[field]).__name__}: {r[field]!r}"
+                        )
 
                 if "score" in r:
                     score = r["score"]
-                    if not isinstance(score, (int, float)) or not (1 <= score <= 5):
+                    if not isinstance(score, (int, float)) or isinstance(score, bool):
+                        errors.append(
+                            f"Response {i}: 'score' must be a number 1-5, "
+                            f"got {type(score).__name__}: {score!r}"
+                        )
+                    elif not (1 <= score <= 5):
                         errors.append(f"Response {i}: 'score' must be 1-5, got {score}")
 
                 if "star" in r:
@@ -112,6 +138,15 @@ def validate(data: dict) -> list[str]:
                                 errors.append(f"Response {i}: star missing '{k}'")
                             elif not isinstance(star[k], bool):
                                 errors.append(f"Response {i}: star.{k} must be boolean")
+
+                # Optional text fields (summary, quote, notes) must also be
+                # strings if present — they flow into markdown output.
+                for field in ("summary", "quote", "notes"):
+                    if field in r and not isinstance(r[field], str):
+                        errors.append(
+                            f"Response {i}: '{field}' must be a string, "
+                            f"got {type(r[field]).__name__}: {r[field]!r}"
+                        )
 
     return errors
 
