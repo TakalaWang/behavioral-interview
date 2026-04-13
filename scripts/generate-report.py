@@ -627,7 +627,11 @@ Critical competency < 2.0 overrides to No Hire regardless of overall.
             return 2
 
     if args.output:
-        Path(args.output).write_text(output, encoding="utf-8")
+        try:
+            Path(args.output).write_text(output, encoding="utf-8")
+        except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
+            print(f"Error writing --output {args.output}: {e}", file=sys.stderr)
+            return 1
         print(f"Report written to {args.output}", file=sys.stderr)
     else:
         print(output)

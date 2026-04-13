@@ -354,7 +354,11 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
                 print(f"  - {err}", file=sys.stderr)
         md = export_markdown(data)
         if args.output:
-            Path(args.output).write_text(md, encoding="utf-8")
+            try:
+                Path(args.output).write_text(md, encoding="utf-8")
+            except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
+                print(f"Error writing --output {args.output}: {e}", file=sys.stderr)
+                return 1
             print(f"Markdown written to {args.output}", file=sys.stderr)
         else:
             print(md)
@@ -393,7 +397,11 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
         data = new_record(args.candidate, args.role, args.interviewer, args.level, args.date)
         output = json.dumps(data, indent=2, ensure_ascii=False)
         if args.output:
-            Path(args.output).write_text(output, encoding="utf-8")
+            try:
+                Path(args.output).write_text(output, encoding="utf-8")
+            except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
+                print(f"Error writing --output {args.output}: {e}", file=sys.stderr)
+                return 1
             print(f"New record written to {args.output}", file=sys.stderr)
         else:
             print(output)
@@ -447,7 +455,11 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
 
         output = json.dumps(data, indent=2, ensure_ascii=False)
         out_path = args.output or args.input
-        Path(out_path).write_text(output, encoding="utf-8")
+        try:
+            Path(out_path).write_text(output, encoding="utf-8")
+        except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
+            print(f"Error writing {out_path}: {e}", file=sys.stderr)
+            return 1
         print(f"Response added. Record has {len(data['responses'])} responses.", file=sys.stderr)
         return 0
 
