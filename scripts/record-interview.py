@@ -51,6 +51,25 @@ REQUIRED_RESPONSE_FIELDS = ["question", "competency", "score"]
 OPTIONAL_RESPONSE_FIELDS = ["star", "summary", "quote", "notes"]
 
 
+def validate_date(value) -> str | None:
+    """Check a date value for ISO 8601 YYYY-MM-DD format + calendar validity.
+
+    Returns None if valid, or an error message string (without any field-name
+    prefix) if invalid. Used by both --validate (post-hoc) and --new (at
+    creation) so both paths stay consistent.
+    """
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return (
+            f"must be ISO 8601 format YYYY-MM-DD (e.g. 2026-04-13), "
+            f"got: {value!r}"
+        )
+    try:
+        date.fromisoformat(value)
+    except ValueError as e:
+        return f"{value!r} is not a real calendar date: {e}"
+    return None
+
+
 def validate(data: dict) -> list[str]:
     """Validate an interview record. Returns list of error messages."""
     errors = []
@@ -60,21 +79,11 @@ def validate(data: dict) -> list[str]:
             errors.append(f"Missing required top-level field: '{field}'")
 
     # Date must be ISO 8601 YYYY-MM-DD so downstream tools (generate-report,
-    # export-markdown) render it consistently. Uses date.fromisoformat() to
-    # catch both format drift ("2026/04/13") and impossible dates
-    # ("2026-13-45", "2026-02-30").
+    # export-markdown) render it consistently.
     if "date" in data:
-        date_value = data["date"]
-        if not isinstance(date_value, str) or not DATE_RE.match(date_value):
-            errors.append(
-                f"'date' must be ISO 8601 format YYYY-MM-DD (e.g. 2026-04-13), "
-                f"got: {date_value!r}"
-            )
-        else:
-            try:
-                date.fromisoformat(date_value)
-            except ValueError as e:
-                errors.append(f"'date' {date_value!r} is not a real calendar date: {e}")
+        err = validate_date(data["date"])
+        if err:
+            errors.append(f"'date' {err}")
 
     if "responses" in data:
         if not isinstance(data["responses"], list):
@@ -339,6 +348,13 @@ Workflow: --new → repeat --add-response → --validate → pass to generate-re
         if not args.candidate or not args.role or not args.interviewer:
             print("Error: --new requires --candidate, --role, and --interviewer", file=sys.stderr)
             return 1
+        # Validate --date at creation time (same check as --validate runs
+        # post-hoc) so bad dates never get written to disk.
+        if args.date:
+            err = validate_date(args.date)
+            if err:
+                print(f"Error: --date {err}", file=sys.stderr)
+                return 1
         data = new_record(args.candidate, args.role, args.interviewer, args.level, args.date)
         output = json.dumps(data, indent=2, ensure_ascii=False)
         if args.output:
