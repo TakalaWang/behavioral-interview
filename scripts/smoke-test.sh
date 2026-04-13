@@ -174,7 +174,75 @@ else
 fi
 
 log ""
-log "=== 8. Detection spot checks ==="
+log "=== 8. End-to-end pipeline test ==="
+
+# Exercise the full CLI flow: generate-questions → new record →
+# add-response → validate → export-markdown → generate-report.
+# Individual script tests (checks 2-7) catch reproducibility drift;
+# this test catches integration issues where scripts can't talk to
+# each other (e.g. record-interview produces JSON that generate-report
+# can't consume).
+E2E_BANK="$TMP/e2e-bank.md"
+E2E_REC="$TMP/e2e-rec.json"
+E2E_MD="$TMP/e2e-notes.md"
+E2E_RPT="$TMP/e2e-report.md"
+
+if python3 scripts/generate-questions.py \
+    --title "Senior Software Engineer" --level senior --industry tech \
+    --output "$E2E_BANK" > /dev/null 2>&1 && [ -s "$E2E_BANK" ]; then
+  check "E2E: generate-questions produces non-empty bank" pass
+else
+  check "E2E: generate-questions produces non-empty bank" fail
+fi
+
+if python3 scripts/record-interview.py --new \
+    --candidate "E2E Test" --role "Senior Software Engineer" --level senior \
+    --interviewer "Smoke Test" --output "$E2E_REC" > /dev/null 2>&1 \
+    && [ -s "$E2E_REC" ]; then
+  check "E2E: --new creates valid record" pass
+else
+  check "E2E: --new creates valid record" fail
+fi
+
+if python3 scripts/record-interview.py --add-response -i "$E2E_REC" \
+    --question "Tell me about a complex technical decision" \
+    --competency "technical-decision-making" --score 4 --star "1111" \
+    --summary "Described evaluating 3 options" \
+    --quote "I built POCs first" --notes "Good method" > /dev/null 2>&1; then
+  check "E2E: --add-response appends without error" pass
+else
+  check "E2E: --add-response appends without error" fail
+fi
+
+if python3 scripts/record-interview.py --validate "$E2E_REC" > /dev/null 2>&1; then
+  check "E2E: --validate accepts the built record" pass
+else
+  check "E2E: --validate accepts the built record" fail
+fi
+
+if python3 scripts/record-interview.py --export-markdown "$E2E_REC" --output "$E2E_MD" > /dev/null 2>&1 \
+    && [ -s "$E2E_MD" ]; then
+  check "E2E: --export-markdown produces non-empty markdown" pass
+else
+  check "E2E: --export-markdown produces non-empty markdown" fail
+fi
+
+if python3 scripts/generate-report.py --input "$E2E_REC" --output "$E2E_RPT" > /dev/null 2>&1 \
+    && [ -s "$E2E_RPT" ]; then
+  check "E2E: generate-report produces non-empty report" pass
+else
+  check "E2E: generate-report produces non-empty report" fail
+fi
+
+if python3 scripts/generate-report.py --input "$E2E_REC" --json > "$TMP/e2e-rpt.json" 2>&1 \
+    && python3 -c "import json; d=json.load(open('$TMP/e2e-rpt.json')); assert d['overall_score']==4 and d['recommendation']=='Strong Hire'" 2>/dev/null; then
+  check "E2E: --json returns expected overall/recommendation" pass
+else
+  check "E2E: --json returns expected overall/recommendation" fail
+fi
+
+log ""
+log "=== 9. Detection spot checks ==="
 
 # Spot check key role/seniority detection cases (regression guards)
 declare -a CASES=(
