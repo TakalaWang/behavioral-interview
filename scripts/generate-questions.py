@@ -1739,17 +1739,27 @@ def detect_role_category(title: str) -> str:
     return "operations"  # default fallback
 
 
-def detect_seniority(title: str, explicit: str | None = None) -> str:
+def detect_seniority(title: str, explicit: str | None = None,
+                     category: str | None = None) -> str:
     """Detect seniority level from title or explicit argument.
 
     Uses word-boundary matching so "ux designer" doesn't match the "i"
     token for junior, and "iii" only matches as a standalone word.
+
+    category, if provided, allows context-aware overrides. In healthcare,
+    "staff" is intentionally skipped because "Staff Nurse" / "Staff
+    Physician" / "Staff Pharmacist" are base-clinical titles, not the
+    tech industry's senior-IC "Staff" seniority level.
     """
     if explicit:
         return explicit.lower()
     title_lower = title.lower()
-    # Check in priority order: highest first
-    for level in ["vp", "director", "manager", "staff", "senior", "junior", "mid"]:
+    levels = ["vp", "director", "manager", "staff", "senior", "junior", "mid"]
+    if category == "healthcare":
+        # "Staff Nurse" = base clinical, not staff-IC. Skip "staff" level
+        # detection so higher signals ("senior" → senior, otherwise → mid) win.
+        levels = [l for l in levels if l != "staff"]
+    for level in levels:
         for kw in SENIORITY_KEYWORDS[level]:
             if keyword_in_title(kw, title_lower):
                 return level
@@ -2010,7 +2020,7 @@ but you can force --level mid if the candidate has less experience than the titl
         return 1
 
     category = detect_role_category(args.title)
-    level = detect_seniority(args.title, args.level)
+    level = detect_seniority(args.title, args.level, category=category)
     competencies = select_competencies(category, level)
 
     if args.json:
