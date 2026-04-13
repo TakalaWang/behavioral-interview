@@ -2088,11 +2088,25 @@ but you can force --level mid if the candidate has less experience than the titl
             "category": category,
             "level": level,
             "industry": args.industry,
+            "lang": args.lang,
             "competencies": competencies,
             "questions": [
                 {
                     "competency": comp,
-                    "templates": QUESTION_TEMPLATES.get(comp, []),
+                    # Respect --lang: fall back to English templates for
+                    # competencies without a zh-TW translation so consumers
+                    # always get SOMETHING, with the fallback made visible
+                    # via the "language" field on each template set.
+                    "templates": (
+                        QUESTION_TEMPLATES_ZH_TW.get(comp)
+                        if (args.lang == "zh-TW" and comp in QUESTION_TEMPLATES_ZH_TW)
+                        else QUESTION_TEMPLATES.get(comp, [])
+                    ),
+                    "template_language": (
+                        "zh-TW"
+                        if (args.lang == "zh-TW" and comp in QUESTION_TEMPLATES_ZH_TW)
+                        else "en"
+                    ),
                 }
                 for comp in competencies
             ],
