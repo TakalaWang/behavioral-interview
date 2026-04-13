@@ -264,10 +264,15 @@ ROLE_KEYWORDS = {
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
         "ceo", "cfo", "lead", "principal",
+        # Founders are almost always top-of-the-org-chart leadership roles.
+        # "founder" alone or "co-founder" → leadership category. A
+        # functional-founder title like "Founding Engineer" still goes to
+        # engineering because the functional check runs first.
+        "founder", "co-founder", "cofounder",
         # Chinese titles that are leadership-only when no functional area matches
         # (e.g. "總經理", "執行長"). Role-specific Chinese titles like "工程主管"
         # should match their functional category first; "主管" alone falls here.
-        "總經理", "執行長", "副總", "主管",
+        "總經理", "執行長", "副總", "主管", "創辦人", "共同創辦人",
     ],
 }
 
@@ -286,7 +291,9 @@ SENIORITY_KEYWORDS = {
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
            "cfo", "coo", "cro", "副總", "執行長", "總經理", "財務長",
            # "general counsel" is typically a C-suite/VP-level legal role
-           "general counsel"],
+           "general counsel",
+           # Founders are top-of-the-org-chart by definition
+           "founder", "cofounder", "創辦人"],
 }
 
 # Competency definitions

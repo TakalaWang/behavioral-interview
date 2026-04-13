@@ -211,6 +211,9 @@ declare -a CASES=(
   "Financial Analyst|finance|mid"
   "Senior Financial Analyst|finance|senior"
   "Data Analyst|operations|mid"
+  "Founder|leadership|vp"
+  "創辦人|leadership|vp"
+  "Founding Engineer|engineering|mid"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
