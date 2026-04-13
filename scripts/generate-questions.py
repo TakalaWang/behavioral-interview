@@ -151,8 +151,9 @@ ROLE_KEYWORDS = {
         "swe", "sde", "sdet", "eng",
         # Chinese keywords (substring match — no word boundaries in CJK)
         # "工程" alone catches 工程師/工程主管/工程經理 etc.
+        # "技術長" = CTO (literally "Technology Chief").
         "工程", "開發", "程式設計", "架構師", "資料科學", "後端", "前端",
-        "全端", "研發",
+        "全端", "研發", "技術長",
     ],
     "product": [
         "product manager", "product owner", "tpm", "technical program manager",
@@ -164,7 +165,8 @@ ROLE_KEYWORDS = {
         # "prod" covers "Prod Mgr" / "Prod Lead". Safe because \bprod\b
         # doesn't match inside "product" or "productivity".
         "pm", "apm", "gpm", "prod",
-        "產品經理", "產品負責", "產品企劃",
+        # "產品長" = CPO (literally "Product Chief")
+        "產品經理", "產品負責", "產品企劃", "產品長",
     ],
     "design": [
         "designer", "ux", "ui", "visual designer", "product designer",
@@ -179,7 +181,8 @@ ROLE_KEYWORDS = {
         # "mktg" is a casual shorthand for marketing in job titles.
         # Word-boundary matched so it only catches standalone "mktg".
         "mktg",
-        "行銷", "品牌", "成長", "內容", "社群經營",
+        # "行銷長" = CMO (literally "Marketing Chief")
+        "行銷", "品牌", "成長", "內容", "社群經營", "行銷長",
     ],
     "sales": [
         # Note: bare "revenue" is intentionally NOT here — it was too broad
@@ -205,7 +208,8 @@ ROLE_KEYWORDS = {
         "l&d specialist", "chro", "of people", "head of people",
         "of hr", "head of hr",
         "chief hr", "chief human resources", "chief people",
-        "人資", "人力資源", "招募", "培訓", "薪酬",
+        # "人資長" = CHRO (literally "HR Chief")
+        "人資", "人力資源", "招募", "培訓", "薪酬", "人資長",
     ],
     "operations": [
         # Note: bare "analyst" is intentionally NOT here. It's too broad —
@@ -216,7 +220,8 @@ ROLE_KEYWORDS = {
         "operations", "program manager", "chief of staff",
         "business operations", "revenue operations",
         "of operations", "head of operations", "coo", "chief operating",
-        "營運", "專案經理", "幕僚長",
+        # "營運長" = COO (literally "Operations Chief")
+        "營運", "專案經理", "幕僚長", "營運長",
     ],
     "finance": [
         "accountant", "accounting", "finance", "financial", "controller",
@@ -262,7 +267,8 @@ ROLE_KEYWORDS = {
         "contract manager", "contracts specialist",
         "of legal", "head of legal", "chief legal",
         # Chinese
-        "律師", "法務", "法遵", "合規", "顧問律師", "特助律師",
+        # "法務長" = Chief Legal Officer
+        "律師", "法務", "法遵", "合規", "顧問律師", "特助律師", "法務長",
     ],
     "healthcare": [
         # Clinical and allied health roles. Distinguished from research by
@@ -310,6 +316,10 @@ SENIORITY_KEYWORDS = {
     "director": ["director", "dir", "head of", "總監", "處長", "協理"],
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
            "cfo", "coo", "cro", "chro", "副總", "執行長", "總經理", "財務長",
+           # Chinese C-suite with 長 suffix = Chief/Officer
+           # 技術長=CTO, 產品長=CPO, 行銷長=CMO, 營運長=COO,
+           # 人資長=CHRO, 法務長=Chief Legal Officer
+           "技術長", "產品長", "行銷長", "營運長", "人資長", "法務長",
            # "general counsel" is typically a C-suite/VP-level legal role
            "general counsel",
            # Founders are top-of-the-org-chart by definition

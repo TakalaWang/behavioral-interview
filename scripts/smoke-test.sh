@@ -232,6 +232,10 @@ declare -a CASES=(
   "Prod Mgr|product|manager"
   "Strength Coach|operations|mid"
   "Productivity Expert|operations|mid"
+  "技術長|engineering|vp"
+  "產品長|product|vp"
+  "人資長|hr-people|vp"
+  "法務長|legal|vp"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
