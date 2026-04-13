@@ -790,6 +790,28 @@ QUESTION_TEMPLATES = {
             ],
         },
     ],
+    "cross-functional-coordination": [
+        {
+            "q": "Tell me about a time you had to coordinate across multiple teams with competing priorities. How did you keep things moving?",
+            "look_for": "Stakeholder mapping, clear communication cadence, escalation judgment, ownership without authority",
+            "probes": [
+                "Who were the key stakeholders and what did each of them care about most?",
+                "Where did priorities actually conflict, and how did you broker a decision?",
+                "What would you do differently next time to get alignment sooner?",
+            ],
+        },
+    ],
+    "risk-management": [
+        {
+            "q": "Describe a situation where you identified a significant operational risk before it became an incident. What did you do?",
+            "look_for": "Proactive detection, structured assessment of likelihood/impact, concrete mitigations, clear communication to leadership",
+            "probes": [
+                "How did you first spot the risk — was it routine review or something unusual?",
+                "How did you decide what to mitigate now vs. accept vs. escalate?",
+                "What was the outcome, and how did it shape your monitoring going forward?",
+            ],
+        },
+    ],
     "execution-rigor": [
         {
             "q": "Tell me about a complex project you delivered on time and scope. What made it work?",
@@ -1492,6 +1514,28 @@ QUESTION_TEMPLATES_ZH_TW = {
             ],
         },
     ],
+    "cross-functional-coordination": [
+        {
+            "q": "請分享一次你需要協調多個優先順序衝突的團隊的經驗。你如何讓事情繼續推進?",
+            "look_for": "利害關係人盤點、清楚的溝通節奏、升級判斷、沒有正式權力時的 ownership",
+            "probes": [
+                "關鍵的利害關係人是誰?他們各自最在乎什麼?",
+                "優先順序真正衝突的點在哪?你如何促成一個決定?",
+                "如果重來一次,你會怎麼更早取得共識?",
+            ],
+        },
+    ],
+    "risk-management": [
+        {
+            "q": "描述一次你在問題變成事故前,就辨識出重大營運風險的經驗。你採取了什麼行動?",
+            "look_for": "主動發現、結構化評估機率與衝擊、具體的緩解措施、清楚地向主管溝通",
+            "probes": [
+                "你是在例行檢視中還是在不尋常的地方第一次察覺這個風險?",
+                "你如何決定哪些要立即緩解、哪些要接受、哪些要升級?",
+                "最後的結果是什麼?這個經驗如何改變你之後的監控方式?",
+            ],
+        },
+    ],
     "execution-rigor": [
         {
             "q": "請分享一個你準時依範圍交付的複雜專案。讓它成功的關鍵是什麼?",
@@ -1670,6 +1714,8 @@ ROLE_COMPETENCIES_ZH_TW = {
     # Operations
     "process-optimization": "消除低效流程",
     "execution-rigor": "準時交付複雜專案",
+    "cross-functional-coordination": "跨團隊協調與推動工作",
+    "risk-management": "預判並管理營運風險",
     # Marketing
     "creative-strategy": "開發有感召力的敘事",
     "analytical-thinking": "衡量並優化活動成效",
