@@ -37,7 +37,7 @@ Generate role-specific behavioral interview question banks, guide structured int
 
 ### Workflow 1: Generate Question Bank
 
-**Trigger**: User provides a job title (plain text OR a LinkedIn URL) and wants interview questions.
+**Trigger**: User provides a job title, a LinkedIn URL, or pasted profile text and wants interview questions.
 
 #### Input forms
 
@@ -47,6 +47,28 @@ Generate role-specific behavioral interview question banks, guide structured int
 | LinkedIn **jobs** URL (`linkedin.com/jobs/view/...`) | Pass to `--linkedin-url`; the script parses the slug to extract title and company without needing to fetch the page |
 | LinkedIn **profile** URL (`linkedin.com/in/...`) | URL slug does not contain the title. Use your `WebFetch` tool (or browser automation) to load the page, read the current role from the profile's Experience section, then pass it as `--title`. |
 | LinkedIn **company** URL (`linkedin.com/company/...`) | Use `WebFetch` to load the page if you need company context, or simply ask which role at the company the candidate is interviewing for, then pass `--title` |
+| **Pasted LinkedIn profile text** (headline, experience entry, or paragraph copied from the profile page) | Parse yourself — read the text, extract the most recent job title, then pass it as `--title`. See "LinkedIn profile text parsing" below for the common patterns. |
+
+#### LinkedIn profile text parsing
+
+When the user pastes text rather than a URL (a very common workflow — they're looking at a profile page and copy the relevant section), you are responsible for parsing it. Common patterns to expect:
+
+| Pattern | Example | How to extract |
+|---|---|---|
+| Headline with "at" | `Senior Software Engineer at Google` | Title = everything before "at", Company = everything after |
+| Headline with pipe | `Senior Backend Engineer \| Stripe \| Remote` | First segment is the title; second is usually company |
+| Headline with dash | `Principal PM - Shopify` or `Principal PM – Shopify` | Split on `-`/`–`; title first, company second |
+| Headline with comma | `Staff Designer, Figma` | Same as dash |
+| Multi-line (Experience entry) | `Senior Data Scientist`<br>`Netflix`<br>`Aug 2023 – Present` | Line 1 = title, line 2 = company, line 3 = tenure |
+| Chinese mixed | `資深後端工程師 at 台積電` or `產品經理 ｜ Gogoro` | Same patterns; titles like 「資深後端工程師」 work directly with `--title` because the script supports Chinese titles natively |
+| Just a headline, no company | `Senior Software Engineer` | Use as `--title` as-is; ask the user for company context if it would change the question bank (startup vs FAANG is very different) |
+| Full summary paragraph | `"I'm a Senior Engineer passionate about scalable systems..."` | Extract the title keyword ("Senior Engineer"), ignore marketing language, pass as `--title` |
+
+**Guardrails**:
+- Do not invent a title the candidate didn't actually write. If the text is ambiguous, ask them directly.
+- Ignore degree/certification text like "MBA, PMP, CSM" — these aren't job titles.
+- Past roles in the Experience section are less relevant than the current role unless the user explicitly asks about a past role.
+- If the profile is in a language you can't parse reliably, fall back to `--title` with a best-effort guess and note the uncertainty to the user.
 
 #### Steps
 
