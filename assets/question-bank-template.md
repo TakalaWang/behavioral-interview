@@ -75,7 +75,7 @@ Notes on the table:
 | Target Role | Verbatim from `--title` or parsed LinkedIn URL |
 | Role Category | Detected by `detect_role_category()` (can be overridden implicitly via keyword selection) |
 | Seniority Level | Detected by `detect_seniority()` (can be overridden with `--level`) |
-| Industry | From `--industry` flag (default: `general`) |
+| Industry | From `--industry` flag (default: `general`) — display-only hint, does NOT filter questions |
 | Generated Date | Today's date at generation time |
 | Competencies | Selected by `select_competencies()` based on category + level |
 | Question templates | From `QUESTION_TEMPLATES` (English) or `QUESTION_TEMPLATES_ZH_TW` (`--lang zh-TW`); fallback to generic templates if no entry exists for the competency |

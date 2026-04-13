@@ -2038,7 +2038,16 @@ but you can force --level mid if the candidate has less experience than the titl
         choices=["junior", "mid", "senior", "staff", "manager", "director", "vp"],
         help="Seniority level. If omitted, it's auto-detected from the title.",
     )
-    parser.add_argument("--industry", default="general", help="Industry context (default: general)")
+    parser.add_argument(
+        "--industry",
+        default="general",
+        help="Industry context hint (default: general). Display-only label "
+             "that appears in the question bank header — it does NOT affect "
+             "which questions or competencies are selected. The interviewer "
+             "and calling agent can use this field to mentally adapt "
+             "questions for industry-specific concerns (e.g. regulatory "
+             "focus for fintech, patient safety for healthcare).",
+    )
     parser.add_argument("--lang", choices=["en", "zh-TW"], default="en",
                         help="Output language (default: en). 'zh-TW' uses Traditional "
                              "Chinese for all labels and for universal-competency question "
