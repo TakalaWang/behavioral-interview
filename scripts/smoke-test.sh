@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# smoke-test.sh — Run the full regression suite for the behavioral-interview skill.
+#
+# Checks:
+#   1. SKILL.md frontmatter is valid per agentskills.io spec
+#      (name format, description length, file size under 500 lines)
+#   2. English example question bank regenerates byte-for-byte
+#   3. English example report regenerates byte-for-byte
+#   4. Chinese example question bank regenerates byte-for-byte
+#   5. Chinese example report regenerates byte-for-byte
+#   6. Both interview records validate
+#   7. Eval trigger queries pass structural validation
+#   8. Chinese title detection works (spot check)
+#
+# Usage:
+#   bash scripts/smoke-test.sh          # from the skill root
+#   bash scripts/smoke-test.sh --quiet  # only print failures
+#
+# Exit codes:
+#   0 - All checks passed
+#   1 - One or more checks failed
+#
+# Intended for use in optimization cycles: run this after any change to catch
+# regressions early. The specific byte-for-byte diffs catch accidental output
+# format drift, which has bitten this project twice before.
+
+set -u  # treat unset vars as errors (but NOT -e — we want to track failures)
+
+QUIET=0
+if [ "${1:-}" = "--quiet" ]; then QUIET=1; fi
+
+# Resolve skill root (parent dir of this script)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SKILL_ROOT="$(dirname "$SCRIPT_DIR")"
+cd "$SKILL_ROOT" || exit 1
+
+PASS=0
+FAIL=0
+FAILURES=()
+
+log() {
+  if [ "$QUIET" -eq 0 ]; then echo "$@"; fi
+}
+
+check() {
+  local name="$1"
+  local result="$2"
+  if [ "$result" = "pass" ]; then
+    PASS=$((PASS + 1))
+    log "  ✓ $name"
+  else
+    FAIL=$((FAIL + 1))
+    FAILURES+=("$name")
+    echo "  ✗ $name" >&2
+  fi
+}
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+log "=== 1. SKILL.md format ==="
+
+python3 - <<'PY' > "$TMP/skill-check.txt" 2>&1
+import re, sys
+try:
+    with open("SKILL.md") as f:
+        content = f.read()
+except FileNotFoundError:
+    print("FAIL: SKILL.md not found")
+    sys.exit(1)
+
+# Line count
+lines = content.count("\n")
+if lines > 500:
+    print(f"FAIL: SKILL.md is {lines} lines (limit 500)")
+    sys.exit(1)
+print(f"OK: {lines} lines")
+
+# Frontmatter
+m = re.match(r"^---\n(.*?)\n---\n", content, re.DOTALL)
+if not m:
+    print("FAIL: no YAML frontmatter")
+    sys.exit(1)
+fm = m.group(1)
+
+# Required fields
+for field in ["name:", "description:"]:
+    if field not in fm:
+        print(f"FAIL: missing {field}")
+        sys.exit(1)
+
+# Name format: lowercase alnum + hyphens, no leading/trailing/consecutive hyphens
+name_m = re.search(r"^name:\s*(\S+)", fm, re.MULTILINE)
+if not name_m:
+    print("FAIL: name not parsed")
+    sys.exit(1)
+name = name_m.group(1)
+if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", name):
+    print(f"FAIL: name {name!r} does not match agentskills.io spec")
+    sys.exit(1)
+print(f"OK: name={name}")
+
+# Description length check (max 1024 chars)
+desc_m = re.search(
+    r"description:\s*>?\s*\n?\s*(.*?)(?=\nlicense:|\nmetadata:|\ncompatibility:|\nallowed-tools:|\n---|$)",
+    fm, re.DOTALL
+)
+if desc_m:
+    desc = desc_m.group(1).strip()
+    if len(desc) > 1024:
+        print(f"FAIL: description is {len(desc)} chars (limit 1024)")
+        sys.exit(1)
+    print(f"OK: description={len(desc)} chars")
+PY
+if [ $? -eq 0 ]; then check "SKILL.md format" pass; else check "SKILL.md format" fail; cat "$TMP/skill-check.txt"; fi
+
+log ""
+log "=== 2-3. English example reproducibility ==="
+
+python3 scripts/generate-questions.py --title "Staff Backend Engineer" --level staff --industry tech --output "$TMP/en-qbank.md" > /dev/null 2>&1
+if diff -q examples/example-question-bank.md "$TMP/en-qbank.md" > /dev/null 2>&1; then
+  check "English question bank byte-for-byte" pass
+else
+  check "English question bank byte-for-byte" fail
+fi
+
+python3 scripts/generate-report.py --input examples/example-interview-record.json --output "$TMP/en-report.md" > /dev/null 2>&1
+if diff -q examples/example-report.md "$TMP/en-report.md" > /dev/null 2>&1; then
+  check "English report byte-for-byte" pass
+else
+  check "English report byte-for-byte" fail
+fi
+
+log ""
+log "=== 4-5. Chinese example reproducibility ==="
+
+python3 scripts/generate-questions.py --title "資深產品經理" --lang zh-TW --output "$TMP/zh-qbank.md" > /dev/null 2>&1
+if diff -q examples/example-question-bank-zh.md "$TMP/zh-qbank.md" > /dev/null 2>&1; then
+  check "Chinese question bank byte-for-byte" pass
+else
+  check "Chinese question bank byte-for-byte" fail
+fi
+
+python3 scripts/generate-report.py --input examples/example-interview-record-zh.json --lang zh-TW --output "$TMP/zh-report.md" > /dev/null 2>&1
+if diff -q examples/example-report-zh.md "$TMP/zh-report.md" > /dev/null 2>&1; then
+  check "Chinese report byte-for-byte" pass
+else
+  check "Chinese report byte-for-byte" fail
+fi
+
+log ""
+log "=== 6. Interview records validate ==="
+
+if python3 scripts/record-interview.py --validate examples/example-interview-record.json > /dev/null 2>&1; then
+  check "English interview record validates" pass
+else
+  check "English interview record validates" fail
+fi
+
+if python3 scripts/record-interview.py --validate examples/example-interview-record-zh.json > /dev/null 2>&1; then
+  check "Chinese interview record validates" pass
+else
+  check "Chinese interview record validates" fail
+fi
+
+log ""
+log "=== 7. Eval trigger queries validate ==="
+
+if python3 scripts/eval-triggers.py --summary > "$TMP/eval.txt" 2>&1; then
+  check "Eval trigger queries structure" pass
+else
+  check "Eval trigger queries structure" fail
+  cat "$TMP/eval.txt"
+fi
+
+log ""
+log "=== 8. Detection spot checks ==="
+
+# Spot check key role/seniority detection cases (regression guards)
+declare -a CASES=(
+  "Senior Software Engineer|engineering|senior"
+  "VP of Engineering|engineering|vp"
+  "Director of Product|product|director"
+  "資深後端工程師|engineering|senior"
+  "高級產品經理|product|manager"
+  "Senior Accountant|finance|senior"
+  "HR Business Partner|hr-people|mid"
+  "Customer Success Manager|customer-success|manager"
+  "CTO|engineering|vp"
+  "General Manager|leadership|manager"
+)
+
+for case in "${CASES[@]}"; do
+  IFS='|' read -r title expected_cat expected_lvl <<< "$case"
+  output=$(python3 scripts/generate-questions.py --title "$title" 2>&1 | grep -E "Role Category|Seniority Level")
+  actual_cat=$(echo "$output" | grep "Role Category" | sed 's/.*: //')
+  actual_lvl=$(echo "$output" | grep "Seniority Level" | sed 's/.*: //')
+  if [ "$actual_cat" = "$expected_cat" ] && [ "$actual_lvl" = "$expected_lvl" ]; then
+    check "Detect: $title → $expected_cat/$expected_lvl" pass
+  else
+    check "Detect: $title → expected $expected_cat/$expected_lvl, got $actual_cat/$actual_lvl" fail
+  fi
+done
+
+log ""
+log "=== Summary ==="
+echo "Passed: $PASS"
+if [ $FAIL -gt 0 ]; then
+  echo "Failed: $FAIL" >&2
+  echo "" >&2
+  echo "Failed checks:" >&2
+  for f in "${FAILURES[@]}"; do
+    echo "  - $f" >&2
+  done
+  exit 1
+fi
+echo "All checks passed."
+exit 0
