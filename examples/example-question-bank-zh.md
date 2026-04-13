@@ -106,18 +106,16 @@
 ---
 
 ## 職能: team-building
-*Hiring and developing talent*
+*招募與培養人才*
 
-> 備註:此職能目前僅提供英文題目模板。進階職能題目請參考 references/question-library.md
-
-### Q6: Tell me about the best team you built or led. What made it effective?
+### Q6: 請分享你帶過或打造過最好的一個團隊。是什麼讓這個團隊有效?
 **目的**: 評估 team-building
-**觀察重點**: Intentional hiring, complementary skills, psychological safety, outcomes
+**觀察重點**: 有意識的招募、互補的技能組合、心理安全感、具體成果
 
 **後續追問**:
-1. What was your hiring philosophy?
-2. How did you handle underperformance?
-3. What would you do differently now?
+1. 你的招募哲學是什麼?
+2. 你如何處理表現不佳的成員?
+3. 如果重來一次你會有什麼不同?
 
 **評分錨點**:
 - 5 分：完整 STAR 並含量化影響與清楚的個人貢獻
@@ -127,18 +125,16 @@
 ---
 
 ## 職能: strategic-vision
-*Setting long-term direction*
+*設定長期方向*
 
-> 備註:此職能目前僅提供英文題目模板。進階職能題目請參考 references/question-library.md
-
-### Q7: Describe a vision you set for your team or organization. How did you arrive at it and communicate it?
+### Q7: 描述一個你為團隊或組織設定的願景。你如何形成這個願景、又如何溝通出去?
 **目的**: 評估 strategic-vision
-**觀察重點**: Grounded in context, inspiring but realistic, translation to action
+**觀察重點**: 立基於現實脈絡、有感召力但務實、能翻譯成行動
 
 **後續追問**:
-1. How did you test the vision before committing?
-2. What resistance did you face?
-3. How do you measure progress toward it?
+1. 在全面投入前,你如何驗證這個願景?
+2. 你遇到哪些阻力?
+3. 你如何衡量朝這個願景的進展?
 
 **評分錨點**:
 - 5 分：完整 STAR 並含量化影響與清楚的個人貢獻
@@ -148,18 +144,16 @@
 ---
 
 ## 職能: performance-management
-*Coaching and holding accountable*
+*輔導與問責*
 
-> 備註:此職能目前僅提供英文題目模板。進階職能題目請參考 references/question-library.md
-
-### Q8: Tell me about managing someone who was underperforming. What did you do?
+### Q8: 請分享一次你管理表現不佳的成員的經驗。你做了什麼?
 **目的**: 評估 performance-management
-**觀察重點**: Early intervention, clarity of expectations, fairness, willingness to act
+**觀察重點**: 早期介入、清楚的期望、公平性、有行動的決心
 
 **後續追問**:
-1. When did you first notice?
-2. What did you try before escalating?
-3. What was the outcome?
+1. 你最早什麼時候察覺到?
+2. 在向上呈報之前你試過什麼?
+3. 最後結果如何?
 
 **評分錨點**:
 - 5 分：完整 STAR 並含量化影響與清楚的個人貢獻
