@@ -545,10 +545,22 @@ Critical competency < 2.0 overrides to No Hire regardless of overall.
         comp_scores = compute_competency_scores(responses)
         star_stats = compute_star_stats(responses)
         recommendation, rationale = compute_recommendation(overall, comp_scores)
+        # recommendation / rationale stay in English as stable internal
+        # keys that consumers can match against. The *_display fields
+        # give consumers a pre-localized form so they don't have to
+        # reimplement the RECOMMENDATION_LOCALIZED / localize_rationale
+        # mappings themselves.
+        rec_display = RECOMMENDATION_LOCALIZED.get(
+            args.lang, RECOMMENDATION_LOCALIZED["en"]
+        ).get(recommendation, recommendation)
+        rationale_display = localize_rationale(rationale, args.lang)
         output = json.dumps({
+            "lang": args.lang,
             "overall_score": round(overall, 2),
             "recommendation": recommendation,
+            "recommendation_display": rec_display,
             "rationale": rationale,
+            "rationale_display": rationale_display,
             "competency_scores": {
                 c: {
                     "avg": round(d["avg_score"], 2),
