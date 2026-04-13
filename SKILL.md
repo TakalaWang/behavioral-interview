@@ -92,13 +92,13 @@ When the user pastes text rather than a URL (a very common workflow — they're 
    uv run scripts/generate-questions.py --title "Senior Software Engineer" --lang zh-TW
    ```
 
-**Language**: Default is English. Pass `--lang zh-TW` to emit Traditional Chinese labels and question templates. Coverage by role category: engineering and product are fully translated (including role-specific questions); universal competencies are translated for all roles; finance / hr-people / customer-success / design / marketing / sales / operations / leadership still fall back to English on role-specific questions with a visible footnote. Keep competency names themselves in English (they're used as keys in interview records and reports, and translating them would break the record → report pipeline). `generate-report.py` also supports `--lang zh-TW` for Chinese report output.
+**Language**: Default is English. Pass `--lang zh-TW` to emit Traditional Chinese labels and question templates. All 10 categories that have question templates (engineering, product, design, marketing, sales, operations, finance, hr-people, customer-success, leadership + the research/legal/healthcare templates added later) are fully translated — zero fallback notes in Chinese mode. Keep competency names themselves in English (they're used as keys in interview records and reports, and translating them would break the record → report pipeline). `generate-report.py` also supports `--lang zh-TW` for Chinese report output.
 
-**Chinese titles**: `--title` accepts Traditional Chinese job titles natively — e.g. `--title "資深後端工程師"` detects as engineering/senior, `--title "高級產品經理"` as product/manager, `--title "行銷主任"` as marketing/manager. All 10 role categories and 7 seniority levels have Chinese keyword coverage. Combine with `--lang zh-TW` for a fully Chinese pipeline.
+**Chinese titles**: `--title` accepts Traditional Chinese job titles natively — e.g. `--title "資深後端工程師"` detects as engineering/senior, `--title "高級產品經理"` as product/manager, `--title "行銷主任"` as marketing/manager, `--title "技術長"` as engineering/vp (CTO), `--title "資深護理師"` as healthcare/senior. All 13 role categories and 7 seniority levels have Chinese keyword coverage. Combine with `--lang zh-TW` for a fully Chinese pipeline.
 
 **Competency selection guidelines:**
-- Map job title to role category (engineering, product, design, marketing, sales, operations, leadership)
-- Adjust competencies by seniority: IC roles emphasize execution competencies; leadership roles emphasize strategic and people competencies
+- Map job title to one of 13 role categories: engineering / product / design / marketing / sales / operations / finance / hr-people / customer-success / research / legal / healthcare / leadership
+- Adjust competencies by seniority: IC roles emphasize execution competencies; leadership roles (manager+) emphasize strategic and people competencies via injected leadership competencies (team-building / strategic-vision / performance-management / change-management)
 - Include 1-2 role-specific competencies and 3-5 universal competencies
 
 ### Workflow 2: Conduct Interview Session
