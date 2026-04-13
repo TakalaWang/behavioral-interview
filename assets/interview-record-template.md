@@ -1,66 +1,68 @@
 # Interview Record
 
+*Template for manual / human-written interview notes. The fields here map 1:1 to the JSON schema used by `scripts/record-interview.py` and `scripts/generate-report.py`. After the interview, an agent can parse this file and call `record-interview.py --add-response` for each question block to build the authoritative JSON record.*
+
+*Alternatively, if you've already built the JSON record directly, run `scripts/record-interview.py --export-markdown record.json --output notes.md` to get this same structure auto-populated.*
+
 ## Session Information
 - **Candidate Name**: [Name]
 - **Target Role**: [Job Title]
+- **Seniority Level**: [junior / mid / senior / staff / manager / director / vp]
 - **Interviewer**: [Interviewer Name]
 - **Date**: [YYYY-MM-DD]
-- **Duration**: [minutes]
-- **Interview Type**: [Phone / Video / In-Person]
 
 ---
 
 ## Question Records
 
 ### Q1: [Question Text]
-**Competency**: [Competency Name]  
-**Time Spent**: [minutes]
+**Competency**: [competency-key]
+**Score**: [1-5] / 5
 
 **Candidate Response Summary**:
-> [Summarize key points of the response]
+> [2-3 sentences capturing the response. This becomes the `summary` field.]
 
 **STAR Assessment**:
-| Element | Present | Notes |
-|---|---|---|
-| Situation | Yes/No/Partial | [Specific context described?] |
-| Task | Yes/No/Partial | [Individual responsibility clear?] |
-| Action | Yes/No/Partial | [Concrete steps described?] |
-| Result | Yes/No/Partial | [Measurable outcome provided?] |
+| Element | Present |
+|---|---|
+| Situation | ✓ / ✗ |
+| Task | ✓ / ✗ |
+| Action | ✓ / ✗ |
+| Result | ✓ / ✗ |
 
-**Follow-Ups Used**: [List which follow-up probes were used and key responses]
+**Notable Quote**:
+> "[Verbatim sentence from the candidate. This becomes the `quote` field and is the highest-value content for the final report.]"
 
-**Score**: [1-5]  
-**Scoring Rationale**: [Why this score? Reference rubric anchors]
-
-**Notable Quotes**:
-> "[Verbatim quote that illustrates the response quality]"
+**Interviewer Notes**: [Observations that explain the score — not the response itself, but why the response scores where it does. Reference scoring-rubric.md anchors if helpful. This becomes the `notes` field.]
 
 ---
 
 ### Q2: [Question Text]
-[Repeat pattern...]
+[Repeat the same structure for each question...]
 
 ---
 
-## Session Summary
+## Field-to-JSON mapping
 
-**Questions Completed**: [X of Y planned]  
-**Questions Skipped**: [List and reason]
+| Markdown field | JSON field | Required? |
+|---|---|---|
+| Candidate Name | `candidate` | Yes |
+| Target Role | `role` | Yes |
+| Seniority Level | `level` | Optional |
+| Interviewer | `interviewer` | Yes |
+| Date | `date` | Yes |
+| Q text | `responses[].question` | Yes |
+| Competency | `responses[].competency` | Yes |
+| Score | `responses[].score` | Yes |
+| STAR table (✓/✗) | `responses[].star.{situation,task,action,result}` | Optional (bool) |
+| Candidate Response Summary | `responses[].summary` | Optional |
+| Notable Quote | `responses[].quote` | Optional |
+| Interviewer Notes | `responses[].notes` | Optional |
 
-**Overall Impressions**:
-- [Key observation 1]
-- [Key observation 2]
-- [Key observation 3]
+## Tips for writing good records
 
-**Strengths Observed**:
-1. [Strength with supporting example]
-2. [Strength with supporting example]
-
-**Concerns Observed**:
-1. [Concern with supporting example]
-2. [Concern with supporting example]
-
-**Preliminary Recommendation**: [Strong Hire / Hire / Lean Hire / Lean No Hire / No Hire]
-
-**Additional Notes**:
-[Any other observations — energy, engagement, questions asked by candidate, etc.]
+1. **Quote is the highest-value field**. Write down one verbatim sentence per answer. Without quotes, the final report becomes abstract and unconvincing.
+2. **Notes explain the *score*, not the response**. If the summary says "candidate described their migration project", the notes should say "Score 4 because of clear personal ownership and quantified result, but no mention of trade-offs considered."
+3. **STAR is all-or-nothing per element**. Use ✗ if the element was missing or too vague to count, ✓ if it was clearly present. Don't use "partial".
+4. **Competency must match an English key**. Even in Chinese interviews, `competency` stays in English (e.g. `communication`, `technical-decision-making`) because it's used as a dict key in reports.
+5. **Score 5 should be rare**. If every question scores 5, either the bar is too low or the scoring is inflated. See `references/scoring-rubric.md` for calibration anchors.
