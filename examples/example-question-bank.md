@@ -136,12 +136,26 @@
 - 3: Complete STAR but lacking specificity or depth
 - 1: Hypothetical, team-only language, or no relevant example
 
+### Q8: Tell me about a time you had a disagreement with a peer or manager that you felt strongly about. How did it play out?
+**Purpose**: Evaluate conflict-resolution
+**Look For**: Willingness to engage, data or reasoning used to make the case, graceful acceptance or persistence
+
+**Follow-Up Probes**:
+1. What made you confident enough to push back?
+2. How did the other person respond initially?
+3. Looking back, would you raise it the same way?
+
+**Scoring Anchors**:
+- 5: Rich STAR with quantified impact and clear personal ownership
+- 3: Complete STAR but lacking specificity or depth
+- 1: Hypothetical, team-only language, or no relevant example
+
 ---
 
 ## Competency: technical-decision-making
 *Evaluating trade-offs, choosing solutions*
 
-### Q8: Walk me through a significant technical decision you made. What factors did you weigh?
+### Q9: Walk me through a significant technical decision you made. What factors did you weigh?
 **Purpose**: Evaluate technical-decision-making
 **Look For**: Trade-off analysis, stakeholder input, long-term thinking
 
@@ -155,12 +169,26 @@
 - 3: Complete STAR but lacking specificity or depth
 - 1: Hypothetical, team-only language, or no relevant example
 
+### Q10: Describe a technical decision you made that you later regretted. What would you do differently?
+**Purpose**: Evaluate technical-decision-making
+**Look For**: Honest reflection, concrete lessons, willingness to name the cost, not just the decision
+
+**Follow-Up Probes**:
+1. When did you realize it was wrong?
+2. How did you communicate the reversal?
+3. What signal do you now watch for that you missed then?
+
+**Scoring Anchors**:
+- 5: Rich STAR with quantified impact and clear personal ownership
+- 3: Complete STAR but lacking specificity or depth
+- 1: Hypothetical, team-only language, or no relevant example
+
 ---
 
 ## Competency: system-design
 *Designing scalable, maintainable systems*
 
-### Q9: Describe a system you designed that had to scale or evolve significantly over time. What did you get right and wrong?
+### Q11: Describe a system you designed that had to scale or evolve significantly over time. What did you get right and wrong?
 **Purpose**: Evaluate system-design
 **Look For**: Understanding of growth vectors, appropriate abstractions, pragmatism
 
@@ -174,12 +202,26 @@
 - 3: Complete STAR but lacking specificity or depth
 - 1: Hypothetical, team-only language, or no relevant example
 
+### Q12: Walk me through a system you designed where the hardest part wasn't the happy path. What edge cases shaped the design?
+**Purpose**: Evaluate system-design
+**Look For**: Failure modes, scale boundaries, explicit non-goals, trade-offs between cost/complexity/speed
+
+**Follow-Up Probes**:
+1. Which constraint ended up binding the design?
+2. What did you intentionally not solve for, and why?
+3. If traffic 10x'd, what breaks first?
+
+**Scoring Anchors**:
+- 5: Rich STAR with quantified impact and clear personal ownership
+- 3: Complete STAR but lacking specificity or depth
+- 1: Hypothetical, team-only language, or no relevant example
+
 ---
 
 ## Competency: code-quality
 *Writing clean, tested, reviewable code*
 
-### Q10: Tell me about a time you had to choose between shipping fast and maintaining code quality. How did you decide?
+### Q13: Tell me about a time you had to choose between shipping fast and maintaining code quality. How did you decide?
 **Purpose**: Evaluate code-quality
 **Look For**: Context-dependent judgment, communication of trade-offs, follow-through
 
@@ -187,6 +229,20 @@
 1. Who did you involve in the decision?
 2. Did you incur technical debt? How did you track it?
 3. What was the outcome?
+
+**Scoring Anchors**:
+- 5: Rich STAR with quantified impact and clear personal ownership
+- 3: Complete STAR but lacking specificity or depth
+- 1: Hypothetical, team-only language, or no relevant example
+
+### Q14: Tell me about a time you pushed back on a code review or received feedback that changed how you write code. What stuck with you?
+**Purpose**: Evaluate code-quality
+**Look For**: Openness to feedback, ability to defend choices with reasoning, internalized principles not rules
+
+**Follow-Up Probes**:
+1. Was this a style thing or a substance thing?
+2. How do you now know when a reviewer's taste differs from a real issue?
+3. What do you look for when you review others?
 
 **Scoring Anchors**:
 - 5: Rich STAR with quantified impact and clear personal ownership

@@ -1674,6 +1674,37 @@ QUESTION_TEMPLATES_ZH_TW = {
     ],
 }
 
+
+# ---------------------------------------------------------------------------
+# Extra templates: gap fills for competencies that had no template, plus Q2
+# variants for competencies that previously had only Q1. Loaded from a sibling
+# data file so the main dicts above stay readable.
+# ---------------------------------------------------------------------------
+def _load_extra_templates() -> None:
+    """Merge Q2 variants and gap-fill questions from _templates_extra.py.
+
+    Safe no-op if the data file is missing — the main dicts above still
+    produce a working question bank.
+    """
+    import importlib.util
+
+    extras_path = Path(__file__).parent / "_templates_extra.py"
+    if not extras_path.is_file():
+        return
+    spec = importlib.util.spec_from_file_location("_templates_extra", extras_path)
+    if spec is None or spec.loader is None:
+        return
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for key, entries in getattr(module, "EXTRA_EN", {}).items():
+        QUESTION_TEMPLATES.setdefault(key, []).extend(entries)
+    for key, entries in getattr(module, "EXTRA_ZH", {}).items():
+        QUESTION_TEMPLATES_ZH_TW.setdefault(key, []).extend(entries)
+
+
+_load_extra_templates()
+
+
 # Traditional Chinese descriptions for role-specific competencies
 # (Only the ones with templates — keep in sync with QUESTION_TEMPLATES_ZH_TW.)
 ROLE_COMPETENCIES_ZH_TW = {
@@ -1708,29 +1739,55 @@ ROLE_COMPETENCIES_ZH_TW = {
     "design-thinking": "應用以人為本的設計流程",
     "user-research": "把研究洞察轉譯成設計決策",
     "visual-communication": "向非設計背景的對象呈現設計理由",
+    "design-systems": "建構可規模化的設計系統",
+    "iteration": "快速吸收回饋並迭代設計",
     # Sales
     "relationship-building": "與潛在客戶建立信任",
     "negotiation": "找到雙方受益的結果",
+    "pipeline-management": "預測成交節奏與漏斗",
+    "objection-handling": "用證據回應客戶疑慮",
+    "customer-success": "確保客戶的長期價值",
     # Operations
     "process-optimization": "消除低效流程",
     "execution-rigor": "準時交付複雜專案",
     "cross-functional-coordination": "跨團隊協調與推動工作",
     "risk-management": "預判並管理營運風險",
+    "systems-thinking": "看見連鎖效應與二階影響",
     # Marketing
     "creative-strategy": "開發有感召力的敘事",
     "analytical-thinking": "衡量並優化活動成效",
+    "audience-understanding": "做出有根據的受眾分眾與定位",
+    "cross-channel-execution": "跨通路協調一致的執行",
+    "brand-stewardship": "維護品牌的長期資產價值",
+    # Finance (extended)
+    "compliance-mindset": "遵循控制機制但不失務實判斷",
+    "analytical-rigor": "建立能承受檢驗的分析",
+    # HR / People (extended)
+    "process-design": "設計可規模化但不官僚的人事流程",
+    "data-informed-people-decisions": "用人事數據支持判斷而不過度依賴指標",
+    # Customer Success (extended)
+    "proactive-outreach": "在客戶提出前預判並聯繫",
+    "cross-team-translation": "在客戶語言與產品/工程語言之間搭橋",
     # Research
     "scientific-rigor": "假設驅動的研究、實證驗證、智識誠實",
     "research-communication": "發表、簡報、針對不同對象翻譯研究成果",
     "long-horizon-thinking": "在多年開放問題上維持專注與判斷力",
+    "interdisciplinary-collaboration": "跨領域合作、尊重不同學門的規範",
+    "experimental-design": "設計能真正回答問題的研究",
     # Legal
     "legal-reasoning": "基於法條、判例與實務效應建構嚴謹論點",
     "risk-assessment": "權衡法律風險與商業影響、重大性",
     "client-counseling": "把法律分析翻譯成可執行的商業建議",
+    "regulatory-navigation": "掌握變動法規並務實運用",
+    "ethical-judgment": "辨識並處理利益衝突與職業責任",
     # Healthcare
     "patient-safety": "系統化地預防錯誤、遇到疑慮時敢於發聲",
     "clinical-judgment": "在診斷不確定下做決策、知道何時向上呈報",
     "empathy-under-pressure": "在高壓情境下仍能提供富同理心的照護",
+    "interdisciplinary-teamwork": "與醫師、護理師、藥師、專科無礙協作",
+    "compliance-and-documentation": "謹慎記錄、遵守流程、具備法規意識",
+    # Leadership (extended)
+    "organizational-design": "為影響力而設計團隊結構",
 }
 
 # Traditional Chinese competency descriptions (universal only)
