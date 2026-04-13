@@ -119,5 +119,80 @@
     "query": "請幫我寫一份工程師的績效考核文件",
     "should_trigger": false,
     "rationale": "中文 — 績效考核非面試，易誤觸發『考核/評估』關鍵字。"
+  },
+
+  {
+    "id": "st-en-07",
+    "query": "I'm hiring a Senior Financial Analyst for my Taipei office. What behavioral questions should I ask?",
+    "should_trigger": true,
+    "rationale": "Covers finance category (was uncovered). Explicit hiring intent + specific role title + behavioral questions keyword."
+  },
+  {
+    "id": "st-en-08",
+    "query": "We have a nurse candidate coming in next week for a patient-safety-focused role. How should I structure the interview?",
+    "should_trigger": true,
+    "rationale": "Covers healthcare category. Tests that non-tech clinical roles are recognized as interview-prep context. The description mentions 'pre-hire candidate evaluation' which applies here."
+  },
+  {
+    "id": "st-en-09",
+    "query": "Interviewing for an Associate Professor position — need help preparing behavioral questions about research rigor and mentorship.",
+    "should_trigger": true,
+    "rationale": "Covers research/academia category. Includes 'behavioral questions' + 'interviewing' + specific competencies, should clearly trigger."
+  },
+  {
+    "id": "st-en-10",
+    "query": "Our General Counsel just stepped down and we're starting interviews for a replacement. Can you help me prep?",
+    "should_trigger": true,
+    "rationale": "Covers legal category at VP level. Explicit 'interviews' + 'prep' intent."
+  },
+  {
+    "id": "st-en-11",
+    "query": "I'm hiring our first Head of Customer Success. What should I look for behaviorally?",
+    "should_trigger": true,
+    "rationale": "Covers customer-success category. 'First hire' phrasing plus 'behaviorally' clearly signals pre-hire interview prep."
+  },
+  {
+    "id": "st-en-12",
+    "query": "Help me prepare interview questions for a Chief People Officer candidate. I want to understand their approach to sensitive employee situations.",
+    "should_trigger": true,
+    "rationale": "Covers hr-people at CHRO/VP level. Explicit 'interview questions for a candidate' phrasing."
+  },
+
+  {
+    "id": "st-zh-05",
+    "query": "我要面試一位資深會計師,想問一些關於處理財務異常情況的行為面試題",
+    "should_trigger": true,
+    "rationale": "中文 finance 類別覆蓋。明確行為面試 + 職稱 + 具體職能方向。"
+  },
+  {
+    "id": "st-zh-06",
+    "query": "下週要面試護理師,想先準備好病人安全相關的面試問題",
+    "should_trigger": true,
+    "rationale": "中文 healthcare 類別覆蓋。面試官端的準備情境。"
+  },
+  {
+    "id": "st-zh-07",
+    "query": "我們要招募一位法務主管,LinkedIn profile 在這:https://www.linkedin.com/in/jane-lawyer 可以幫我準備面試嗎?",
+    "should_trigger": true,
+    "rationale": "中文 legal 類別 + LinkedIn profile URL 混合。"
+  },
+
+  {
+    "id": "sn-en-09",
+    "query": "My Associate Professor is up for tenure review. What competencies should I highlight in the promotion packet?",
+    "should_trigger": false,
+    "rationale": "Tenure review != hiring interview. Shares 'competencies' and academic role keywords but this is an existing-employee promotion process, not pre-hire evaluation."
+  },
+  {
+    "id": "sn-en-10",
+    "query": "I need a clinical scoring rubric for our patient safety audit. Can you help design one?",
+    "should_trigger": false,
+    "rationale": "Near-miss: shares 'scoring rubric' keyword but about clinical quality audit, not behavioral interview scoring. The description's 'pre-hire candidate evaluation' clearly excludes this."
+  },
+  {
+    "id": "sn-zh-03",
+    "query": "我要做一份會計師事務所的合夥人績效評估,有什麼好的框架嗎?",
+    "should_trigger": false,
+    "rationale": "中文 — 現職合夥人的績效評估,非 pre-hire 面試,應被 description 的「NOT trigger for performance reviews of existing employees」條款明確排除。"
   }
 ]
