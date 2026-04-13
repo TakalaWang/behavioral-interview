@@ -174,8 +174,13 @@ ROLE_KEYWORDS = {
         "行銷", "品牌", "成長", "內容", "社群經營",
     ],
     "sales": [
-        "sales", "account executive", "bdr", "sdr", "revenue", "account manager",
-        "business development",
+        # Note: bare "revenue" is intentionally NOT here — it was too broad
+        # and caught "Revenue Operations Manager" (which is an operations
+        # function, not sales) before operations' "revenue operations"
+        # compound could match. Use compounds like "revenue manager" /
+        # "chief revenue officer" instead.
+        "sales", "account executive", "bdr", "sdr", "account manager",
+        "business development", "revenue manager", "chief revenue officer",
         "of sales", "head of sales", "cro",
         "業務", "銷售", "客戶經理", "商務開發", "業務開發",
     ],

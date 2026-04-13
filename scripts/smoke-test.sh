@@ -214,6 +214,9 @@ declare -a CASES=(
   "Founder|leadership|vp"
   "創辦人|leadership|vp"
   "Founding Engineer|engineering|mid"
+  "Revenue Operations Manager|operations|manager"
+  "Revenue Manager|sales|manager"
+  "Chief Revenue Officer|sales|vp"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
