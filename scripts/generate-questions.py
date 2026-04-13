@@ -240,9 +240,9 @@ ROLE_KEYWORDS = {
         "客戶成功", "客戶支援", "客服", "導入顧問",
     ],
     "research": [
-        # Pure research roles: scientists, postdocs, lab leads, academic
-        # and R&D settings. Distinguished from engineering by scientific
-        # process, long-horizon work, and publication culture.
+        # Pure research + academic + teaching roles. Distinguished from
+        # engineering by scientific process, long-horizon work, publication
+        # culture, and audience-oriented communication.
         # Note: "data scientist" stays in engineering (earlier iteration wins);
         # "research scientist" / bare "scientist" → research.
         "research scientist", "researcher", "postdoc", "post-doc",
@@ -250,11 +250,11 @@ ROLE_KEYWORDS = {
         "research fellow", "lab lead", "lab manager",
         "scientist", "biostatistician",
         "of research", "head of research",
-        # Academic faculty positions
-        "professor", "lecturer", "teaching fellow",
+        # Academic faculty + K-12 teaching positions
+        "professor", "lecturer", "teaching fellow", "teacher",
         # Chinese
         "研究員", "研究科學家", "博士後", "實驗室", "研發科學",
-        "教授", "講師",
+        "教授", "講師", "老師", "教師",
     ],
     "legal": [
         # In-house counsel, law firm attorneys, compliance/legal-ops.

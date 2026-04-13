@@ -236,6 +236,9 @@ declare -a CASES=(
   "產品長|product|vp"
   "人資長|hr-people|vp"
   "法務長|legal|vp"
+  "High School Teacher|research|mid"
+  "資深老師|research|senior"
+  "Preacher|operations|mid"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
