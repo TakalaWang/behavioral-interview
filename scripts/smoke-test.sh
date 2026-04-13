@@ -189,6 +189,8 @@ declare -a CASES=(
   "Research Scientist|research|mid"
   "資深研究員|research|senior"
   "Senior Data Scientist|engineering|senior"
+  "General Counsel|legal|vp"
+  "法務經理|legal|manager"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )

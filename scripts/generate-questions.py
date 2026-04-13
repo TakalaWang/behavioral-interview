@@ -208,6 +208,19 @@ ROLE_KEYWORDS = {
         # Chinese
         "研究員", "研究科學家", "博士後", "實驗室", "研發科學",
     ],
+    "legal": [
+        # In-house counsel, law firm attorneys, compliance/legal-ops.
+        # Note: "compliance" alone could clash with other roles in some
+        # companies (e.g. "Compliance Engineer" = engineering), but
+        # engineering keywords check first so that case is handled.
+        "counsel", "attorney", "lawyer", "paralegal", "litigation",
+        "general counsel", "legal counsel", "corporate counsel",
+        "in-house counsel", "compliance officer", "legal ops",
+        "contract manager", "contracts specialist",
+        "of legal", "head of legal", "chief legal",
+        # Chinese
+        "律師", "法務", "法遵", "合規", "顧問律師", "特助律師",
+    ],
     "leadership": [
         "manager", "director", "vp", "vice president", "head of", "chief",
         "ceo", "cfo", "lead", "principal",
@@ -231,7 +244,9 @@ SENIORITY_KEYWORDS = {
     "manager": ["manager", "lead", "主任", "組長", "經理", "主管"],
     "director": ["director", "head of", "總監", "處長", "協理"],
     "vp": ["vp", "vice president", "chief", "cto", "ceo", "cpo", "cmo",
-           "cfo", "coo", "cro", "副總", "執行長", "總經理", "財務長"],
+           "cfo", "coo", "cro", "副總", "執行長", "總經理", "財務長",
+           # "general counsel" is typically a C-suite/VP-level legal role
+           "general counsel"],
 }
 
 # Competency definitions
@@ -315,6 +330,13 @@ ROLE_COMPETENCIES = {
         "long-horizon-thinking": "Sustaining focus and judgment on multi-year open questions",
         "interdisciplinary-collaboration": "Working productively across fields with different vocabularies and standards",
         "experimental-design": "Designing studies and experiments that actually answer the question",
+    },
+    "legal": {
+        "legal-reasoning": "Constructing sound arguments grounded in statute, precedent, and practical effect",
+        "risk-assessment": "Weighing legal exposure against business impact and materiality",
+        "client-counseling": "Translating legal analysis into actionable business advice",
+        "regulatory-navigation": "Staying current with evolving laws/regulations and applying them pragmatically",
+        "ethical-judgment": "Recognizing and handling conflicts, privilege, and professional responsibility",
     },
     "leadership": {
         "team-building": "Hiring and developing talent",
@@ -854,6 +876,40 @@ QUESTION_TEMPLATES = {
             ],
         },
     ],
+    # Legal-specific
+    "legal-reasoning": [
+        {
+            "q": "Walk me through a complex legal issue where the answer wasn't obvious. How did you approach it?",
+            "look_for": "Structured analysis, weighing statute/precedent/practical effect, intellectual honesty about uncertainty",
+            "probes": [
+                "What were the strongest arguments on the side you disagreed with?",
+                "Where did you land, and how confident were you?",
+                "What would have changed your analysis?",
+            ],
+        },
+    ],
+    "risk-assessment": [
+        {
+            "q": "Tell me about a time you had to weigh a significant legal risk against a business opportunity. How did you handle the trade-off?",
+            "look_for": "Quantifying exposure, business context understanding, clear recommendation vs. fence-sitting",
+            "probes": [
+                "What were the worst-case and best-case outcomes?",
+                "How did you communicate the uncertainty to the business?",
+                "What would you do differently if you saw the same situation again?",
+            ],
+        },
+    ],
+    "client-counseling": [
+        {
+            "q": "Describe a time you had to give a business client (internal or external) advice they didn't want to hear. How did you deliver it?",
+            "look_for": "Empathy with the business goal, clear framing of risk, concrete alternatives rather than just 'no'",
+            "probes": [
+                "How did you prepare for the conversation?",
+                "What alternatives did you offer?",
+                "How was the relationship afterward?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese (zh-TW) templates for universal competencies only.
@@ -1386,6 +1442,40 @@ QUESTION_TEMPLATES_ZH_TW = {
             ],
         },
     ],
+    # === Legal-specific ===
+    "legal-reasoning": [
+        {
+            "q": "請帶我走過一個答案並不明顯的複雜法律議題。你如何處理?",
+            "look_for": "結構化分析、權衡法條/判例/實務效應、對不確定性誠實",
+            "probes": [
+                "你不同意的那一方最強的論點是什麼?",
+                "你最後的結論是什麼?信心有多高?",
+                "什麼情況會改變你的分析?",
+            ],
+        },
+    ],
+    "risk-assessment": [
+        {
+            "q": "請分享一次你必須在重大法律風險與商業機會之間做取捨的經驗。你如何處理?",
+            "look_for": "量化風險暴露、理解商業脈絡、給出明確建議而非模稜兩可",
+            "probes": [
+                "最壞與最好的結果分別是什麼?",
+                "你如何向業務端溝通不確定性?",
+                "如果再遇到一次類似情境,你會做什麼不同的事?",
+            ],
+        },
+    ],
+    "client-counseling": [
+        {
+            "q": "描述一次你必須向商業客戶(內部或外部)傳達對方不想聽的建議的經驗。你如何表達?",
+            "look_for": "同理商業目標、清楚呈現風險、提供具體替代方案而非只說不",
+            "probes": [
+                "你如何準備這次溝通?",
+                "你提供了哪些替代方案?",
+                "後來你們的關係如何?",
+            ],
+        },
+    ],
 }
 
 # Traditional Chinese descriptions for role-specific competencies
@@ -1435,6 +1525,10 @@ ROLE_COMPETENCIES_ZH_TW = {
     "scientific-rigor": "假設驅動的研究、實證驗證、智識誠實",
     "research-communication": "發表、簡報、針對不同對象翻譯研究成果",
     "long-horizon-thinking": "在多年開放問題上維持專注與判斷力",
+    # Legal
+    "legal-reasoning": "基於法條、判例與實務效應建構嚴謹論點",
+    "risk-assessment": "權衡法律風險與商業影響、重大性",
+    "client-counseling": "把法律分析翻譯成可執行的商業建議",
 }
 
 # Traditional Chinese competency descriptions (universal only)

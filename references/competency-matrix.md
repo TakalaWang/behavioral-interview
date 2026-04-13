@@ -16,6 +16,7 @@ Use this matrix to select 5-7 competencies for a given job title. Map the job ti
 | Recruiter, HRBP, Talent Acquisition, People Ops, Head of People | HR-People |
 | Customer Success, Customer Support, Client Success, Implementation | Customer-Success |
 | Research Scientist, Researcher, Postdoc, Principal Investigator, Scientist | Research |
+| Counsel, Attorney, Lawyer, Compliance, Legal Ops, Contract Manager | Legal |
 | Manager, Director, VP, Head of, C-suite, Lead (people mgmt) | Leadership |
 
 ## Universal Competencies (select 3-5)
@@ -123,6 +124,15 @@ These apply across all roles. Adjust emphasis by seniority.
 | **Long-Horizon Thinking** | Sustaining focus and judgment on multi-year open questions |
 | **Interdisciplinary Collaboration** | Working productively across fields with different vocabularies and standards |
 | **Experimental Design** | Designing studies and experiments that actually answer the question |
+
+### Legal
+| Competency | Description |
+|---|---|
+| **Legal Reasoning** | Constructing sound arguments grounded in statute, precedent, and practical effect |
+| **Risk Assessment** | Weighing legal exposure against business impact and materiality |
+| **Client Counseling** | Translating legal analysis into actionable business advice |
+| **Regulatory Navigation** | Staying current with evolving laws/regulations and applying them pragmatically |
+| **Ethical Judgment** | Recognizing and handling conflicts, privilege, and professional responsibility |
 
 ## Seniority Adjustments
 
