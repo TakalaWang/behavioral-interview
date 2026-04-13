@@ -180,7 +180,12 @@ ROLE_KEYWORDS = {
         "業務", "銷售", "客戶經理", "商務開發", "業務開發",
     ],
     "operations": [
-        "operations", "program manager", "chief of staff", "analyst",
+        # Note: bare "analyst" is intentionally NOT here. It's too broad —
+        # "Financial Analyst" belongs in finance, "Data Analyst" is fine as
+        # operations but reaches it via default fallback (after all other
+        # categories fail). Keeping "analyst" would capture "Financial
+        # Analyst" before finance's "financial analyst" compound can match.
+        "operations", "program manager", "chief of staff",
         "business operations", "revenue operations",
         "of operations", "head of operations", "coo",
         "營運", "專案經理", "幕僚長",

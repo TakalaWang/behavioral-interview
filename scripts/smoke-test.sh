@@ -208,6 +208,9 @@ declare -a CASES=(
   "Senior SWE|engineering|senior"
   "SDE II|engineering|mid"
   "Swedish Designer|design|mid"
+  "Financial Analyst|finance|mid"
+  "Senior Financial Analyst|finance|senior"
+  "Data Analyst|operations|mid"
   "CTO|engineering|vp"
   "General Manager|leadership|manager"
 )
