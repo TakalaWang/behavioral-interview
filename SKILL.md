@@ -1,16 +1,20 @@
 ---
 name: behavioral-interview
 description: >
-  Generate tailored behavioral interview question banks, conduct structured
-  interviews, and produce candidate analysis reports. Use when preparing
-  behavioral or competency-based interview questions for a specific job title,
-  role, or LinkedIn job/profile URL; when conducting a structured behavioral
-  interview session; when evaluating candidate responses using the STAR
-  method; or when generating a post-interview assessment report. Relevant
-  when the user mentions interview preparation, hiring, candidate evaluation,
-  competency assessment, STAR method, behavioral questions, or shares a
-  LinkedIn URL and wants interview prep — even without explicitly naming
-  "behavioral interview."
+  Generate behavioral interview question banks, conduct structured
+  interviews, and produce candidate analysis reports — for interviewers
+  and hiring managers running pre-hire assessments. Use when preparing
+  behavioral or competency-based questions to ask a candidate for a
+  specific job title, role, or LinkedIn job/profile URL; when conducting
+  a STAR-method interview session with a candidate; when evaluating a
+  candidate's interview responses; or when generating a post-interview
+  hiring-decision report. Relevant when the user mentions hiring,
+  pre-hire candidate evaluation, behavioral or competency interviews,
+  STAR method, or shares a LinkedIn URL and wants interview prep. Do
+  NOT trigger for candidate-side interview prep (applying for a job,
+  writing a resume or cover letter, practicing self-introductions) or
+  for performance reviews of existing employees. Supports English and
+  Traditional Chinese (台灣 HR) titles, questions, and reports.
 license: MIT
 metadata:
   author: takala
